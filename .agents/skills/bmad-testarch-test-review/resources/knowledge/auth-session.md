@@ -43,8 +43,8 @@ async function globalSetup() {
 
   // Configure storage path
   configureAuthSession({
-    authStoragePath: process.cwd() + '/playwright/auth-sessions',
-    debug: true,
+	authStoragePath: process.cwd() + '/playwright/auth-sessions',
+	debug: true,
   });
 
   // Set custom provider (HOW to authenticate)
@@ -69,7 +69,7 @@ export const test = base.extend(createAuthFixtures());
 // Step 3: Use in tests
 test('authenticated request', async ({ authToken, request }) => {
   const response = await request.get('/api/protected', {
-    headers: { Authorization: `Bearer ${authToken}` },
+	headers: { Authorization: `Bearer ${authToken}` },
   });
 
   expect(response.ok()).toBeTruthy();
@@ -98,24 +98,24 @@ test('admin actions', async ({ authToken, authOptions }) => {
   authOptions.userIdentifier = 'admin';
 
   const { authToken: adminToken } = await test.step('Get admin token', async () => {
-    return { authToken }; // Re-fetches with new identifier
+	return { authToken }; // Re-fetches with new identifier
   });
 
   // Use admin token
   const response = await request.get('/api/admin/users', {
-    headers: { Authorization: `Bearer ${adminToken}` },
+	headers: { Authorization: `Bearer ${adminToken}` },
   });
 });
 
 // Option 2: Parallel execution with different users
 test.describe.parallel('multi-user tests', () => {
   test('user 1 actions', async ({ authToken }) => {
-    // Uses default user (e.g., 'user1')
+	// Uses default user (e.g., 'user1')
   });
 
   test('user 2 actions', async ({ authToken, authOptions }) => {
-    authOptions.userIdentifier = 'user2';
-    // Uses different token for user2
+	authOptions.userIdentifier = 'user2';
+	// Uses different token for user2
   });
 });
 ```
@@ -140,8 +140,8 @@ import { createTestUser } from '../utils/user-factory';
 test('ephemeral user test', async ({ context, page }) => {
   // Create temporary user (not persisted)
   const ephemeralUser = await createTestUser({
-    role: 'admin',
-    permissions: ['delete-users'],
+	role: 'admin',
+	permissions: ['delete-users'],
   });
 
   // Apply auth directly to browser context
@@ -173,13 +173,13 @@ test('ephemeral user test', async ({ context, page }) => {
 test('user interaction', async ({ browser }) => {
   // User 1 context
   const user1Context = await browser.newContext({
-    storageState: './auth-sessions/local/user1/storage-state.json',
+	storageState: './auth-sessions/local/user1/storage-state.json',
   });
   const user1Page = await user1Context.newPage();
 
   // User 2 context
   const user2Context = await browser.newContext({
-    storageState: './auth-sessions/local/user2/storage-state.json',
+	storageState: './auth-sessions/local/user2/storage-state.json',
   });
   const user2Page = await user2Context.newPage();
 
@@ -216,13 +216,13 @@ test('user interaction', async ({ browser }) => {
 export default defineConfig({
   workers: 4, // 4 parallel workers
   use: {
-    // Each worker uses different user
-    storageState: async ({}, use, testInfo) => {
-      const workerIndex = testInfo.workerIndex;
-      const userIdentifier = `worker-${workerIndex}`;
+	// Each worker uses different user
+	storageState: async ({}, use, testInfo) => {
+	  const workerIndex = testInfo.workerIndex;
+	  const userIdentifier = `worker-${workerIndex}`;
 
-      await use(`./auth-sessions/local/${userIdentifier}/storage-state.json`);
-    },
+	  await use(`./auth-sessions/local/${userIdentifier}/storage-state.json`);
+	},
   },
 });
 
@@ -261,50 +261,50 @@ const apiAuthProvider: AuthProvider = {
   getUserIdentifier: (options) => options.userIdentifier || 'api-user',
 
   extractToken: (storageState) => {
-    // Token stored in localStorage format for disk persistence
-    const tokenEntry = storageState.origins?.[0]?.localStorage?.find((item) => item.name === 'auth_token');
-    return tokenEntry?.value;
+	// Token stored in localStorage format for disk persistence
+	const tokenEntry = storageState.origins?.[0]?.localStorage?.find((item) => item.name === 'auth_token');
+	return tokenEntry?.value;
   },
 
   isTokenExpired: (storageState) => {
-    const expiryEntry = storageState.origins?.[0]?.localStorage?.find((item) => item.name === 'token_expiry');
-    if (!expiryEntry) return true;
-    return Date.now() > parseInt(expiryEntry.value, 10);
+	const expiryEntry = storageState.origins?.[0]?.localStorage?.find((item) => item.name === 'token_expiry');
+	if (!expiryEntry) return true;
+	return Date.now() > parseInt(expiryEntry.value, 10);
   },
 
   manageAuthToken: async (request, options) => {
-    const email = process.env.TEST_USER_EMAIL;
-    const password = process.env.TEST_USER_PASSWORD;
+	const email = process.env.TEST_USER_EMAIL;
+	const password = process.env.TEST_USER_PASSWORD;
 
-    if (!email || !password) {
-      throw new Error('TEST_USER_EMAIL and TEST_USER_PASSWORD must be set');
-    }
+	if (!email || !password) {
+	  throw new Error('TEST_USER_EMAIL and TEST_USER_PASSWORD must be set');
+	}
 
-    // Pure API login - no browser!
-    const response = await request.post('/api/auth/login', {
-      data: { email, password },
-    });
+	// Pure API login - no browser!
+	const response = await request.post('/api/auth/login', {
+	  data: { email, password },
+	});
 
-    if (!response.ok()) {
-      throw new Error(`Auth failed: ${response.status()}`);
-    }
+	if (!response.ok()) {
+	  throw new Error(`Auth failed: ${response.status()}`);
+	}
 
-    const { token, expiresIn } = await response.json();
-    const expiryTime = Date.now() + expiresIn * 1000;
+	const { token, expiresIn } = await response.json();
+	const expiryTime = Date.now() + expiresIn * 1000;
 
-    // Return storage state format for disk persistence
-    return {
-      cookies: [],
-      origins: [
-        {
-          origin: process.env.API_BASE_URL || 'http://localhost:3000',
-          localStorage: [
-            { name: 'auth_token', value: token },
-            { name: 'token_expiry', value: String(expiryTime) },
-          ],
-        },
-      ],
-    };
+	// Return storage state format for disk persistence
+	return {
+	  cookies: [],
+	  origins: [
+		{
+		  origin: process.env.API_BASE_URL || 'http://localhost:3000',
+		  localStorage: [
+			{ name: 'auth_token', value: token },
+			{ name: 'token_expiry', value: String(expiryTime) },
+		  ],
+		},
+	  ],
+	};
   },
 };
 
@@ -328,9 +328,9 @@ import { expect } from '@playwright/test';
 test('should access protected endpoint', async ({ authToken, apiRequest }) => {
   // authToken is automatically loaded from disk or fetched if expired
   const { status, body } = await apiRequest({
-    method: 'GET',
-    path: '/api/me',
-    headers: { Authorization: `Bearer ${authToken}` },
+	method: 'GET',
+	path: '/api/me',
+	headers: { Authorization: `Bearer ${authToken}` },
   });
 
   expect(status).toBe(200);
@@ -338,10 +338,10 @@ test('should access protected endpoint', async ({ authToken, apiRequest }) => {
 
 test('should create resource with auth', async ({ authToken, apiRequest }) => {
   const { status, body } = await apiRequest({
-    method: 'POST',
-    path: '/api/orders',
-    headers: { Authorization: `Bearer ${authToken}` },
-    body: { items: [{ productId: 'prod-1', quantity: 2 }] },
+	method: 'POST',
+	path: '/api/orders',
+	headers: { Authorization: `Bearer ${authToken}` },
+	body: { items: [{ productId: 'prod-1', quantity: 2 }] },
   });
 
   expect(status).toBe(201);
@@ -384,43 +384,43 @@ const test = mergeTests(base, apiFixture);
 
 test.describe('Service-to-Service Auth', () => {
   test('should authenticate with API key', async ({ apiRequest }) => {
-    const { status, body } = await apiRequest({
-      method: 'GET',
-      path: '/internal/health',
-      baseUrl: INTERNAL_SERVICE_URL,
-      headers: { 'X-API-Key': SERVICE_API_KEY },
-    });
+	const { status, body } = await apiRequest({
+	  method: 'GET',
+	  path: '/internal/health',
+	  baseUrl: INTERNAL_SERVICE_URL,
+	  headers: { 'X-API-Key': SERVICE_API_KEY },
+	});
 
-    expect(status).toBe(200);
-    expect(body.status).toBe('healthy');
+	expect(status).toBe(200);
+	expect(body.status).toBe('healthy');
   });
 
   test('should reject invalid API key', async ({ apiRequest }) => {
-    const { status, body } = await apiRequest({
-      method: 'GET',
-      path: '/internal/health',
-      baseUrl: INTERNAL_SERVICE_URL,
-      headers: { 'X-API-Key': 'invalid-key' },
-    });
+	const { status, body } = await apiRequest({
+	  method: 'GET',
+	  path: '/internal/health',
+	  baseUrl: INTERNAL_SERVICE_URL,
+	  headers: { 'X-API-Key': 'invalid-key' },
+	});
 
-    expect(status).toBe(401);
-    expect(body.code).toBe('INVALID_API_KEY');
+	expect(status).toBe(401);
+	expect(body.code).toBe('INVALID_API_KEY');
   });
 
   test('should call downstream service with propagated auth', async ({ apiRequest }) => {
-    const { status, body } = await apiRequest({
-      method: 'POST',
-      path: '/internal/aggregate-data',
-      baseUrl: INTERNAL_SERVICE_URL,
-      headers: {
-        'X-API-Key': SERVICE_API_KEY,
-        'X-Request-ID': `test-${Date.now()}`,
-      },
-      body: { sources: ['users', 'orders', 'inventory'] },
-    });
+	const { status, body } = await apiRequest({
+	  method: 'POST',
+	  path: '/internal/aggregate-data',
+	  baseUrl: INTERNAL_SERVICE_URL,
+	  headers: {
+		'X-API-Key': SERVICE_API_KEY,
+		'X-Request-ID': `test-${Date.now()}`,
+	  },
+	  body: { sources: ['users', 'orders', 'inventory'] },
+	});
 
-    expect(status).toBe(200);
-    expect(body.aggregatedFrom).toHaveLength(3);
+	expect(status).toBe(200);
+	expect(body.aggregatedFrom).toHaveLength(3);
   });
 });
 ```
@@ -450,33 +450,33 @@ const myCustomProvider: AuthProvider = {
   getUserIdentifier: (options) => options.userIdentifier || 'default-user',
 
   extractToken: (storageState) => {
-    // Extract token from your storage format
-    return storageState.cookies.find((c) => c.name === 'auth_token')?.value;
+	// Extract token from your storage format
+	return storageState.cookies.find((c) => c.name === 'auth_token')?.value;
   },
 
   extractCookies: (tokenData) => {
-    // Convert token to cookies for browser context
-    return [
-      {
-        name: 'auth_token',
-        value: tokenData,
-        domain: 'example.com',
-        path: '/',
-        httpOnly: true,
-        secure: true,
-      },
-    ];
+	// Convert token to cookies for browser context
+	return [
+	  {
+		name: 'auth_token',
+		value: tokenData,
+		domain: 'example.com',
+		path: '/',
+		httpOnly: true,
+		secure: true,
+	  },
+	];
   },
 
   isTokenExpired: (storageState) => {
-    // Check if token is expired
-    const expiresAt = storageState.cookies.find((c) => c.name === 'expires_at');
-    return Date.now() > parseInt(expiresAt?.value || '0');
+	// Check if token is expired
+	const expiresAt = storageState.cookies.find((c) => c.name === 'expires_at');
+	return Date.now() > parseInt(expiresAt?.value || '0');
   },
 
   manageAuthToken: async (request, options) => {
-    // Main token acquisition logic
-    // Return storage state with cookies/localStorage
+	// Main token acquisition logic
+	// Return storage state with cookies/localStorage
   },
 };
 
@@ -490,9 +490,9 @@ import { test } from '@seontechnologies/playwright-utils/fixtures';
 
 test('authenticated API call', async ({ apiRequest, authToken }) => {
   const { status, body } = await apiRequest({
-    method: 'GET',
-    path: '/api/protected',
-    headers: { Authorization: `Bearer ${authToken}` },
+	method: 'GET',
+	path: '/api/protected',
+	headers: { Authorization: `Bearer ${authToken}` },
   });
 
   expect(status).toBe(200);

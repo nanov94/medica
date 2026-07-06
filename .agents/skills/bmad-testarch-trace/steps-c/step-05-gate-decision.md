@@ -50,8 +50,8 @@ const frontmatter = frontmatterMatch ? yaml.parse(frontmatterMatch[1]) : {};
 const matrixPath = frontmatter.tempCoverageMatrixPath;
 if (!matrixPath) {
   throw new Error(
-    '❌ tempCoverageMatrixPath not found in progress frontmatter. ' +
-      'Step 4 must record the resolved temp file path before Step 5 can proceed.',
+	'❌ tempCoverageMatrixPath not found in progress frontmatter. ' +
+	  'Step 4 must record the resolved temp file path before Step 5 can proceed.',
   );
 }
 const coverageMatrix = JSON.parse(fs.readFileSync(matrixPath, 'utf8'));
@@ -85,8 +85,8 @@ if (
   !stats.priority_breakdown.P3
 ) {
   throw new Error(
-    'Phase 1 coverage_statistics.priority_breakdown is missing or incomplete. ' +
-      'Step 4 must emit P0-P3 totals and coverage percentages before Step 5 can proceed.',
+	'Phase 1 coverage_statistics.priority_breakdown is missing or incomplete. ' +
+	  'Step 4 must emit P0-P3 totals and coverage percentages before Step 5 can proceed.',
   );
 }
 const priorityBreakdown = stats.priority_breakdown;
@@ -107,19 +107,19 @@ const oracleResolutionMode = normalizeResolvedToken(coverageMatrix.oracle?.resol
 const coverageBasis =
   normalizeResolvedToken(coverageMatrix.coverage_basis) ||
   {
-    formal_requirements: 'acceptance_criteria',
-    spec_artifact: 'openapi_endpoints',
-    external_pointer: 'acceptance_criteria',
-    synthetic_source: 'user_journeys',
+	formal_requirements: 'acceptance_criteria',
+	spec_artifact: 'openapi_endpoints',
+	external_pointer: 'acceptance_criteria',
+	synthetic_source: 'user_journeys',
   }[oracleResolutionMode] ||
   'acceptance_criteria';
 const oracleConfidence =
   normalizeResolvedToken(coverageMatrix.oracle?.confidence || coverageMatrix.summary_confidence) ||
   {
-    formal_requirements: 'high',
-    spec_artifact: 'high',
-    external_pointer: 'medium',
-    synthetic_source: 'medium',
+	formal_requirements: 'high',
+	spec_artifact: 'high',
+	external_pointer: 'medium',
+	synthetic_source: 'medium',
   }[oracleResolutionMode] ||
   'medium';
 const syntheticOracle = coverageMatrix.oracle?.synthetic === true || ['synthetic_requirements', 'user_journeys'].includes(coverageBasis);
@@ -127,31 +127,31 @@ const deriveActiveTestCasesFromRequirements = (requirements) => {
   const uniqueTests = new Map();
 
   (requirements || []).forEach((req) => {
-    (req.tests || []).forEach((test) => {
-      const stableId =
-        test.id ||
-        [test.file, test.title || test.name, test.line]
-          .filter((value) => value !== undefined && value !== null && value !== '')
-          .join(':') ||
-        null;
+	(req.tests || []).forEach((test) => {
+	  const stableId =
+		test.id ||
+		[test.file, test.title || test.name, test.line]
+		  .filter((value) => value !== undefined && value !== null && value !== '')
+		  .join(':') ||
+		null;
 
-      if (stableId === null || uniqueTests.has(stableId)) return;
+	  if (stableId === null || uniqueTests.has(stableId)) return;
 
-      const explicitStatus = String(test.status || '')
-        .trim()
-        .toLowerCase();
-      const status = ['skipped', 'pending', 'fixme'].includes(explicitStatus)
-        ? explicitStatus
-        : test.fixme === true
-          ? 'fixme'
-          : test.pending === true
-            ? 'pending'
-            : test.skipped === true
-              ? 'skipped'
-              : 'active';
+	  const explicitStatus = String(test.status || '')
+		.trim()
+		.toLowerCase();
+	  const status = ['skipped', 'pending', 'fixme'].includes(explicitStatus)
+		? explicitStatus
+		: test.fixme === true
+		  ? 'fixme'
+		  : test.pending === true
+			? 'pending'
+			: test.skipped === true
+			  ? 'skipped'
+			  : 'active';
 
-      uniqueTests.set(stableId, status);
-    });
+	  uniqueTests.set(stableId, status);
+	});
   });
 
   return [...uniqueTests.values()].filter((status) => status === 'active').length;
@@ -159,14 +159,14 @@ const deriveActiveTestCasesFromRequirements = (requirements) => {
 const summarizedTestInventory = coverageMatrix.test_inventory?.summary || null;
 const activeTestCases =
   summarizedTestInventory === null
-    ? deriveActiveTestCasesFromRequirements(coverageMatrix.requirements)
-    : Math.max(
-        0,
-        (summarizedTestInventory.cases || 0) -
-          (summarizedTestInventory.skipped_cases || 0) -
-          (summarizedTestInventory.fixme_cases || 0) -
-          (summarizedTestInventory.pending_cases || 0),
-      );
+	? deriveActiveTestCasesFromRequirements(coverageMatrix.requirements)
+	: Math.max(
+		0,
+		(summarizedTestInventory.cases || 0) -
+		  (summarizedTestInventory.skipped_cases || 0) -
+		  (summarizedTestInventory.fixme_cases || 0) -
+		  (summarizedTestInventory.pending_cases || 0),
+	  );
 let effectiveOracleConfidence = oracleConfidence;
 if (effectiveOracleConfidence === 'high' && activeTestCases === 0) {
   effectiveOracleConfidence = 'medium';
@@ -174,9 +174,9 @@ if (effectiveOracleConfidence === 'high' && activeTestCases === 0) {
 
 const normalizeBoolean = (value, defaultValue = true) => {
   if (typeof value === 'string') {
-    const normalized = value.trim().toLowerCase();
-    if (['false', '0', 'off', 'no'].includes(normalized)) return false;
-    if (['true', '1', 'on', 'yes'].includes(normalized)) return true;
+	const normalized = value.trim().toLowerCase();
+	if (['false', '0', 'off', 'no'].includes(normalized)) return false;
+	if (['true', '1', 'on', 'yes'].includes(normalized)) return true;
   }
   if (value === undefined || value === null) return defaultValue;
   return Boolean(value);
@@ -190,10 +190,10 @@ const allowGate = normalizeBoolean(rawAllowGate, true);
 const rawCollectionStatus =
   coverageMatrix.collection_status ||
   {
-    waived: 'WAIVED',
-    restricted: 'RESTRICTED',
-    inaccessible: 'INACCESSIBLE',
-    deferred_shared: 'DEFERRED_SHARED',
+	waived: 'WAIVED',
+	restricted: 'RESTRICTED',
+	inaccessible: 'INACCESSIBLE',
+	deferred_shared: 'DEFERRED_SHARED',
   }[collectionMode] ||
   'COLLECTED';
 // Normalize to UPPER_CASE + trimmed so comparisons are whitespace/case-safe.
@@ -208,34 +208,34 @@ if (!gateEligible) {
 } else {
   // Rule 1: P0 coverage must be 100%
   if (p0Coverage < 100) {
-    gateDecision = 'FAIL';
-    rationale = `P0 coverage is ${p0Coverage}% (required: 100%). ${criticalGaps} critical requirements uncovered.`;
+	gateDecision = 'FAIL';
+	rationale = `P0 coverage is ${p0Coverage}% (required: 100%). ${criticalGaps} critical requirements uncovered.`;
   }
   // Rule 2: Overall coverage must be >= 80%
   else if (overallCoverage < 80) {
-    gateDecision = 'FAIL';
-    rationale = `Overall coverage is ${overallCoverage}% (minimum: 80%). Significant gaps exist.`;
+	gateDecision = 'FAIL';
+	rationale = `Overall coverage is ${overallCoverage}% (minimum: 80%). Significant gaps exist.`;
   }
   // Rule 3: P1 coverage < 80% → FAIL
   else if (effectiveP1Coverage < 80) {
-    gateDecision = 'FAIL';
-    rationale = hasP1Requirements
-      ? `P1 coverage is ${effectiveP1Coverage}% (minimum: 80%). High-priority gaps must be addressed.`
-      : `P1 requirements are not present; continuing with remaining gate criteria.`;
+	gateDecision = 'FAIL';
+	rationale = hasP1Requirements
+	  ? `P1 coverage is ${effectiveP1Coverage}% (minimum: 80%). High-priority gaps must be addressed.`
+	  : `P1 requirements are not present; continuing with remaining gate criteria.`;
   }
   // Rule 4: P1 coverage >= 90% and overall >= 80% with P0 at 100% → PASS
   else if (effectiveP1Coverage >= 90) {
-    gateDecision = 'PASS';
-    rationale = hasP1Requirements
-      ? `P0 coverage is 100%, P1 coverage is ${effectiveP1Coverage}% (target: 90%), and overall coverage is ${overallCoverage}% (minimum: 80%).`
-      : `P0 coverage is 100% and overall coverage is ${overallCoverage}% (minimum: 80%). No P1 requirements detected.`;
+	gateDecision = 'PASS';
+	rationale = hasP1Requirements
+	  ? `P0 coverage is 100%, P1 coverage is ${effectiveP1Coverage}% (target: 90%), and overall coverage is ${overallCoverage}% (minimum: 80%).`
+	  : `P0 coverage is 100% and overall coverage is ${overallCoverage}% (minimum: 80%). No P1 requirements detected.`;
   }
   // Rule 5: P1 coverage 80-89% with P0 at 100% and overall >= 80% → CONCERNS
   else if (effectiveP1Coverage >= 80) {
-    gateDecision = 'CONCERNS';
-    rationale = hasP1Requirements
-      ? `P0 coverage is 100% and overall coverage is ${overallCoverage}% (minimum: 80%), but P1 coverage is ${effectiveP1Coverage}% (target: 90%).`
-      : `P0 coverage is 100% and overall coverage is ${overallCoverage}% (minimum: 80%), but additional non-P1 gaps need mitigation.`;
+	gateDecision = 'CONCERNS';
+	rationale = hasP1Requirements
+	  ? `P0 coverage is 100% and overall coverage is ${overallCoverage}% (minimum: 80%), but P1 coverage is ${effectiveP1Coverage}% (target: 90%).`
+	  : `P0 coverage is 100% and overall coverage is ${overallCoverage}% (minimum: 80%), but additional non-P1 gaps need mitigation.`;
   }
 
   // Rule 6: Manual waiver — set gateDecision = 'WAIVED' and update rationale here
@@ -243,15 +243,15 @@ if (!gateEligible) {
 
   // Oracle confidence overlay
   if (syntheticOracle && gateDecision === 'PASS' && effectiveOracleConfidence !== 'high') {
-    gateDecision = 'CONCERNS';
-    rationale =
-      `Coverage traced against inferred ${coverageBasis.replace('_', ' ')} with ${effectiveOracleConfidence} confidence. ` +
-      `Base coverage meets PASS thresholds, but confidence is not high enough for an unconditional PASS.`;
+	gateDecision = 'CONCERNS';
+	rationale =
+	  `Coverage traced against inferred ${coverageBasis.replace('_', ' ')} with ${effectiveOracleConfidence} confidence. ` +
+	  `Base coverage meets PASS thresholds, but confidence is not high enough for an unconditional PASS.`;
   } else if (syntheticOracle && effectiveOracleConfidence === 'low' && gateDecision === 'NOT_EVALUATED') {
-    gateDecision = 'CONCERNS';
-    rationale =
-      `Coverage traced against inferred ${coverageBasis.replace('_', ' ')} with low confidence. ` +
-      `Treat this result as advisory until the inferred journeys are confirmed or formalized.`;
+	gateDecision = 'CONCERNS';
+	rationale =
+	  `Coverage traced against inferred ${coverageBasis.replace('_', ' ')} with low confidence. ` +
+	  `Treat this result as advisory until the inferred journeys are confirmed or formalized.`;
   }
 }
 ```
@@ -271,21 +271,21 @@ const gateReport = {
   coverage_matrix: coverageMatrix,
 
   gate_criteria: gateEligible
-    ? {
-        p0_coverage_required: '100%',
-        p0_coverage_actual: `${p0Coverage}%`,
-        p0_status: p0Coverage === 100 ? 'MET' : 'NOT_MET',
+	? {
+		p0_coverage_required: '100%',
+		p0_coverage_actual: `${p0Coverage}%`,
+		p0_status: p0Coverage === 100 ? 'MET' : 'NOT_MET',
 
-        p1_coverage_target: '90%',
-        p1_coverage_minimum: '80%',
-        p1_coverage_actual: `${effectiveP1Coverage}%`,
-        p1_status: effectiveP1Coverage >= 90 ? 'MET' : effectiveP1Coverage >= 80 ? 'PARTIAL' : 'NOT_MET',
+		p1_coverage_target: '90%',
+		p1_coverage_minimum: '80%',
+		p1_coverage_actual: `${effectiveP1Coverage}%`,
+		p1_status: effectiveP1Coverage >= 90 ? 'MET' : effectiveP1Coverage >= 80 ? 'PARTIAL' : 'NOT_MET',
 
-        overall_coverage_minimum: '80%',
-        overall_coverage_actual: `${overallCoverage}%`,
-        overall_status: overallCoverage >= 80 ? 'MET' : 'NOT_MET',
-      }
-    : null,
+		overall_coverage_minimum: '80%',
+		overall_coverage_actual: `${overallCoverage}%`,
+		overall_status: overallCoverage >= 80 ? 'MET' : 'NOT_MET',
+	  }
+	: null,
 
   uncovered_requirements: (coverageMatrix.gap_analysis?.critical_gaps || []).concat(coverageMatrix.gap_analysis?.high_gaps || []),
 
@@ -304,91 +304,91 @@ This file is the portable, automation-friendly companion to the markdown report.
 ```javascript
 const buildFallbackInventory = () => {
   const byLevel = {
-    e2e: { tests: 0, criteria_covered: 0 },
-    api: { tests: 0, criteria_covered: 0 },
-    component: { tests: 0, criteria_covered: 0 },
-    unit: { tests: 0, criteria_covered: 0 },
-    other: { tests: 0, criteria_covered: 0 }, // captures tests with unrecognized or empty level
+	e2e: { tests: 0, criteria_covered: 0 },
+	api: { tests: 0, criteria_covered: 0 },
+	component: { tests: 0, criteria_covered: 0 },
+	unit: { tests: 0, criteria_covered: 0 },
+	other: { tests: 0, criteria_covered: 0 }, // captures tests with unrecognized or empty level
   };
   const coverageEligibleStatuses = new Set(['FULL', 'PARTIAL', 'UNIT-ONLY', 'INTEGRATION-ONLY']);
   const uniqueTests = new Map();
 
   (coverageMatrix.requirements || []).forEach((req) => {
-    (req.tests || []).forEach((test) => {
-      const stableId =
-        test.id ||
-        [test.file, test.title || test.name, test.line]
-          .filter((value) => value !== undefined && value !== null && value !== '')
-          .join(':') ||
-        null; // unresolvable — skip rather than manufacture a key
+	(req.tests || []).forEach((test) => {
+	  const stableId =
+		test.id ||
+		[test.file, test.title || test.name, test.line]
+		  .filter((value) => value !== undefined && value !== null && value !== '')
+		  .join(':') ||
+		null; // unresolvable — skip rather than manufacture a key
 
-      if (stableId === null || uniqueTests.has(stableId)) return;
-      const explicitStatus = String(test.status || '')
-        .trim()
-        .toLowerCase();
-      const status = ['skipped', 'pending', 'fixme'].includes(explicitStatus)
-        ? explicitStatus
-        : test.fixme === true
-          ? 'fixme'
-          : test.pending === true
-            ? 'pending'
-            : test.skipped === true
-              ? 'skipped'
-              : 'active';
+	  if (stableId === null || uniqueTests.has(stableId)) return;
+	  const explicitStatus = String(test.status || '')
+		.trim()
+		.toLowerCase();
+	  const status = ['skipped', 'pending', 'fixme'].includes(explicitStatus)
+		? explicitStatus
+		: test.fixme === true
+		  ? 'fixme'
+		  : test.pending === true
+			? 'pending'
+			: test.skipped === true
+			  ? 'skipped'
+			  : 'active';
 
-      uniqueTests.set(stableId, {
-        id: stableId,
-        file: test.file || '',
-        title: test.title || test.name || stableId,
-        level: String(test.level || '')
-          .trim()
-          .toLowerCase(),
-        skipped: status === 'skipped',
-        fixme: status === 'fixme',
-        pending: status === 'pending',
-        status: status,
-        blocker_reason: test.skip_reason || test.blocker_reason || test.fixme_reason || test.pending_reason || '',
-      });
-    });
+	  uniqueTests.set(stableId, {
+		id: stableId,
+		file: test.file || '',
+		title: test.title || test.name || stableId,
+		level: String(test.level || '')
+		  .trim()
+		  .toLowerCase(),
+		skipped: status === 'skipped',
+		fixme: status === 'fixme',
+		pending: status === 'pending',
+		status: status,
+		blocker_reason: test.skip_reason || test.blocker_reason || test.fixme_reason || test.pending_reason || '',
+	  });
+	});
 
-    if (!coverageEligibleStatuses.has(req.coverage)) return;
-    const requirementLevels = new Set(
-      (req.tests || []).map((test) => {
-        const level = String(test.level || '')
-          .trim()
-          .toLowerCase();
-        return byLevel[level] ? level : 'other';
-      }),
-    );
-    requirementLevels.forEach((level) => {
-      byLevel[level].criteria_covered += 1;
-    });
+	if (!coverageEligibleStatuses.has(req.coverage)) return;
+	const requirementLevels = new Set(
+	  (req.tests || []).map((test) => {
+		const level = String(test.level || '')
+		  .trim()
+		  .toLowerCase();
+		return byLevel[level] ? level : 'other';
+	  }),
+	);
+	requirementLevels.forEach((level) => {
+	  byLevel[level].criteria_covered += 1;
+	});
   });
 
   const deduplicatedTests = [...uniqueTests.values()];
   deduplicatedTests.forEach((test) => {
-    const bucket = byLevel[test.level] ? test.level : 'other';
-    byLevel[bucket].tests += 1;
+	const bucket = byLevel[test.level] ? test.level : 'other';
+	byLevel[bucket].tests += 1;
   });
 
   return {
-    summary: {
-      files: [...new Set(deduplicatedTests.map((test) => test.file).filter(Boolean))].length,
-      cases: deduplicatedTests.length,
-      skipped_cases: deduplicatedTests.filter((test) => test.skipped).length,
-      fixme_cases: deduplicatedTests.filter((test) => test.fixme).length,
-      pending_cases: deduplicatedTests.filter((test) => test.pending).length,
-      by_level: byLevel,
-    },
-    blockers: deduplicatedTests
-      .filter((test) => ['skipped', 'pending', 'fixme'].includes(test.status))
-      .map((test) => ({
-        id: test.id,
-        severity: test.status === 'skipped' ? 'high' : 'medium',
-        reason: test.blocker_reason || `Test marked ${test.status} during trace collection`,
-        test_file: test.file,
-        test_title: test.title,
-      })),
+	summary: {
+	  files: [...new Set(deduplicatedTests.map((test) => test.file).filter(Boolean))].length,
+	  cases: deduplicatedTests.length,
+	  skipped_cases: deduplicatedTests.filter((test) => test.skipped).length,
+	  fixme_cases: deduplicatedTests.filter((test) => test.fixme).length,
+	  pending_cases: deduplicatedTests.filter((test) => test.pending).length,
+	  by_level: byLevel,
+	},
+	blockers: deduplicatedTests
+	  .filter((test) => ['skipped', 'pending', 'fixme'].includes(test.status))
+	  .map((test) => ({
+		id: test.id,
+		severity: test.status === 'skipped' ? 'high' : 'medium',
+		reason: test.blocker_reason || `Test marked ${test.status} during trace collection`,
+		test_file: test.file,
+		test_title: test.title,
+	  })),
   };
 };
 
@@ -425,91 +425,91 @@ const e2eTraceSummary = {
   evaluator: '{user_name}',
   confidence: effectiveOracleConfidence,
   oracle: {
-    resolution_mode: oracleResolutionMode,
-    confidence: effectiveOracleConfidence,
-    sources: coverageMatrix.oracle?.sources || [],
-    external_pointer_status: coverageMatrix.oracle?.external_pointer_status || 'not_used',
-    synthetic: syntheticOracle,
+	resolution_mode: oracleResolutionMode,
+	confidence: effectiveOracleConfidence,
+	sources: coverageMatrix.oracle?.sources || [],
+	external_pointer_status: coverageMatrix.oracle?.external_pointer_status || 'not_used',
+	synthetic: syntheticOracle,
   },
 
   coverage: {
-    inventory: {
-      covered: stats.fully_covered,
-      total: stats.total_requirements,
-      pct: stats.overall_coverage_percentage,
-    },
-    priority_breakdown: {
-      P0: {
-        total: priorityBreakdown.P0.total,
-        covered: priorityBreakdown.P0.covered,
-        pct: priorityBreakdown.P0.percentage,
-      },
-      P1: {
-        total: priorityBreakdown.P1.total,
-        covered: priorityBreakdown.P1.covered,
-        pct: priorityBreakdown.P1.percentage,
-      },
-      P2: {
-        total: priorityBreakdown.P2.total,
-        covered: priorityBreakdown.P2.covered,
-        pct: priorityBreakdown.P2.percentage,
-      },
-      P3: {
-        total: priorityBreakdown.P3.total,
-        covered: priorityBreakdown.P3.covered,
-        pct: priorityBreakdown.P3.percentage,
-      },
-    },
-    by_level: testInventory.by_level,
+	inventory: {
+	  covered: stats.fully_covered,
+	  total: stats.total_requirements,
+	  pct: stats.overall_coverage_percentage,
+	},
+	priority_breakdown: {
+	  P0: {
+		total: priorityBreakdown.P0.total,
+		covered: priorityBreakdown.P0.covered,
+		pct: priorityBreakdown.P0.percentage,
+	  },
+	  P1: {
+		total: priorityBreakdown.P1.total,
+		covered: priorityBreakdown.P1.covered,
+		pct: priorityBreakdown.P1.percentage,
+	  },
+	  P2: {
+		total: priorityBreakdown.P2.total,
+		covered: priorityBreakdown.P2.covered,
+		pct: priorityBreakdown.P2.percentage,
+	  },
+	  P3: {
+		total: priorityBreakdown.P3.total,
+		covered: priorityBreakdown.P3.covered,
+		pct: priorityBreakdown.P3.percentage,
+	  },
+	},
+	by_level: testInventory.by_level,
   },
 
   tests: {
-    files: testInventory.files || 0,
-    cases: testInventory.cases || 0,
-    skipped_cases: testInventory.skipped_cases || 0,
-    fixme_cases: testInventory.fixme_cases || 0,
-    pending_cases: testInventory.pending_cases || 0,
+	files: testInventory.files || 0,
+	cases: testInventory.cases || 0,
+	skipped_cases: testInventory.skipped_cases || 0,
+	fixme_cases: testInventory.fixme_cases || 0,
+	pending_cases: testInventory.pending_cases || 0,
   },
 
   risk_summary: {
-    critical_open: (coverageMatrix.gap_analysis?.critical_gaps || []).length,
-    high_open: (coverageMatrix.gap_analysis?.high_gaps || []).length,
-    medium_open: (coverageMatrix.gap_analysis?.medium_gaps || []).length,
-    low_open: (coverageMatrix.gap_analysis?.low_gaps || []).length,
+	critical_open: (coverageMatrix.gap_analysis?.critical_gaps || []).length,
+	high_open: (coverageMatrix.gap_analysis?.high_gaps || []).length,
+	medium_open: (coverageMatrix.gap_analysis?.medium_gaps || []).length,
+	low_open: (coverageMatrix.gap_analysis?.low_gaps || []).length,
   },
 
   heuristics: {
-    endpoint_gaps: endpointGapCount,
-    auth_negative_path_status: authGapCount === 0 ? 'present' : authGapCount <= 2 ? 'partial' : 'none',
-    error_path_status: errorPathGapCount === 0 ? 'present' : errorPathGapCount <= 2 ? 'partial' : 'none',
-    ui_journey_status: mapOptionalHeuristicStatus(uiJourneyGapCount, syntheticOracle),
-    ui_state_status: mapOptionalHeuristicStatus(uiStateGapCount, syntheticOracle),
+	endpoint_gaps: endpointGapCount,
+	auth_negative_path_status: authGapCount === 0 ? 'present' : authGapCount <= 2 ? 'partial' : 'none',
+	error_path_status: errorPathGapCount === 0 ? 'present' : errorPathGapCount <= 2 ? 'partial' : 'none',
+	ui_journey_status: mapOptionalHeuristicStatus(uiJourneyGapCount, syntheticOracle),
+	ui_state_status: mapOptionalHeuristicStatus(uiStateGapCount, syntheticOracle),
   },
 
   blockers: blockers,
   recommendations: coverageMatrix.recommendations,
 
   links: {
-    trace_report_path: '{outputFile}',
-    trace_report_url: '', // populated by CI/CD runner after artifact upload
-    artifact_url: '',
-    journey_evidence_url: '',
+	trace_report_path: '{outputFile}',
+	trace_report_url: '', // populated by CI/CD runner after artifact upload
+	artifact_url: '',
+	journey_evidence_url: '',
   },
 };
 
 if (gateEligible) {
   e2eTraceSummary.gate_status = gateDecision;
   e2eTraceSummary.gate_criteria = {
-    p0_coverage_required: '100%',
-    p0_coverage_actual: `${p0Coverage}%`,
-    p0_status: p0Coverage === 100 ? 'MET' : 'NOT_MET',
-    p1_coverage_target: '90%',
-    p1_coverage_minimum: '80%',
-    p1_coverage_actual: `${effectiveP1Coverage}%`,
-    p1_status: effectiveP1Coverage >= 90 ? 'MET' : effectiveP1Coverage >= 80 ? 'PARTIAL' : 'NOT_MET',
-    overall_coverage_minimum: '80%',
-    overall_coverage_actual: `${overallCoverage}%`,
-    overall_status: overallCoverage >= 80 ? 'MET' : 'NOT_MET',
+	p0_coverage_required: '100%',
+	p0_coverage_actual: `${p0Coverage}%`,
+	p0_status: p0Coverage === 100 ? 'MET' : 'NOT_MET',
+	p1_coverage_target: '90%',
+	p1_coverage_minimum: '80%',
+	p1_coverage_actual: `${effectiveP1Coverage}%`,
+	p1_status: effectiveP1Coverage >= 90 ? 'MET' : effectiveP1Coverage >= 80 ? 'PARTIAL' : 'NOT_MET',
+	overall_coverage_minimum: '80%',
+	overall_coverage_actual: `${overallCoverage}%`,
+	overall_status: overallCoverage >= 80 ? 'MET' : 'NOT_MET',
   };
 }
 
@@ -525,19 +525,19 @@ console.log(`✅ e2e-trace-summary.json written to {e2e_trace_summary_output}`);
 // populated when gateEligible is true, so constructing it outside would throw when !gateEligible.
 if (gateEligible && ['PASS', 'CONCERNS', 'FAIL', 'WAIVED'].includes(gateDecision)) {
   const gateDecisionSlim = {
-    schema_version: '0.1.0',
-    evaluated_at: e2eTraceSummary.snapshot_at,
-    repo: e2eTraceSummary.repo,
-    target: e2eTraceSummary.target,
-    collection_status: e2eTraceSummary.collection_status,
-    gate_basis: e2eTraceSummary.gate_basis,
-    gate_status: gateDecision,
-    rationale: rationale,
-    p0_status: e2eTraceSummary.gate_criteria.p0_status,
-    p1_status: e2eTraceSummary.gate_criteria.p1_status,
-    overall_status: e2eTraceSummary.gate_criteria.overall_status,
-    critical_open: e2eTraceSummary.risk_summary.critical_open,
-    links: e2eTraceSummary.links,
+	schema_version: '0.1.0',
+	evaluated_at: e2eTraceSummary.snapshot_at,
+	repo: e2eTraceSummary.repo,
+	target: e2eTraceSummary.target,
+	collection_status: e2eTraceSummary.collection_status,
+	gate_basis: e2eTraceSummary.gate_basis,
+	gate_status: gateDecision,
+	rationale: rationale,
+	p0_status: e2eTraceSummary.gate_criteria.p0_status,
+	p1_status: e2eTraceSummary.gate_criteria.p1_status,
+	overall_status: e2eTraceSummary.gate_criteria.overall_status,
+	critical_open: e2eTraceSummary.risk_summary.critical_open,
+	links: e2eTraceSummary.links,
   };
   fs.writeFileSync('{gate_decision_output}', JSON.stringify(gateDecisionSlim, null, 2), 'utf8');
   console.log(`✅ gate-decision.json written to {gate_decision_output}`);

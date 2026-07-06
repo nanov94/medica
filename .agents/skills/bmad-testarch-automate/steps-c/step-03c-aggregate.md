@@ -98,8 +98,8 @@ apiTestsOutput.tests.forEach((test) => {
 ```javascript
 if (e2eTestsOutput) {
   e2eTestsOutput.tests.forEach((test) => {
-    fs.writeFileSync(test.file, test.content, 'utf8');
-    console.log(`✅ Created: ${test.file}`);
+	fs.writeFileSync(test.file, test.content, 'utf8');
+	console.log(`✅ Created: ${test.file}`);
   });
 }
 ```
@@ -109,8 +109,8 @@ if (e2eTestsOutput) {
 ```javascript
 if (backendTestsOutput) {
   backendTestsOutput.testsGenerated.forEach((test) => {
-    fs.writeFileSync(test.file, test.content, 'utf8');
-    console.log(`✅ Created: ${test.file}`);
+	fs.writeFileSync(test.file, test.content, 'utf8');
+	console.log(`✅ Created: ${test.file}`);
   });
 }
 ```
@@ -152,24 +152,24 @@ import { test as base } from '@playwright/test';
 
 export const test = base.extend({
   authenticatedUser: async ({ page }, use) => {
-    // Login logic
-    await page.goto('/login');
-    await page.fill('[name="email"]', 'test@example.com');
-    await page.fill('[name="password"]', 'password');
-    await page.click('button[type="submit"]');
-    await page.waitForURL('/dashboard');
+	// Login logic
+	await page.goto('/login');
+	await page.fill('[name="email"]', 'test@example.com');
+	await page.fill('[name="password"]', 'password');
+	await page.click('button[type="submit"]');
+	await page.waitForURL('/dashboard');
 
-    await use(page);
+	await use(page);
   },
 
   authToken: async ({ request }, use) => {
-    // Get auth token for API tests
-    const response = await request.post('/api/auth/login', {
-      data: { email: 'test@example.com', password: 'password' },
-    });
-    const { token } = await response.json();
+	// Get auth token for API tests
+	const response = await request.post('/api/auth/login', {
+	  data: { email: 'test@example.com', password: 'password' },
+	});
+	const { token } = await response.json();
 
-    await use(token);
+	await use(token);
   },
 });
 ```
@@ -199,10 +199,10 @@ import { Page } from '@playwright/test';
 
 export const mockPaymentSuccess = async (page: Page) => {
   await page.route('/api/payment/**', (route) => {
-    route.fulfill({
-      status: 200,
-      body: JSON.stringify({ success: true, transactionId: '12345' }),
-    });
+	route.fulfill({
+	  status: 200,
+	  body: JSON.stringify({ success: true, transactionId: '12345' }),
+	});
   });
 };
 ```
@@ -215,9 +215,9 @@ import { interceptNetworkCall } from '@seontechnologies/playwright-utils/interce
 
 export const observeApiCall = (page: Page, urlPattern: string, method: string = 'GET') => {
   return interceptNetworkCall({
-    page,
-    method,
-    url: urlPattern,
+	page,
+	method,
+	url: urlPattern,
   });
 };
 ```
@@ -235,18 +235,18 @@ const backendCount = backendTestsOutput ? (backendTestsOutput.coverageSummary?.t
 const resolvedMode = subagentContext?.execution?.resolvedMode;
 const subagentExecutionLabel =
   resolvedMode === 'sequential'
-    ? 'SEQUENTIAL (API then dependent workers)'
-    : resolvedMode === 'agent-team'
-      ? 'AGENT-TEAM (parallel worker squad)'
-      : resolvedMode === 'subagent'
-        ? 'SUBAGENT (parallel subagents)'
-        : `PARALLEL (based on ${detected_stack})`;
+	? 'SEQUENTIAL (API then dependent workers)'
+	: resolvedMode === 'agent-team'
+	  ? 'AGENT-TEAM (parallel worker squad)'
+	  : resolvedMode === 'subagent'
+		? 'SUBAGENT (parallel subagents)'
+		: `PARALLEL (based on ${detected_stack})`;
 const performanceGainLabel =
   resolvedMode === 'sequential'
-    ? 'baseline (no parallel speedup)'
-    : resolvedMode === 'agent-team' || resolvedMode === 'subagent'
-      ? '~40-70% faster than sequential'
-      : 'mode-dependent';
+	? 'baseline (no parallel speedup)'
+	: resolvedMode === 'agent-team' || resolvedMode === 'subagent'
+	  ? '~40-70% faster than sequential'
+	  : 'mode-dependent';
 
 const summary = {
   detected_stack: '{detected_stack}',
@@ -259,27 +259,27 @@ const summary = {
   e2e_test_files: e2eTestsOutput ? e2eTestsOutput.tests.length : 0,
   backend_test_files: backendTestsOutput ? backendTestsOutput.testsGenerated.length : 0,
   priority_coverage: {
-    P0:
-      (apiTestsOutput.priority_coverage?.P0 ?? 0) +
-      (e2eTestsOutput?.priority_coverage?.P0 ?? 0) +
-      (backendTestsOutput?.testsGenerated?.reduce((sum, t) => sum + (t.priority_coverage?.P0 ?? 0), 0) ?? 0),
-    P1:
-      (apiTestsOutput.priority_coverage?.P1 ?? 0) +
-      (e2eTestsOutput?.priority_coverage?.P1 ?? 0) +
-      (backendTestsOutput?.testsGenerated?.reduce((sum, t) => sum + (t.priority_coverage?.P1 ?? 0), 0) ?? 0),
-    P2:
-      (apiTestsOutput.priority_coverage?.P2 ?? 0) +
-      (e2eTestsOutput?.priority_coverage?.P2 ?? 0) +
-      (backendTestsOutput?.testsGenerated?.reduce((sum, t) => sum + (t.priority_coverage?.P2 ?? 0), 0) ?? 0),
-    P3:
-      (apiTestsOutput.priority_coverage?.P3 ?? 0) +
-      (e2eTestsOutput?.priority_coverage?.P3 ?? 0) +
-      (backendTestsOutput?.testsGenerated?.reduce((sum, t) => sum + (t.priority_coverage?.P3 ?? 0), 0) ?? 0),
+	P0:
+	  (apiTestsOutput.priority_coverage?.P0 ?? 0) +
+	  (e2eTestsOutput?.priority_coverage?.P0 ?? 0) +
+	  (backendTestsOutput?.testsGenerated?.reduce((sum, t) => sum + (t.priority_coverage?.P0 ?? 0), 0) ?? 0),
+	P1:
+	  (apiTestsOutput.priority_coverage?.P1 ?? 0) +
+	  (e2eTestsOutput?.priority_coverage?.P1 ?? 0) +
+	  (backendTestsOutput?.testsGenerated?.reduce((sum, t) => sum + (t.priority_coverage?.P1 ?? 0), 0) ?? 0),
+	P2:
+	  (apiTestsOutput.priority_coverage?.P2 ?? 0) +
+	  (e2eTestsOutput?.priority_coverage?.P2 ?? 0) +
+	  (backendTestsOutput?.testsGenerated?.reduce((sum, t) => sum + (t.priority_coverage?.P2 ?? 0), 0) ?? 0),
+	P3:
+	  (apiTestsOutput.priority_coverage?.P3 ?? 0) +
+	  (e2eTestsOutput?.priority_coverage?.P3 ?? 0) +
+	  (backendTestsOutput?.testsGenerated?.reduce((sum, t) => sum + (t.priority_coverage?.P3 ?? 0), 0) ?? 0),
   },
   knowledge_fragments_used: [
-    ...apiTestsOutput.knowledge_fragments_used,
-    ...(e2eTestsOutput ? e2eTestsOutput.knowledge_fragments_used : []),
-    ...(backendTestsOutput ? backendTestsOutput.knowledge_fragments_used || [] : []),
+	...apiTestsOutput.knowledge_fragments_used,
+	...(e2eTestsOutput ? e2eTestsOutput.knowledge_fragments_used : []),
+	...(backendTestsOutput ? backendTestsOutput.knowledge_fragments_used || [] : []),
   ],
   subagent_execution: subagentExecutionLabel,
   performance_gain: performanceGainLabel,

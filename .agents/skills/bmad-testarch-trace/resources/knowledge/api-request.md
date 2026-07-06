@@ -36,9 +36,9 @@ import { test } from '@seontechnologies/playwright-utils/api-request/fixtures';
 
 test('should fetch user data', async ({ apiRequest }) => {
   const { status, body } = await apiRequest<User>({
-    method: 'GET',
-    path: '/api/users/123',
-    headers: { Authorization: 'Bearer token' },
+	method: 'GET',
+	path: '/api/users/123',
+	headers: { Authorization: 'Bearer token' },
   });
 
   expect(status).toBe(200);
@@ -66,17 +66,17 @@ import { z } from 'zod';
 // JSON Schema validation
 test('should validate response schema (JSON Schema)', async ({ apiRequest }) => {
   const { status, body } = await apiRequest({
-    method: 'GET',
-    path: '/api/users/123',
-    validateSchema: {
-      type: 'object',
-      required: ['id', 'name', 'email'],
-      properties: {
-        id: { type: 'string' },
-        name: { type: 'string' },
-        email: { type: 'string', format: 'email' },
-      },
-    },
+	method: 'GET',
+	path: '/api/users/123',
+	validateSchema: {
+	  type: 'object',
+	  required: ['id', 'name', 'email'],
+	  properties: {
+		id: { type: 'string' },
+		name: { type: 'string' },
+		email: { type: 'string', format: 'email' },
+	  },
+	},
   });
   // Throws if schema validation fails
   expect(status).toBe(200);
@@ -91,9 +91,9 @@ const UserSchema = z.object({
 
 test('should validate response schema (Zod)', async ({ apiRequest }) => {
   const { status, body } = await apiRequest({
-    method: 'GET',
-    path: '/api/users/123',
-    validateSchema: UserSchema,
+	method: 'GET',
+	path: '/api/users/123',
+	validateSchema: UserSchema,
   });
   // Response body is type-safe AND validated
   expect(status).toBe(200);
@@ -117,15 +117,15 @@ test('should validate response schema (Zod)', async ({ apiRequest }) => {
 ```typescript
 test('should create user', async ({ apiRequest }) => {
   const newUser = {
-    name: 'Jane Doe',
-    email: 'jane@example.com',
+	name: 'Jane Doe',
+	email: 'jane@example.com',
   };
 
   const { status, body } = await apiRequest({
-    method: 'POST',
-    path: '/api/users',
-    body: newUser, // Automatically sent as JSON
-    headers: { Authorization: 'Bearer token' },
+	method: 'POST',
+	path: '/api/users',
+	body: newUser, // Automatically sent as JSON
+	headers: { Authorization: 'Bearer token' },
   });
 
   expect(status).toBe(201);
@@ -135,11 +135,11 @@ test('should create user', async ({ apiRequest }) => {
 // Disable retry for error testing
 test('should handle 500 errors', async ({ apiRequest }) => {
   await expect(
-    apiRequest({
-      method: 'GET',
-      path: '/api/error',
-      retryConfig: { maxRetries: 0 }, // Disable retry
-    }),
+	apiRequest({
+	  method: 'GET',
+	  path: '/api/error',
+	  retryConfig: { maxRetries: 0 }, // Disable retry
+	}),
   ).rejects.toThrow('Request failed with status 500');
 });
 ```
@@ -172,8 +172,8 @@ test.use({ configBaseUrl: 'https://staging-api.example.com' });
 
 test('uses config baseURL', async ({ apiRequest }) => {
   await apiRequest({
-    method: 'GET',
-    path: '/users', // Uses https://staging-api.example.com/users
+	method: 'GET',
+	path: '/users', // Uses https://staging-api.example.com/users
   });
 });
 
@@ -181,14 +181,14 @@ test('uses config baseURL', async ({ apiRequest }) => {
 // playwright.config.ts
 export default defineConfig({
   use: {
-    baseURL: 'https://api.example.com',
+	baseURL: 'https://api.example.com',
   },
 });
 
 test('uses Playwright baseURL', async ({ apiRequest }) => {
   await apiRequest({
-    method: 'GET',
-    path: '/users', // Uses https://api.example.com/users
+	method: 'GET',
+	path: '/users', // Uses https://api.example.com/users
   });
 });
 
@@ -217,18 +217,18 @@ import { test } from '@seontechnologies/playwright-utils/fixtures';
 test('should poll until job completes', async ({ apiRequest, recurse }) => {
   // Create job
   const { body } = await apiRequest({
-    method: 'POST',
-    path: '/api/jobs',
-    body: { type: 'export' },
+	method: 'POST',
+	path: '/api/jobs',
+	body: { type: 'export' },
   });
 
   const jobId = body.id;
 
   // Poll until ready
   const completedJob = await recurse(
-    () => apiRequest({ method: 'GET', path: `/api/jobs/${jobId}` }),
-    (response) => response.body.status === 'completed',
-    { timeout: 60000, interval: 2000 },
+	() => apiRequest({ method: 'GET', path: `/api/jobs/${jobId}` }),
+	(response) => response.body.status === 'completed',
+	{ timeout: 60000, interval: 2000 },
   );
 
   expect(completedJob.body.result).toBeDefined();
@@ -255,42 +255,42 @@ const ORDER_SERVICE = process.env.ORDER_SERVICE_URL || 'http://localhost:3002';
 
 test.describe('Microservice Integration', () => {
   test('should validate cross-service user lookup', async ({ apiRequest }) => {
-    // Create user in user-service
-    const { body: user } = await apiRequest({
-      method: 'POST',
-      path: '/api/users',
-      baseUrl: USER_SERVICE,
-      body: { name: 'Test User', email: 'test@example.com' },
-    });
+	// Create user in user-service
+	const { body: user } = await apiRequest({
+	  method: 'POST',
+	  path: '/api/users',
+	  baseUrl: USER_SERVICE,
+	  body: { name: 'Test User', email: 'test@example.com' },
+	});
 
-    // Create order in order-service (validates user via user-service)
-    const { status, body: order } = await apiRequest({
-      method: 'POST',
-      path: '/api/orders',
-      baseUrl: ORDER_SERVICE,
-      body: {
-        userId: user.id,
-        items: [{ productId: 'prod-1', quantity: 2 }],
-      },
-    });
+	// Create order in order-service (validates user via user-service)
+	const { status, body: order } = await apiRequest({
+	  method: 'POST',
+	  path: '/api/orders',
+	  baseUrl: ORDER_SERVICE,
+	  body: {
+		userId: user.id,
+		items: [{ productId: 'prod-1', quantity: 2 }],
+	  },
+	});
 
-    expect(status).toBe(201);
-    expect(order.userId).toBe(user.id);
+	expect(status).toBe(201);
+	expect(order.userId).toBe(user.id);
   });
 
   test('should reject order for invalid user', async ({ apiRequest }) => {
-    const { status, body } = await apiRequest({
-      method: 'POST',
-      path: '/api/orders',
-      baseUrl: ORDER_SERVICE,
-      body: {
-        userId: 'non-existent-user',
-        items: [{ productId: 'prod-1', quantity: 1 }],
-      },
-    });
+	const { status, body } = await apiRequest({
+	  method: 'POST',
+	  path: '/api/orders',
+	  baseUrl: ORDER_SERVICE,
+	  body: {
+		userId: 'non-existent-user',
+		items: [{ productId: 'prod-1', quantity: 1 }],
+	  },
+	});
 
-    expect(status).toBe(400);
-    expect(body.code).toBe('INVALID_USER');
+	expect(status).toBe(400);
+	expect(body.code).toBe('INVALID_USER');
   });
 });
 ```
@@ -313,53 +313,53 @@ test.describe('GraphQL API', () => {
   const GRAPHQL_ENDPOINT = '/graphql';
 
   test('should query users via GraphQL', async ({ apiRequest }) => {
-    const query = `
-      query GetUsers($limit: Int) {
-        users(limit: $limit) {
-          id
-          name
-          email
-        }
-      }
-    `;
+	const query = `
+	  query GetUsers($limit: Int) {
+		users(limit: $limit) {
+		  id
+		  name
+		  email
+		}
+	  }
+	`;
 
-    const { status, body } = await apiRequest({
-      method: 'POST',
-      path: GRAPHQL_ENDPOINT,
-      body: {
-        query,
-        variables: { limit: 10 },
-      },
-    });
+	const { status, body } = await apiRequest({
+	  method: 'POST',
+	  path: GRAPHQL_ENDPOINT,
+	  body: {
+		query,
+		variables: { limit: 10 },
+	  },
+	});
 
-    expect(status).toBe(200);
-    expect(body.errors).toBeUndefined();
-    expect(body.data.users).toHaveLength(10);
+	expect(status).toBe(200);
+	expect(body.errors).toBeUndefined();
+	expect(body.data.users).toHaveLength(10);
   });
 
   test('should create user via mutation', async ({ apiRequest }) => {
-    const mutation = `
-      mutation CreateUser($input: CreateUserInput!) {
-        createUser(input: $input) {
-          id
-          name
-        }
-      }
-    `;
+	const mutation = `
+	  mutation CreateUser($input: CreateUserInput!) {
+		createUser(input: $input) {
+		  id
+		  name
+		}
+	  }
+	`;
 
-    const { status, body } = await apiRequest({
-      method: 'POST',
-      path: GRAPHQL_ENDPOINT,
-      body: {
-        query: mutation,
-        variables: {
-          input: { name: 'GraphQL User', email: 'gql@example.com' },
-        },
-      },
-    });
+	const { status, body } = await apiRequest({
+	  method: 'POST',
+	  path: GRAPHQL_ENDPOINT,
+	  body: {
+		query: mutation,
+		variables: {
+		  input: { name: 'GraphQL User', email: 'gql@example.com' },
+		},
+	  },
+	});
 
-    expect(status).toBe(200);
-    expect(body.data.createUser.id).toBeDefined();
+	expect(status).toBe(200);
+	expect(body.data.createUser.id).toBeDefined();
   });
 });
 ```
@@ -386,9 +386,9 @@ import { test, expect } from '@seontechnologies/playwright-utils/api-request/fix
 // --- Basic usage: operation replaces method + path ---
 test('should upsert person via operation overload', async ({ apiRequest }) => {
   const { status, body } = await apiRequest({
-    operation: upsertPersonv2({ customerId }),
-    headers: getHeaders(customerId),
-    body: personInput, // compile-time typed as Schemas.PersonInput
+	operation: upsertPersonv2({ customerId }),
+	headers: getHeaders(customerId),
+	body: personInput, // compile-time typed as Schemas.PersonInput
   });
 
   expect(status).toBe(200);
@@ -398,9 +398,9 @@ test('should upsert person via operation overload', async ({ apiRequest }) => {
 // --- Typed query parameters (replaces string concatenation) ---
 test('should list people with typed query', async ({ apiRequest }) => {
   const { body } = await apiRequest({
-    operation: getPeoplev2({ customerId }),
-    headers: getHeaders(customerId),
-    query: { page: 0, page_size: 5 }, // typed from operation's query definition
+	operation: getPeoplev2({ customerId }),
+	headers: getHeaders(customerId),
+	query: { page: 0, page_size: 5 }, // typed from operation's query definition
   });
 
   expect(body.items).toHaveLength(5);
@@ -409,12 +409,12 @@ test('should list people with typed query', async ({ apiRequest }) => {
 // --- Params escape hatch (pre-formatted query strings) ---
 test('should fetch billing history with raw params', async ({ apiRequest }) => {
   const { body } = await apiRequest({
-    operation: getBillingHistoryv2({ customerId }),
-    headers: getHeaders(customerId),
-    params: {
-      'filters[start_date]': getThisMonthTimestamp(),
-      'filters[date_type]': 'MONTH',
-    },
+	operation: getBillingHistoryv2({ customerId }),
+	headers: getHeaders(customerId),
+	params: {
+	  'filters[start_date]': getThisMonthTimestamp(),
+	  'filters[date_type]': 'MONTH',
+	},
   });
 
   expect(body.entries.length).toBeGreaterThan(0);
@@ -423,27 +423,27 @@ test('should fetch billing history with raw params', async ({ apiRequest }) => {
 // --- Works with recurse (polling) ---
 test('should poll until person is reviewed', async ({ apiRequest, recurse }) => {
   await recurse(
-    async () =>
-      apiRequest({
-        operation: getPersonv2({ customerId, hash }),
-        headers: getHeaders(customerId),
-      }),
-    (res) => {
-      expect(res.status).toBe(200);
-      expect(res.body.status).toBe('REVIEWED');
-    },
-    { timeout: 30000, interval: 1000 },
+	async () =>
+	  apiRequest({
+		operation: getPersonv2({ customerId, hash }),
+		headers: getHeaders(customerId),
+	  }),
+	(res) => {
+	  expect(res.status).toBe(200);
+	  expect(res.body.status).toBe('REVIEWED');
+	},
+	{ timeout: 30000, interval: 1000 },
   );
 });
 
 // --- Schema validation chains work identically ---
 test('should create movie with schema validation', async ({ apiRequest }) => {
   const { body } = await apiRequest({
-    operation: createMovieOp,
-    headers: commonHeaders(authToken),
-    body: movie,
+	operation: createMovieOp,
+	headers: commonHeaders(authToken),
+	body: movie,
   }).validateSchema(CreateMovieResponseSchema, {
-    shape: { status: 200, data: { name: movie.name } },
+	shape: { status: 200, data: { name: movie.name } },
   });
 
   expect(body.data.id).toBeDefined();

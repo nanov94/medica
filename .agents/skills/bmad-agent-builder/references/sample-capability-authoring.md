@@ -34,9 +34,9 @@ A folder with multiple files for complex capabilities — mini-workflows with mu
 ```
 capabilities/
 └── pitch-builder/
-    ├── pitch-builder.md     # Main guidance
-    ├── structure.md         # Pitch structure reference
-    └── examples.md          # Example pitches for tone
+	├── pitch-builder.md     # Main guidance
+	├── structure.md         # Pitch structure reference
+	└── examples.md          # Example pitches for tone
 ```
 
 ### External Skill Reference

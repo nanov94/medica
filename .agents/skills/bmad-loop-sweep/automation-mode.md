@@ -12,67 +12,67 @@ field-by-field, and will kill this session after your final turn.
 
   ```json
   {
-    "workflow": "deferred-sweep-triage",
-    "open_ids": ["DW-1", "DW-3", "..."],
-    "already_resolved": [{ "id": "DW-1", "evidence": "<file:line or commit that resolved it>" }],
-    "bundles": [
-      {
-        "name": "<kebab-case-name>",
-        "dw_ids": ["DW-3"],
-        "intent": "<2-6 sentences: the one cohesive goal>"
-      }
-    ],
-    "blocked": [{ "id": "DW-4", "blocker": "<named story/epic that must land first>" }],
-    "skip": [{ "id": "DW-9", "reason": "<why this is moot/superseded>" }],
-    "decisions": [
-      {
-        "id": "DW-7",
-        "question": "<the choice the human must make>",
-        "context": "<2-4 sentences of code-grounded context>",
-        "options": [
-          {
-            "key": "1",
-            "label": "<short label>",
-            "effect": "build",
-            "intent": "<what a dev session would implement>"
-          },
-          {
-            "key": "2",
-            "label": "<short label>",
-            "effect": "close",
-            "resolution": "<optional: why closing is fine>"
-          },
-          { "key": "3", "label": "<short label>", "effect": "keep-open" }
-        ],
-        "recommendation": "1"
-      }
-    ],
-    "escalations": []
+	"workflow": "deferred-sweep-triage",
+	"open_ids": ["DW-1", "DW-3", "..."],
+	"already_resolved": [{ "id": "DW-1", "evidence": "<file:line or commit that resolved it>" }],
+	"bundles": [
+	  {
+		"name": "<kebab-case-name>",
+		"dw_ids": ["DW-3"],
+		"intent": "<2-6 sentences: the one cohesive goal>"
+	  }
+	],
+	"blocked": [{ "id": "DW-4", "blocker": "<named story/epic that must land first>" }],
+	"skip": [{ "id": "DW-9", "reason": "<why this is moot/superseded>" }],
+	"decisions": [
+	  {
+		"id": "DW-7",
+		"question": "<the choice the human must make>",
+		"context": "<2-4 sentences of code-grounded context>",
+		"options": [
+		  {
+			"key": "1",
+			"label": "<short label>",
+			"effect": "build",
+			"intent": "<what a dev session would implement>"
+		  },
+		  {
+			"key": "2",
+			"label": "<short label>",
+			"effect": "close",
+			"resolution": "<optional: why closing is fine>"
+		  },
+		  { "key": "3", "label": "<short label>", "effect": "keep-open" }
+		],
+		"recommendation": "1"
+	  }
+	],
+	"escalations": []
   }
   ```
 
 - Validation rules the orchestrator enforces (a violation fails the whole
   result and burns a retry):
   - `open_ids` must list exactly the ledger's `status: open` entries — the
-    orchestrator parses the ledger itself and compares.
+	orchestrator parses the ledger itself and compares.
   - Every open id appears in exactly ONE of already_resolved / bundles /
-    blocked / skip / decisions. No misses, no duplicates, no invented ids.
+	blocked / skip / decisions. No misses, no duplicates, no invented ids.
   - Bundle names: `^[a-z0-9][a-z0-9-]{1,39}$`, unique, non-empty `dw_ids`,
-    non-empty `intent`.
+	non-empty `intent`.
   - Every `already_resolved` entry needs non-empty `evidence`; every
-    `blocked` a `blocker`; every `skip` a `reason`.
+	`blocked` a `blocker`; every `skip` a `reason`.
   - Decisions: >= 2 options with unique keys, `effect` one of
-    `build|close|keep-open`, `intent` required when effect is `build`,
-    `recommendation` must be one of the option keys.
+	`build|close|keep-open`, `intent` required when effect is `build`,
+	`recommendation` must be one of the option keys.
 
 - **Migration sessions** (`--migrate`, see `./migration-mode.md`) use this
   result schema instead:
 
   ```json
   {
-    "workflow": "deferred-sweep-migrate",
-    "mapping": [{ "key": "<manifest key>", "dw_id": "DW-12" }],
-    "escalations": []
+	"workflow": "deferred-sweep-migrate",
+	"mapping": [{ "key": "<manifest key>", "dw_id": "DW-12" }],
+	"escalations": []
   }
   ```
 
@@ -90,13 +90,13 @@ field-by-field, and will kill this session after your final turn.
 
   ```json
   {
-    "escalations": [
-      {
-        "type": "<short-kebab-kind>",
-        "severity": "CRITICAL|PREFERENCE",
-        "detail": "<one or two sentences>"
-      }
-    ]
+	"escalations": [
+	  {
+		"type": "<short-kebab-kind>",
+		"severity": "CRITICAL|PREFERENCE",
+		"detail": "<one or two sentences>"
+	  }
+	]
   }
   ```
 

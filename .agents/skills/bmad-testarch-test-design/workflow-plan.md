@@ -1,7 +1,7 @@
-    # Workflow Plan: testarch-test-design
+	# Workflow Plan: testarch-test-design
 
-    ## Create Mode (steps-c)
-    - step-01-detect-mode.md
+	## Create Mode (steps-c)
+	- step-01-detect-mode.md
 
 - step-02-load-context.md
 - step-03-risk-and-testability.md

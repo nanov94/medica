@@ -1,7 +1,7 @@
-    # Workflow Plan: testarch-framework
+	# Workflow Plan: testarch-framework
 
-    ## Create Mode (steps-c)
-    - step-01-preflight.md
+	## Create Mode (steps-c)
+	- step-01-preflight.md
 
 - step-02-select-framework.md
 - step-03-scaffold-framework.md

@@ -90,8 +90,8 @@ Emit each file from its matching template in this builder's `assets/`, applying 
 │   ├── CAPABILITIES-template.md   # Capability registry (memory/autonomous)
 │   └── PULSE-template.md          # Autonomous only
 └── scripts/
-    ├── wake.py                    # Memory/autonomous only, loads the whole sanctum in one pass on activation
-    └── init-sanctum.py            # Memory/autonomous only, scaffolds the sanctum deterministically
+	├── wake.py                    # Memory/autonomous only, loads the whole sanctum in one pass on activation
+	└── init-sanctum.py            # Memory/autonomous only, scaffolds the sanctum deterministically
 ```
 
 | Concern | Stateless | Memory | Autonomous |

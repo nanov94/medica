@@ -8,9 +8,9 @@ The default invocation is headless: input goes in, JSON comes out. The contract 
 {
   "status": "complete",
   "files": [
-    "_bmad-output/specs/spec-quarter-drop/SPEC.md",
-    "_bmad-output/specs/spec-quarter-drop/glossary.md",
-    "_bmad-output/specs/spec-quarter-drop/.memlog.md"
+	"_bmad-output/specs/spec-quarter-drop/SPEC.md",
+	"_bmad-output/specs/spec-quarter-drop/glossary.md",
+	"_bmad-output/specs/spec-quarter-drop/.memlog.md"
   ]
 }
 ```

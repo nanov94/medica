@@ -43,121 +43,121 @@ const provider = new PactV3({
 
 describe('User API Contract', () => {
   describe('GET /users/:id', () => {
-    it('should return user when user exists', async () => {
-      // Arrange: Define expected interaction
-      await provider
-        .given('user with id 1 exists') // Provider state
-        .uponReceiving('a request for user 1')
-        .withRequest({
-          method: 'GET',
-          path: '/users/1',
-          headers: {
-            Accept: 'application/json',
-            Authorization: like('Bearer token123'), // Matcher: any string
-          },
-        })
-        .willRespondWith({
-          status: 200,
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: like({
-            id: integer(1),
-            name: string('John Doe'),
-            email: string('john@example.com'),
-            role: string('user'),
-            createdAt: string('2025-01-15T10:00:00Z'),
-          }),
-        })
-        .executeTest(async (mockServer) => {
-          // Act: Call consumer code against mock server
-          const user = await getUserById(1, {
-            baseURL: mockServer.url,
-            headers: { Authorization: 'Bearer token123' },
-          });
+	it('should return user when user exists', async () => {
+	  // Arrange: Define expected interaction
+	  await provider
+		.given('user with id 1 exists') // Provider state
+		.uponReceiving('a request for user 1')
+		.withRequest({
+		  method: 'GET',
+		  path: '/users/1',
+		  headers: {
+			Accept: 'application/json',
+			Authorization: like('Bearer token123'), // Matcher: any string
+		  },
+		})
+		.willRespondWith({
+		  status: 200,
+		  headers: {
+			'Content-Type': 'application/json',
+		  },
+		  body: like({
+			id: integer(1),
+			name: string('John Doe'),
+			email: string('john@example.com'),
+			role: string('user'),
+			createdAt: string('2025-01-15T10:00:00Z'),
+		  }),
+		})
+		.executeTest(async (mockServer) => {
+		  // Act: Call consumer code against mock server
+		  const user = await getUserById(1, {
+			baseURL: mockServer.url,
+			headers: { Authorization: 'Bearer token123' },
+		  });
 
-          // Assert: Validate consumer behavior
-          expect(user).toEqual(
-            expect.objectContaining({
-              id: 1,
-              name: 'John Doe',
-              email: 'john@example.com',
-              role: 'user',
-            }),
-          );
-        });
-    });
+		  // Assert: Validate consumer behavior
+		  expect(user).toEqual(
+			expect.objectContaining({
+			  id: 1,
+			  name: 'John Doe',
+			  email: 'john@example.com',
+			  role: 'user',
+			}),
+		  );
+		});
+	});
 
-    it('should handle 404 when user does not exist', async () => {
-      await provider
-        .given('user with id 999 does not exist')
-        .uponReceiving('a request for non-existent user')
-        .withRequest({
-          method: 'GET',
-          path: '/users/999',
-          headers: { Accept: 'application/json' },
-        })
-        .willRespondWith({
-          status: 404,
-          headers: { 'Content-Type': 'application/json' },
-          body: {
-            error: 'User not found',
-            code: 'USER_NOT_FOUND',
-          },
-        })
-        .executeTest(async (mockServer) => {
-          // Act & Assert: Consumer handles 404 gracefully
-          await expect(getUserById(999, { baseURL: mockServer.url })).rejects.toThrow('User not found');
-        });
-    });
+	it('should handle 404 when user does not exist', async () => {
+	  await provider
+		.given('user with id 999 does not exist')
+		.uponReceiving('a request for non-existent user')
+		.withRequest({
+		  method: 'GET',
+		  path: '/users/999',
+		  headers: { Accept: 'application/json' },
+		})
+		.willRespondWith({
+		  status: 404,
+		  headers: { 'Content-Type': 'application/json' },
+		  body: {
+			error: 'User not found',
+			code: 'USER_NOT_FOUND',
+		  },
+		})
+		.executeTest(async (mockServer) => {
+		  // Act & Assert: Consumer handles 404 gracefully
+		  await expect(getUserById(999, { baseURL: mockServer.url })).rejects.toThrow('User not found');
+		});
+	});
   });
 
   describe('POST /users', () => {
-    it('should create user and return 201', async () => {
-      const newUser: Omit<User, 'id' | 'createdAt'> = {
-        name: 'Jane Smith',
-        email: 'jane@example.com',
-        role: 'admin',
-      };
+	it('should create user and return 201', async () => {
+	  const newUser: Omit<User, 'id' | 'createdAt'> = {
+		name: 'Jane Smith',
+		email: 'jane@example.com',
+		role: 'admin',
+	  };
 
-      await provider
-        .given('no users exist')
-        .uponReceiving('a request to create a user')
-        .withRequest({
-          method: 'POST',
-          path: '/users',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-          },
-          body: newUser,
-        })
-        .willRespondWith({
-          status: 201,
-          headers: { 'Content-Type': 'application/json' },
-          body: like({
-            id: integer(2),
-            name: string('Jane Smith'),
-            email: string('jane@example.com'),
-            role: string('admin'),
-            createdAt: string('2025-01-15T11:00:00Z'),
-          }),
-        })
-        .executeTest(async (mockServer) => {
-          const createdUser = await createUser(newUser, {
-            baseURL: mockServer.url,
-          });
+	  await provider
+		.given('no users exist')
+		.uponReceiving('a request to create a user')
+		.withRequest({
+		  method: 'POST',
+		  path: '/users',
+		  headers: {
+			'Content-Type': 'application/json',
+			Accept: 'application/json',
+		  },
+		  body: newUser,
+		})
+		.willRespondWith({
+		  status: 201,
+		  headers: { 'Content-Type': 'application/json' },
+		  body: like({
+			id: integer(2),
+			name: string('Jane Smith'),
+			email: string('jane@example.com'),
+			role: string('admin'),
+			createdAt: string('2025-01-15T11:00:00Z'),
+		  }),
+		})
+		.executeTest(async (mockServer) => {
+		  const createdUser = await createUser(newUser, {
+			baseURL: mockServer.url,
+		  });
 
-          expect(createdUser).toEqual(
-            expect.objectContaining({
-              id: expect.any(Number),
-              name: 'Jane Smith',
-              email: 'jane@example.com',
-              role: 'admin',
-            }),
-          );
-        });
-    });
+		  expect(createdUser).toEqual(
+			expect.objectContaining({
+			  id: expect.any(Number),
+			  name: 'Jane Smith',
+			  email: 'jane@example.com',
+			  role: 'admin',
+			}),
+		  );
+		});
+	});
   });
 });
 ```
@@ -167,9 +167,9 @@ describe('User API Contract', () => {
 ```json
 {
   "scripts": {
-    "test:pact:consumer": "./scripts/check-pact-determinism.sh 'npm run test:pact:consumer:run' 3 ./pacts",
-    "test:pact:consumer:run": "vitest run --config vitest.config.pact.ts",
-    "publish:pact": ". ./scripts/env-setup.sh && ./scripts/publish-pact.sh"
+	"test:pact:consumer": "./scripts/check-pact-determinism.sh 'npm run test:pact:consumer:run' 3 ./pacts",
+	"test:pact:consumer:run": "vitest run --config vitest.config.pact.ts",
+	"publish:pact": ". ./scripts/env-setup.sh && ./scripts/publish-pact.sh"
   }
 }
 ```
@@ -208,71 +208,71 @@ describe('Pact Provider Verification', () => {
   const PORT = 3001;
 
   beforeAll(async () => {
-    // Start provider server
-    serverInstance = server.listen(PORT);
-    console.log(`Provider server running on port ${PORT}`);
+	// Start provider server
+	serverInstance = server.listen(PORT);
+	console.log(`Provider server running on port ${PORT}`);
   });
 
   afterAll(async () => {
-    // Cleanup
-    await serverInstance.close();
+	// Cleanup
+	await serverInstance.close();
   });
 
   it('should verify pacts from all consumers', async () => {
-    const opts: VerifierOptions = {
-      // Provider details
-      provider: 'user-api-service',
-      providerBaseUrl: `http://localhost:${PORT}`,
+	const opts: VerifierOptions = {
+	  // Provider details
+	  provider: 'user-api-service',
+	  providerBaseUrl: `http://localhost:${PORT}`,
 
-      // Pact Broker configuration
-      pactBrokerUrl: process.env.PACT_BROKER_BASE_URL,
-      pactBrokerToken: process.env.PACT_BROKER_TOKEN,
-      publishVerificationResult: process.env.CI === 'true',
-      providerVersion: process.env.GITHUB_SHA || 'dev',
+	  // Pact Broker configuration
+	  pactBrokerUrl: process.env.PACT_BROKER_BASE_URL,
+	  pactBrokerToken: process.env.PACT_BROKER_TOKEN,
+	  publishVerificationResult: process.env.CI === 'true',
+	  providerVersion: process.env.GITHUB_SHA || 'dev',
 
-      // State handlers: Setup provider state for each interaction
-      stateHandlers: {
-        'user with id 1 exists': async () => {
-          await seedDatabase({
-            users: [
-              {
-                id: 1,
-                name: 'John Doe',
-                email: 'john@example.com',
-                role: 'user',
-                createdAt: '2025-01-15T10:00:00Z',
-              },
-            ],
-          });
-          return 'User seeded successfully';
-        },
+	  // State handlers: Setup provider state for each interaction
+	  stateHandlers: {
+		'user with id 1 exists': async () => {
+		  await seedDatabase({
+			users: [
+			  {
+				id: 1,
+				name: 'John Doe',
+				email: 'john@example.com',
+				role: 'user',
+				createdAt: '2025-01-15T10:00:00Z',
+			  },
+			],
+		  });
+		  return 'User seeded successfully';
+		},
 
-        'user with id 999 does not exist': async () => {
-          // Ensure user doesn't exist
-          await resetDatabase();
-          return 'Database reset';
-        },
+		'user with id 999 does not exist': async () => {
+		  // Ensure user doesn't exist
+		  await resetDatabase();
+		  return 'Database reset';
+		},
 
-        'no users exist': async () => {
-          await resetDatabase();
-          return 'Database empty';
-        },
-      },
+		'no users exist': async () => {
+		  await resetDatabase();
+		  return 'Database empty';
+		},
+	  },
 
-      // Request filters: Add auth headers to all requests
-      requestFilter: (req, res, next) => {
-        // Mock authentication for verification
-        req.headers['x-user-id'] = 'test-user';
-        req.headers['authorization'] = 'Bearer valid-test-token';
-        next();
-      },
+	  // Request filters: Add auth headers to all requests
+	  requestFilter: (req, res, next) => {
+		// Mock authentication for verification
+		req.headers['x-user-id'] = 'test-user';
+		req.headers['authorization'] = 'Bearer valid-test-token';
+		next();
+	  },
 
-      // Timeout for verification
-      timeout: 30000,
-    };
+	  // Timeout for verification
+	  timeout: 30000,
+	};
 
-    // Run verification
-    await new Verifier(opts).verifyProvider();
+	// Run verification
+	await new Verifier(opts).verifyProvider();
   });
 });
 ```
@@ -286,39 +286,39 @@ name: Pact Provider Verification
 on:
   pull_request:
   push:
-    branches: [main]
+	branches: [main]
 
 jobs:
   verify-contracts:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+	runs-on: ubuntu-latest
+	steps:
+	  - uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: '.nvmrc'
+	  - name: Setup Node.js
+		uses: actions/setup-node@v4
+		with:
+		  node-version-file: '.nvmrc'
 
-      - name: Install dependencies
-        run: npm ci
+	  - name: Install dependencies
+		run: npm ci
 
-      - name: Start database
-        run: docker-compose up -d postgres
+	  - name: Start database
+		run: docker-compose up -d postgres
 
-      - name: Run migrations
-        run: npm run db:migrate
+	  - name: Run migrations
+		run: npm run db:migrate
 
-      - name: Verify pacts
-        run: npm run test:pact:provider:remote:contract
-        env:
-          PACT_BROKER_BASE_URL: ${{ secrets.PACT_BROKER_BASE_URL }}
-          PACT_BROKER_TOKEN: ${{ secrets.PACT_BROKER_TOKEN }}
-          GITHUB_SHA: ${{ github.sha }}
-          GITHUB_BRANCH: ${{ github.head_ref || github.ref_name }}
+	  - name: Verify pacts
+		run: npm run test:pact:provider:remote:contract
+		env:
+		  PACT_BROKER_BASE_URL: ${{ secrets.PACT_BROKER_BASE_URL }}
+		  PACT_BROKER_TOKEN: ${{ secrets.PACT_BROKER_TOKEN }}
+		  GITHUB_SHA: ${{ github.sha }}
+		  GITHUB_BRANCH: ${{ github.head_ref || github.ref_name }}
 
-      - name: Can I Deploy?
-        if: github.ref == 'refs/heads/main'
-        run: npm run can:i:deploy:provider
+	  - name: Can I Deploy?
+		if: github.ref == 'refs/heads/main'
+		run: npm run can:i:deploy:provider
 ```
 
 **Key Points**:
@@ -344,35 +344,35 @@ name: Pact Consumer Tests
 on:
   pull_request:
   push:
-    branches: [main]
+	branches: [main]
 
 jobs:
   consumer-tests:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+	runs-on: ubuntu-latest
+	steps:
+	  - uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: '.nvmrc'
+	  - name: Setup Node.js
+		uses: actions/setup-node@v4
+		with:
+		  node-version-file: '.nvmrc'
 
-      - name: Install dependencies
-        run: npm ci
+	  - name: Install dependencies
+		run: npm ci
 
-      - name: Run consumer contract tests
-        run: npm run test:pact:consumer
+	  - name: Run consumer contract tests
+		run: npm run test:pact:consumer
 
-      - name: Publish pacts to broker
-        run: npm run publish:pact
+	  - name: Publish pacts to broker
+		run: npm run publish:pact
 
-      - name: Can I deploy consumer? (main only)
-        if: github.ref == 'refs/heads/main' && env.PACT_BREAKING_CHANGE != 'true'
-        run: npm run can:i:deploy:consumer
+	  - name: Can I deploy consumer? (main only)
+		if: github.ref == 'refs/heads/main' && env.PACT_BREAKING_CHANGE != 'true'
+		run: npm run can:i:deploy:consumer
 
-      - name: Record consumer deployment (main only)
-        if: github.ref == 'refs/heads/main'
-        run: npm run record:consumer:deployment --env=dev
+	  - name: Record consumer deployment (main only)
+		if: github.ref == 'refs/heads/main'
+		run: npm run record:consumer:deployment --env=dev
 ```
 
 ```yaml
@@ -382,42 +382,42 @@ name: Pact Provider Verification
 on:
   pull_request:
   push:
-    branches: [main]
+	branches: [main]
   repository_dispatch:
-    types: [pact_changed] # Webhook from Pact Broker
+	types: [pact_changed] # Webhook from Pact Broker
 
 jobs:
   verify-contracts:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+	runs-on: ubuntu-latest
+	steps:
+	  - uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version-file: '.nvmrc'
+	  - name: Setup Node.js
+		uses: actions/setup-node@v4
+		with:
+		  node-version-file: '.nvmrc'
 
-      - name: Install dependencies
-        run: npm ci
+	  - name: Install dependencies
+		run: npm ci
 
-      - name: Start dependencies
-        run: docker-compose up -d
+	  - name: Start dependencies
+		run: docker-compose up -d
 
-      - name: Run provider verification
-        run: npm run test:pact:provider:remote:contract
-        env:
-          PACT_BROKER_BASE_URL: ${{ secrets.PACT_BROKER_BASE_URL }}
-          PACT_BROKER_TOKEN: ${{ secrets.PACT_BROKER_TOKEN }}
-          GITHUB_SHA: ${{ github.sha }}
-          GITHUB_BRANCH: ${{ github.head_ref || github.ref_name }}
+	  - name: Run provider verification
+		run: npm run test:pact:provider:remote:contract
+		env:
+		  PACT_BROKER_BASE_URL: ${{ secrets.PACT_BROKER_BASE_URL }}
+		  PACT_BROKER_TOKEN: ${{ secrets.PACT_BROKER_TOKEN }}
+		  GITHUB_SHA: ${{ github.sha }}
+		  GITHUB_BRANCH: ${{ github.head_ref || github.ref_name }}
 
-      - name: Can I deploy provider? (main only)
-        if: github.ref == 'refs/heads/main' && env.PACT_BREAKING_CHANGE != 'true'
-        run: npm run can:i:deploy:provider
+	  - name: Can I deploy provider? (main only)
+		if: github.ref == 'refs/heads/main' && env.PACT_BREAKING_CHANGE != 'true'
+		run: npm run can:i:deploy:provider
 
-      - name: Record provider deployment (main only)
-        if: github.ref == 'refs/heads/main'
-        run: npm run record:provider:deployment --env=dev
+	  - name: Record provider deployment (main only)
+		if: github.ref == 'refs/heads/main'
+		run: npm run record:provider:deployment --env=dev
 ```
 
 **Pact Broker Webhook Configuration**:
@@ -425,26 +425,26 @@ jobs:
 ```json
 {
   "events": [
-    {
-      "name": "contract_content_changed"
-    }
+	{
+	  "name": "contract_content_changed"
+	}
   ],
   "request": {
-    "method": "POST",
-    "url": "https://api.github.com/repos/your-org/user-api/dispatches",
-    "headers": {
-      "Authorization": "Bearer ${user.githubToken}",
-      "Content-Type": "application/json",
-      "Accept": "application/vnd.github.v3+json"
-    },
-    "body": {
-      "event_type": "pact_changed",
-      "client_payload": {
-        "pact_url": "${pactbroker.pactUrl}",
-        "consumer": "${pactbroker.consumerName}",
-        "provider": "${pactbroker.providerName}"
-      }
-    }
+	"method": "POST",
+	"url": "https://api.github.com/repos/your-org/user-api/dispatches",
+	"headers": {
+	  "Authorization": "Bearer ${user.githubToken}",
+	  "Content-Type": "application/json",
+	  "Accept": "application/vnd.github.v3+json"
+	},
+	"body": {
+	  "event_type": "pact_changed",
+	  "client_payload": {
+		"pact_url": "${pactbroker.pactUrl}",
+		"consumer": "${pactbroker.consumerName}",
+		"provider": "${pactbroker.providerName}"
+	  }
+	}
   }
 }
 ```
@@ -484,38 +484,38 @@ describe('User API Resilience Contract', () => {
    * Verifies consumer handles server errors gracefully
    */
   it('should handle 500 errors with retry logic', async () => {
-    await provider
-      .given('server is experiencing errors')
-      .uponReceiving('a request that returns 500')
-      .withRequest({
-        method: 'GET',
-        path: '/users/1',
-        headers: { Accept: 'application/json' },
-      })
-      .willRespondWith({
-        status: 500,
-        headers: { 'Content-Type': 'application/json' },
-        body: {
-          error: 'Internal server error',
-          code: 'INTERNAL_ERROR',
-          retryable: true,
-        },
-      })
-      .executeTest(async (mockServer) => {
-        // Consumer should retry on 500
-        try {
-          await getUserById(1, {
-            baseURL: mockServer.url,
-            retries: 3,
-            retryDelay: 100,
-          });
-          fail('Should have thrown error after retries');
-        } catch (error) {
-          expect(error).toBeInstanceOf(ApiError);
-          expect((error as ApiError).code).toBe('INTERNAL_ERROR');
-          expect((error as ApiError).retryable).toBe(true);
-        }
-      });
+	await provider
+	  .given('server is experiencing errors')
+	  .uponReceiving('a request that returns 500')
+	  .withRequest({
+		method: 'GET',
+		path: '/users/1',
+		headers: { Accept: 'application/json' },
+	  })
+	  .willRespondWith({
+		status: 500,
+		headers: { 'Content-Type': 'application/json' },
+		body: {
+		  error: 'Internal server error',
+		  code: 'INTERNAL_ERROR',
+		  retryable: true,
+		},
+	  })
+	  .executeTest(async (mockServer) => {
+		// Consumer should retry on 500
+		try {
+		  await getUserById(1, {
+			baseURL: mockServer.url,
+			retries: 3,
+			retryDelay: 100,
+		  });
+		  fail('Should have thrown error after retries');
+		} catch (error) {
+		  expect(error).toBeInstanceOf(ApiError);
+		  expect((error as ApiError).code).toBe('INTERNAL_ERROR');
+		  expect((error as ApiError).retryable).toBe(true);
+		}
+	  });
   });
 
   /**
@@ -523,37 +523,37 @@ describe('User API Resilience Contract', () => {
    * Verifies consumer respects rate limits
    */
   it('should handle 429 rate limit with backoff', async () => {
-    await provider
-      .given('rate limit exceeded for user')
-      .uponReceiving('a request that is rate limited')
-      .withRequest({
-        method: 'GET',
-        path: '/users/1',
-      })
-      .willRespondWith({
-        status: 429,
-        headers: {
-          'Content-Type': 'application/json',
-          'Retry-After': '60', // Retry after 60 seconds
-        },
-        body: {
-          error: 'Too many requests',
-          code: 'RATE_LIMIT_EXCEEDED',
-        },
-      })
-      .executeTest(async (mockServer) => {
-        try {
-          await getUserById(1, {
-            baseURL: mockServer.url,
-            respectRateLimit: true,
-          });
-          fail('Should have thrown rate limit error');
-        } catch (error) {
-          expect(error).toBeInstanceOf(ApiError);
-          expect((error as ApiError).code).toBe('RATE_LIMIT_EXCEEDED');
-          expect((error as ApiError).retryAfter).toBe(60);
-        }
-      });
+	await provider
+	  .given('rate limit exceeded for user')
+	  .uponReceiving('a request that is rate limited')
+	  .withRequest({
+		method: 'GET',
+		path: '/users/1',
+	  })
+	  .willRespondWith({
+		status: 429,
+		headers: {
+		  'Content-Type': 'application/json',
+		  'Retry-After': '60', // Retry after 60 seconds
+		},
+		body: {
+		  error: 'Too many requests',
+		  code: 'RATE_LIMIT_EXCEEDED',
+		},
+	  })
+	  .executeTest(async (mockServer) => {
+		try {
+		  await getUserById(1, {
+			baseURL: mockServer.url,
+			respectRateLimit: true,
+		  });
+		  fail('Should have thrown rate limit error');
+		} catch (error) {
+		  expect(error).toBeInstanceOf(ApiError);
+		  expect((error as ApiError).code).toBe('RATE_LIMIT_EXCEEDED');
+		  expect((error as ApiError).retryAfter).toBe(60);
+		}
+	  });
   });
 
   /**
@@ -561,31 +561,31 @@ describe('User API Resilience Contract', () => {
    * Verifies consumer has appropriate timeout configuration
    */
   it('should timeout after 10 seconds', async () => {
-    await provider
-      .given('server is slow to respond')
-      .uponReceiving('a request that times out')
-      .withRequest({
-        method: 'GET',
-        path: '/users/1',
-      })
-      .willRespondWith({
-        status: 200,
-        headers: { 'Content-Type': 'application/json' },
-        body: like({ id: 1, name: 'John' }),
-      })
-      .withDelay(15000) // Simulate 15 second delay
-      .executeTest(async (mockServer) => {
-        try {
-          await getUserById(1, {
-            baseURL: mockServer.url,
-            timeout: 10000, // 10 second timeout
-          });
-          fail('Should have timed out');
-        } catch (error) {
-          expect(error).toBeInstanceOf(ApiError);
-          expect((error as ApiError).code).toBe('TIMEOUT');
-        }
-      });
+	await provider
+	  .given('server is slow to respond')
+	  .uponReceiving('a request that times out')
+	  .withRequest({
+		method: 'GET',
+		path: '/users/1',
+	  })
+	  .willRespondWith({
+		status: 200,
+		headers: { 'Content-Type': 'application/json' },
+		body: like({ id: 1, name: 'John' }),
+	  })
+	  .withDelay(15000) // Simulate 15 second delay
+	  .executeTest(async (mockServer) => {
+		try {
+		  await getUserById(1, {
+			baseURL: mockServer.url,
+			timeout: 10000, // 10 second timeout
+		  });
+		  fail('Should have timed out');
+		} catch (error) {
+		  expect(error).toBeInstanceOf(ApiError);
+		  expect((error as ApiError).code).toBe('TIMEOUT');
+		}
+	  });
   });
 
   /**
@@ -593,32 +593,32 @@ describe('User API Resilience Contract', () => {
    * Verifies consumer handles missing optional data
    */
   it('should handle response with missing optional fields', async () => {
-    await provider
-      .given('user exists with minimal data')
-      .uponReceiving('a request for user with partial data')
-      .withRequest({
-        method: 'GET',
-        path: '/users/1',
-      })
-      .willRespondWith({
-        status: 200,
-        headers: { 'Content-Type': 'application/json' },
-        body: {
-          id: integer(1),
-          name: string('John Doe'),
-          email: string('john@example.com'),
-          // role, createdAt, etc. omitted (optional fields)
-        },
-      })
-      .executeTest(async (mockServer) => {
-        const user = await getUserById(1, { baseURL: mockServer.url });
+	await provider
+	  .given('user exists with minimal data')
+	  .uponReceiving('a request for user with partial data')
+	  .withRequest({
+		method: 'GET',
+		path: '/users/1',
+	  })
+	  .willRespondWith({
+		status: 200,
+		headers: { 'Content-Type': 'application/json' },
+		body: {
+		  id: integer(1),
+		  name: string('John Doe'),
+		  email: string('john@example.com'),
+		  // role, createdAt, etc. omitted (optional fields)
+		},
+	  })
+	  .executeTest(async (mockServer) => {
+		const user = await getUserById(1, { baseURL: mockServer.url });
 
-        // Consumer handles missing optional fields gracefully
-        expect(user.id).toBe(1);
-        expect(user.name).toBe('John Doe');
-        expect(user.role).toBeUndefined(); // Optional field
-        expect(user.createdAt).toBeUndefined(); // Optional field
-      });
+		// Consumer handles missing optional fields gracefully
+		expect(user.id).toBe(1);
+		expect(user.name).toBe('John Doe');
+		expect(user.role).toBeUndefined(); // Optional field
+		expect(user.createdAt).toBeUndefined(); // Optional field
+	  });
   });
 });
 ```
@@ -631,12 +631,12 @@ import axios, { AxiosInstance, AxiosRequestConfig } from 'axios';
 
 export class ApiError extends Error {
   constructor(
-    message: string,
-    public code: string,
-    public retryable: boolean = false,
-    public retryAfter?: number,
+	message: string,
+	public code: string,
+	public retryable: boolean = false,
+	public retryAfter?: number,
   ) {
-    super(message);
+	super(message);
   }
 }
 
@@ -652,36 +652,36 @@ export async function getUserById(
   let lastError: Error;
 
   for (let attempt = 1; attempt <= retries; attempt++) {
-    try {
-      const response = await axios.get(`/users/${id}`, axiosConfig);
-      return response.data;
-    } catch (error: any) {
-      lastError = error;
+	try {
+	  const response = await axios.get(`/users/${id}`, axiosConfig);
+	  return response.data;
+	} catch (error: any) {
+	  lastError = error;
 
-      // Handle rate limiting
-      if (error.response?.status === 429) {
-        const retryAfter = parseInt(error.response.headers['retry-after'] || '60');
-        throw new ApiError('Too many requests', 'RATE_LIMIT_EXCEEDED', false, retryAfter);
-      }
+	  // Handle rate limiting
+	  if (error.response?.status === 429) {
+		const retryAfter = parseInt(error.response.headers['retry-after'] || '60');
+		throw new ApiError('Too many requests', 'RATE_LIMIT_EXCEEDED', false, retryAfter);
+	  }
 
-      // Retry on 500 errors
-      if (error.response?.status === 500 && attempt < retries) {
-        await new Promise((resolve) => setTimeout(resolve, retryDelay * attempt));
-        continue;
-      }
+	  // Retry on 500 errors
+	  if (error.response?.status === 500 && attempt < retries) {
+		await new Promise((resolve) => setTimeout(resolve, retryDelay * attempt));
+		continue;
+	  }
 
-      // Handle 404
-      if (error.response?.status === 404) {
-        throw new ApiError('User not found', 'USER_NOT_FOUND', false);
-      }
+	  // Handle 404
+	  if (error.response?.status === 404) {
+		throw new ApiError('User not found', 'USER_NOT_FOUND', false);
+	  }
 
-      // Handle timeout
-      if (error.code === 'ECONNABORTED') {
-        throw new ApiError('Request timeout', 'TIMEOUT', true);
-      }
+	  // Handle timeout
+	  if (error.code === 'ECONNABORTED') {
+		throw new ApiError('Request timeout', 'TIMEOUT', true);
+	  }
 
-      break;
-    }
+	  break;
+	}
   }
 
   throw new ApiError('Request failed after retries', 'INTERNAL_ERROR', true);
@@ -726,21 +726,21 @@ function tagRelease(version: string, environment: 'staging' | 'production') {
   console.log(`🏷️  Tagging ${PACTICIPANT} v${version} as ${environment}`);
 
   execFileSync(
-    'pact-broker',
-    [
-      'create-version-tag',
-      '--pacticipant',
-      PACTICIPANT,
-      '--version',
-      version,
-      '--tag',
-      environment,
-      '--broker-base-url',
-      PACT_BROKER_BASE_URL,
-      '--broker-token',
-      PACT_BROKER_TOKEN,
-    ],
-    { stdio: 'inherit' },
+	'pact-broker',
+	[
+	  'create-version-tag',
+	  '--pacticipant',
+	  PACTICIPANT,
+	  '--version',
+	  version,
+	  '--tag',
+	  environment,
+	  '--broker-base-url',
+	  PACT_BROKER_BASE_URL,
+	  '--broker-token',
+	  PACT_BROKER_TOKEN,
+	],
+	{ stdio: 'inherit' },
   );
 }
 
@@ -751,21 +751,21 @@ function recordDeployment(version: string, environment: 'staging' | 'production'
   console.log(`📝 Recording deployment of ${PACTICIPANT} v${version} to ${environment}`);
 
   execFileSync(
-    'pact-broker',
-    [
-      'record-deployment',
-      '--pacticipant',
-      PACTICIPANT,
-      '--version',
-      version,
-      '--environment',
-      environment,
-      '--broker-base-url',
-      PACT_BROKER_BASE_URL,
-      '--broker-token',
-      PACT_BROKER_TOKEN,
-    ],
-    { stdio: 'inherit' },
+	'pact-broker',
+	[
+	  'record-deployment',
+	  '--pacticipant',
+	  PACTICIPANT,
+	  '--version',
+	  version,
+	  '--environment',
+	  environment,
+	  '--broker-base-url',
+	  PACT_BROKER_BASE_URL,
+	  '--broker-token',
+	  PACT_BROKER_TOKEN,
+	],
+	{ stdio: 'inherit' },
   );
 }
 
@@ -777,21 +777,21 @@ function cleanupOldPacts() {
   console.log(`🧹 Cleaning up old pacts for ${PACTICIPANT}`);
 
   execFileSync(
-    'pact-broker',
-    [
-      'clean',
-      '--pacticipant',
-      PACTICIPANT,
-      '--broker-base-url',
-      PACT_BROKER_BASE_URL,
-      '--broker-token',
-      PACT_BROKER_TOKEN,
-      '--keep-latest-for-branch',
-      '1',
-      '--keep-min-age',
-      '30',
-    ],
-    { stdio: 'inherit' },
+	'pact-broker',
+	[
+	  'clean',
+	  '--pacticipant',
+	  PACTICIPANT,
+	  '--broker-base-url',
+	  PACT_BROKER_BASE_URL,
+	  '--broker-token',
+	  PACT_BROKER_TOKEN,
+	  '--keep-latest-for-branch',
+	  '1',
+	  '--keep-min-age',
+	  '30',
+	],
+	{ stdio: 'inherit' },
   );
 }
 
@@ -802,31 +802,31 @@ function canIDeploy(version: string, toEnvironment: string): boolean {
   console.log(`🔍 Checking if ${PACTICIPANT} v${version} can deploy to ${toEnvironment}`);
 
   try {
-    execFileSync(
-      'pact-broker',
-      [
-        'can-i-deploy',
-        '--pacticipant',
-        PACTICIPANT,
-        '--version',
-        version,
-        '--to-environment',
-        toEnvironment,
-        '--broker-base-url',
-        PACT_BROKER_BASE_URL,
-        '--broker-token',
-        PACT_BROKER_TOKEN,
-        '--retry-while-unknown',
-        '10',
-        '--retry-interval',
-        '30',
-      ],
-      { stdio: 'inherit' },
-    );
-    return true;
+	execFileSync(
+	  'pact-broker',
+	  [
+		'can-i-deploy',
+		'--pacticipant',
+		PACTICIPANT,
+		'--version',
+		version,
+		'--to-environment',
+		toEnvironment,
+		'--broker-base-url',
+		PACT_BROKER_BASE_URL,
+		'--broker-token',
+		PACT_BROKER_TOKEN,
+		'--retry-while-unknown',
+		'10',
+		'--retry-interval',
+		'30',
+	  ],
+	  { stdio: 'inherit' },
+	);
+	return true;
   } catch (error) {
-    console.error(`❌ Cannot deploy to ${toEnvironment}`);
-    return false;
+	console.error(`❌ Cannot deploy to ${toEnvironment}`);
+	return false;
   }
 }
 
@@ -839,25 +839,25 @@ async function main() {
   const environment = process.argv[4] as 'staging' | 'production';
 
   switch (command) {
-    case 'tag-release':
-      tagRelease(version, environment);
-      break;
+	case 'tag-release':
+	  tagRelease(version, environment);
+	  break;
 
-    case 'record-deployment':
-      recordDeployment(version, environment);
-      break;
+	case 'record-deployment':
+	  recordDeployment(version, environment);
+	  break;
 
-    case 'can-i-deploy':
-      const canDeploy = canIDeploy(version, environment);
-      process.exit(canDeploy ? 0 : 1);
+	case 'can-i-deploy':
+	  const canDeploy = canIDeploy(version, environment);
+	  process.exit(canDeploy ? 0 : 1);
 
-    case 'cleanup':
-      cleanupOldPacts();
-      break;
+	case 'cleanup':
+	  cleanupOldPacts();
+	  break;
 
-    default:
-      console.error('Unknown command. Use: tag-release | record-deployment | can-i-deploy | cleanup');
-      process.exit(1);
+	default:
+	  console.error('Unknown command. Use: tag-release | record-deployment | can-i-deploy | cleanup');
+	  process.exit(1);
   }
 }
 
@@ -869,10 +869,10 @@ main();
 ```json
 {
   "scripts": {
-    "pact:tag": "ts-node scripts/pact-broker-housekeeping.ts tag-release",
-    "pact:record": "ts-node scripts/pact-broker-housekeeping.ts record-deployment",
-    "pact:can-deploy": "ts-node scripts/pact-broker-housekeeping.ts can-i-deploy",
-    "pact:cleanup": "ts-node scripts/pact-broker-housekeeping.ts cleanup"
+	"pact:tag": "ts-node scripts/pact-broker-housekeeping.ts tag-release",
+	"pact:record": "ts-node scripts/pact-broker-housekeeping.ts record-deployment",
+	"pact:can-deploy": "ts-node scripts/pact-broker-housekeeping.ts can-i-deploy",
+	"pact:cleanup": "ts-node scripts/pact-broker-housekeeping.ts cleanup"
   }
 }
 ```
@@ -884,33 +884,33 @@ main();
 name: Deploy to Production
 on:
   push:
-    tags:
-      - 'v*'
+	tags:
+	  - 'v*'
 
 jobs:
   verify-contracts:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+	runs-on: ubuntu-latest
+	steps:
+	  - uses: actions/checkout@v4
 
-      - name: Check pact compatibility
-        run: npm run pact:can-deploy ${{ github.ref_name }} production
-        env:
-          PACT_BROKER_BASE_URL: ${{ secrets.PACT_BROKER_BASE_URL }}
-          PACT_BROKER_TOKEN: ${{ secrets.PACT_BROKER_TOKEN }}
+	  - name: Check pact compatibility
+		run: npm run pact:can-deploy ${{ github.ref_name }} production
+		env:
+		  PACT_BROKER_BASE_URL: ${{ secrets.PACT_BROKER_BASE_URL }}
+		  PACT_BROKER_TOKEN: ${{ secrets.PACT_BROKER_TOKEN }}
 
   deploy:
-    needs: verify-contracts
-    runs-on: ubuntu-latest
-    steps:
-      - name: Deploy to production
-        run: ./scripts/deploy.sh production
+	needs: verify-contracts
+	runs-on: ubuntu-latest
+	steps:
+	  - name: Deploy to production
+		run: ./scripts/deploy.sh production
 
-      - name: Record deployment in Pact Broker
-        run: npm run pact:record ${{ github.ref_name }} production
-        env:
-          PACT_BROKER_BASE_URL: ${{ secrets.PACT_BROKER_BASE_URL }}
-          PACT_BROKER_TOKEN: ${{ secrets.PACT_BROKER_TOKEN }}
+	  - name: Record deployment in Pact Broker
+		run: npm run pact:record ${{ github.ref_name }} production
+		env:
+		  PACT_BROKER_BASE_URL: ${{ secrets.PACT_BROKER_BASE_URL }}
+		  PACT_BROKER_TOKEN: ${{ secrets.PACT_BROKER_TOKEN }}
 ```
 
 **Scheduled cleanup**:
@@ -920,19 +920,19 @@ jobs:
 name: Pact Broker Housekeeping
 on:
   schedule:
-    - cron: '0 2 * * 0' # Weekly on Sunday at 2 AM
+	- cron: '0 2 * * 0' # Weekly on Sunday at 2 AM
 
 jobs:
   cleanup:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+	runs-on: ubuntu-latest
+	steps:
+	  - uses: actions/checkout@v4
 
-      - name: Cleanup old pacts
-        run: npm run pact:cleanup
-        env:
-          PACT_BROKER_BASE_URL: ${{ secrets.PACT_BROKER_BASE_URL }}
-          PACT_BROKER_TOKEN: ${{ secrets.PACT_BROKER_TOKEN }}
+	  - name: Cleanup old pacts
+		run: npm run pact:cleanup
+		env:
+		  PACT_BROKER_BASE_URL: ${{ secrets.PACT_BROKER_BASE_URL }}
+		  PACT_BROKER_TOKEN: ${{ secrets.PACT_BROKER_TOKEN }}
 ```
 
 **Key Points**:

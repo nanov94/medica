@@ -66,10 +66,10 @@ const allCompliance = {};
 domains.forEach((domain) => {
   const compliance = assessments[domain].compliance;
   Object.entries(compliance).forEach(([standard, status]) => {
-    if (!allCompliance[standard]) {
-      allCompliance[standard] = [];
-    }
-    allCompliance[standard].push({ domain, status });
+	if (!allCompliance[standard]) {
+	  allCompliance[standard] = [];
+	}
+	allCompliance[standard].push({ domain, status });
   });
 });
 
@@ -97,9 +97,9 @@ const perfConcerns = assessments.performance.findings.filter((f) => f.status !==
 const scaleConcerns = assessments.scalability.findings.filter((f) => f.status !== 'PASS');
 if (perfConcerns.length > 0 && scaleConcerns.length > 0) {
   crossDomainRisks.push({
-    domains: ['performance', 'scalability'],
-    description: 'Performance issues may worsen under scale',
-    impact: 'HIGH',
+	domains: ['performance', 'scalability'],
+	description: 'Performance issues may worsen under scale',
+	impact: 'HIGH',
   });
 }
 
@@ -108,9 +108,9 @@ const securityFails = assessments.security.findings.filter((f) => f.status === '
 const reliabilityConcerns = assessments.reliability.findings.filter((f) => f.status !== 'PASS');
 if (securityFails.length > 0 && reliabilityConcerns.length > 0) {
   crossDomainRisks.push({
-    domains: ['security', 'reliability'],
-    description: 'Security vulnerabilities may cause reliability incidents',
-    impact: 'CRITICAL',
+	domains: ['security', 'reliability'],
+	description: 'Security vulnerabilities may cause reliability incidents',
+	impact: 'CRITICAL',
   });
 }
 ```
@@ -122,9 +122,9 @@ if (securityFails.length > 0 && reliabilityConcerns.length > 0) {
 ```javascript
 const allPriorityActions = domains.flatMap((domain) =>
   assessments[domain].priority_actions.map((action) => ({
-    domain,
-    action,
-    urgency: assessments[domain].risk_level === 'HIGH' ? 'URGENT' : 'NORMAL',
+	domain,
+	action,
+	urgency: assessments[domain].risk_level === 'HIGH' ? 'URGENT' : 'NORMAL',
   })),
 );
 
@@ -140,19 +140,19 @@ const prioritizedActions = allPriorityActions.sort((a, b) => (a.urgency === 'URG
 const resolvedMode = subagentContext?.execution?.resolvedMode ?? 'unknown';
 const subagentExecutionLabel =
   resolvedMode === 'sequential'
-    ? 'SEQUENTIAL (4 NFR domains)'
-    : resolvedMode === 'agent-team'
-      ? 'AGENT-TEAM (4 NFR domains)'
-      : resolvedMode === 'subagent'
-        ? 'SUBAGENT (4 NFR domains)'
-        : 'MODE-DEPENDENT (4 NFR domains)';
+	? 'SEQUENTIAL (4 NFR domains)'
+	: resolvedMode === 'agent-team'
+	  ? 'AGENT-TEAM (4 NFR domains)'
+	  : resolvedMode === 'subagent'
+		? 'SUBAGENT (4 NFR domains)'
+		: 'MODE-DEPENDENT (4 NFR domains)';
 
 const performanceGainLabel =
   resolvedMode === 'sequential'
-    ? 'baseline (no parallel speedup)'
-    : resolvedMode === 'agent-team' || resolvedMode === 'subagent'
-      ? '~67% faster than sequential'
-      : 'mode-dependent';
+	? 'baseline (no parallel speedup)'
+	: resolvedMode === 'agent-team' || resolvedMode === 'subagent'
+	  ? '~67% faster than sequential'
+	  : 'mode-dependent';
 
 const executiveSummary = {
   overall_risk: overallRisk,
@@ -167,10 +167,10 @@ const executiveSummary = {
   priority_actions: prioritizedActions,
 
   risk_breakdown: {
-    security: assessments.security.risk_level,
-    performance: assessments.performance.risk_level,
-    reliability: assessments.reliability.risk_level,
-    scalability: assessments.scalability.risk_level,
+	security: assessments.security.risk_level,
+	performance: assessments.performance.risk_level,
+	reliability: assessments.reliability.risk_level,
+	scalability: assessments.scalability.risk_level,
   },
 
   subagent_execution: subagentExecutionLabel,

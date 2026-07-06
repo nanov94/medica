@@ -31,24 +31,24 @@ import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
   use: {
-    // Visual debugging artifacts (best signal for flaky triage)
-    trace: 'retain-on-failure-and-retries', // Keep every failed attempt
-    screenshot: 'only-on-failure', // Not on success
-    video: 'retain-on-failure', // Delete on pass
+	// Visual debugging artifacts (best signal for flaky triage)
+	trace: 'retain-on-failure-and-retries', // Keep every failed attempt
+	screenshot: 'only-on-failure', // Not on success
+	video: 'retain-on-failure', // Delete on pass
 
-    // Context for debugging
-    baseURL: process.env.BASE_URL || 'http://localhost:3000',
+	// Context for debugging
+	baseURL: process.env.BASE_URL || 'http://localhost:3000',
 
-    // Timeout context
-    actionTimeout: 15_000, // 15s for clicks/fills
-    navigationTimeout: 30_000, // 30s for page loads
+	// Timeout context
+	actionTimeout: 15_000, // 15s for clicks/fills
+	navigationTimeout: 30_000, // 30s for page loads
   },
 
   // CI-specific artifact retention
   reporter: [
-    ['html', { outputFolder: 'playwright-report', open: 'never' }],
-    ['junit', { outputFile: 'results.xml' }],
-    ['list'], // Console output
+	['html', { outputFolder: 'playwright-report', open: 'never' }],
+	['junit', { outputFile: 'results.xml' }],
+	['list'], // Console output
   ],
 
   // Failure handling
@@ -103,24 +103,24 @@ import path from 'path';
 
 test.describe('Checkout Flow with HAR Recording', () => {
   test('should complete payment with full network capture', async ({ page, context }) => {
-    // Start HAR recording BEFORE navigation
-    await context.routeFromHAR(path.join(__dirname, '../fixtures/checkout.har'), {
-      url: '**/api/**', // Only capture API calls
-      update: true, // Update HAR if file exists
-    });
+	// Start HAR recording BEFORE navigation
+	await context.routeFromHAR(path.join(__dirname, '../fixtures/checkout.har'), {
+	  url: '**/api/**', // Only capture API calls
+	  update: true, // Update HAR if file exists
+	});
 
-    await page.goto('/checkout');
+	await page.goto('/checkout');
 
-    // Interact with page
-    await page.getByTestId('payment-method').selectOption('credit-card');
-    await page.getByTestId('card-number').fill('4242424242424242');
-    await page.getByTestId('submit-payment').click();
+	// Interact with page
+	await page.getByTestId('payment-method').selectOption('credit-card');
+	await page.getByTestId('card-number').fill('4242424242424242');
+	await page.getByTestId('submit-payment').click();
 
-    // Wait for payment confirmation
-    await expect(page.getByTestId('success-message')).toBeVisible();
+	// Wait for payment confirmation
+	await expect(page.getByTestId('success-message')).toBeVisible();
 
-    // HAR file saved to fixtures/checkout.har
-    // Contains all network requests/responses for replay
+	// HAR file saved to fixtures/checkout.har
+	// Contains all network requests/responses for replay
   });
 });
 ```
@@ -135,8 +135,8 @@ import path from 'path';
 test('should replay checkout flow from HAR', async ({ page, context }) => {
   // Replay network from HAR (no real API calls)
   await context.routeFromHAR(path.join(__dirname, '../fixtures/checkout.har'), {
-    url: '**/api/**',
-    update: false, // Read-only mode
+	url: '**/api/**',
+	update: false, // Read-only mode
   });
 
   await page.goto('/checkout');
@@ -184,44 +184,44 @@ type DebugFixture = {
 
 export const test = base.extend<DebugFixture>({
   captureDebugArtifacts: async ({ page }, use, testInfo) => {
-    await use(async () => {
-      // This function can be called manually in tests
-      // But it also runs automatically on failure via afterEach
-    });
+	await use(async () => {
+	  // This function can be called manually in tests
+	  // But it also runs automatically on failure via afterEach
+	});
 
-    // After test completes, save artifacts if failed
-    if (testInfo.status !== testInfo.expectedStatus) {
-      const artifactDir = path.join(testInfo.outputDir, 'debug-artifacts');
-      fs.mkdirSync(artifactDir, { recursive: true });
+	// After test completes, save artifacts if failed
+	if (testInfo.status !== testInfo.expectedStatus) {
+	  const artifactDir = path.join(testInfo.outputDir, 'debug-artifacts');
+	  fs.mkdirSync(artifactDir, { recursive: true });
 
-      const consoleLogs = (await page.consoleMessages()).map((msg) => `[${msg.type()} @ ${msg.timestamp().toISOString()}] ${msg.text()}`);
-      const pageErrors = (await page.pageErrors()).map((error) => ({
-        name: error.name,
-        message: error.message,
-        stack: error.stack,
-      }));
-      const networkRequests = await Promise.all(
-        (await page.requests()).map(async (request: Request) => {
-          const response = await request.response();
-          return {
-            url: request.url(),
-            method: request.method(),
-            status: response?.status() ?? 0,
-          };
-        }),
-      );
+	  const consoleLogs = (await page.consoleMessages()).map((msg) => `[${msg.type()} @ ${msg.timestamp().toISOString()}] ${msg.text()}`);
+	  const pageErrors = (await page.pageErrors()).map((error) => ({
+		name: error.name,
+		message: error.message,
+		stack: error.stack,
+	  }));
+	  const networkRequests = await Promise.all(
+		(await page.requests()).map(async (request: Request) => {
+		  const response = await request.response();
+		  return {
+			url: request.url(),
+			method: request.method(),
+			status: response?.status() ?? 0,
+		  };
+		}),
+	  );
 
-      // Save console logs
-      fs.writeFileSync(path.join(artifactDir, 'console.log'), consoleLogs.join('\n'), 'utf-8');
+	  // Save console logs
+	  fs.writeFileSync(path.join(artifactDir, 'console.log'), consoleLogs.join('\n'), 'utf-8');
 
-      // Save page errors
-      fs.writeFileSync(path.join(artifactDir, 'page-errors.json'), JSON.stringify(pageErrors, null, 2), 'utf-8');
+	  // Save page errors
+	  fs.writeFileSync(path.join(artifactDir, 'page-errors.json'), JSON.stringify(pageErrors, null, 2), 'utf-8');
 
-      // Save network summary
-      fs.writeFileSync(path.join(artifactDir, 'network.json'), JSON.stringify(networkRequests, null, 2), 'utf-8');
+	  // Save network summary
+	  fs.writeFileSync(path.join(artifactDir, 'network.json'), JSON.stringify(networkRequests, null, 2), 'utf-8');
 
-      console.log(`Debug artifacts saved to: ${artifactDir}`);
-    }
+	  console.log(`Debug artifacts saved to: ${artifactDir}`);
+	}
   },
 });
 ```
@@ -252,29 +252,29 @@ on: [push, pull_request]
 
 jobs:
   test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: '.nvmrc'
+	runs-on: ubuntu-latest
+	steps:
+	  - uses: actions/checkout@v4
+	  - uses: actions/setup-node@v4
+		with:
+		  node-version-file: '.nvmrc'
 
-      - name: Install dependencies
-        run: npm ci
+	  - name: Install dependencies
+		run: npm ci
 
-      - name: Run Playwright tests
-        run: npm run test:e2e
-        continue-on-error: true # Capture artifacts even on failure
+	  - name: Run Playwright tests
+		run: npm run test:e2e
+		continue-on-error: true # Capture artifacts even on failure
 
-      - name: Upload test artifacts on failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: playwright-artifacts
-          path: |
-            test-results/
-            playwright-report/
-          retention-days: 30
+	  - name: Upload test artifacts on failure
+		if: failure()
+		uses: actions/upload-artifact@v4
+		with:
+		  name: playwright-artifacts
+		  path: |
+			test-results/
+			playwright-report/
+		  retention-days: 30
 ```
 
 **Key Points**:
@@ -303,21 +303,21 @@ type A11yFixture = {
 
 export const test = base.extend<A11yFixture>({
   checkA11y: async ({ page }, use) => {
-    await use(async () => {
-      // Run axe accessibility scan
-      const results = await new AxeBuilder({ page }).analyze();
+	await use(async () => {
+	  // Run axe accessibility scan
+	  const results = await new AxeBuilder({ page }).analyze();
 
-      // Attach results to test report (visible in trace viewer)
-      if (results.violations.length > 0) {
-        console.log(`Found ${results.violations.length} accessibility violations:`);
-        results.violations.forEach((violation) => {
-          console.log(`- [${violation.impact}] ${violation.id}: ${violation.description}`);
-          console.log(`  Help: ${violation.helpUrl}`);
-        });
+	  // Attach results to test report (visible in trace viewer)
+	  if (results.violations.length > 0) {
+		console.log(`Found ${results.violations.length} accessibility violations:`);
+		results.violations.forEach((violation) => {
+		  console.log(`- [${violation.impact}] ${violation.id}: ${violation.description}`);
+		  console.log(`  Help: ${violation.helpUrl}`);
+		});
 
-        throw new Error(`Accessibility violations found: ${results.violations.length}`);
-      }
-    });
+		throw new Error(`Accessibility violations found: ${results.violations.length}`);
+	  }
+	});
   },
 });
 ```
@@ -360,25 +360,25 @@ import 'cypress-axe';
 Cypress.Commands.add('checkA11y', (context = null, options = {}) => {
   cy.injectAxe(); // Inject axe-core
   cy.checkA11y(context, options, (violations) => {
-    if (violations.length) {
-      cy.task('log', `Found ${violations.length} accessibility violations`);
-      violations.forEach((violation) => {
-        cy.task('log', `- [${violation.impact}] ${violation.id}: ${violation.description}`);
-      });
-    }
+	if (violations.length) {
+	  cy.task('log', `Found ${violations.length} accessibility violations`);
+	  violations.forEach((violation) => {
+		cy.task('log', `- [${violation.impact}] ${violation.id}: ${violation.description}`);
+	  });
+	}
   });
 });
 
 // tests/e2e/checkout-a11y.cy.ts
 describe('Checkout Accessibility', () => {
   it('should have no a11y violations', () => {
-    cy.visit('/checkout');
-    cy.injectAxe();
-    cy.checkA11y();
-    // On failure, Cypress UI shows:
-    // - Screenshot of page
-    // - Console log with violation details
-    // - Network tab with API calls
+	cy.visit('/checkout');
+	cy.injectAxe();
+	cy.checkA11y();
+	// On failure, Cypress UI shows:
+	// - Screenshot of page
+	// - Console log with violation details
+	// - Network tab with API calls
   });
 });
 ```

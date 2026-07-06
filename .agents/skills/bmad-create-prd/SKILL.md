@@ -21,10 +21,10 @@ This skill was consolidated into `bmad-prd`. It is retained as a thin compatibil
 
    - **Intent:** `create` — skip `bmad-prd`'s usual intent detection step.
    - **Pre-resolved legacy customization** — use these in place of resolving from `bmad-prd`'s own `customize.toml` for the four legacy fields. For everything else (`prd_template`, `validation_checklist`, `validation_report_template`, `doc_standards`, `output_dir`, `output_folder_name`, `external_sources`, `external_handoffs`), use `bmad-prd`'s own defaults and overrides as normal:
-     - `activation_steps_prepend` = the resolved value from step 1
-     - `activation_steps_append` = the resolved value from step 1
-     - `persistent_facts` = the resolved value from step 1
-     - `on_complete` = the resolved value from step 1
+	 - `activation_steps_prepend` = the resolved value from step 1
+	 - `activation_steps_append` = the resolved value from step 1
+	 - `persistent_facts` = the resolved value from step 1
+	 - `on_complete` = the resolved value from step 1
    - **Original user input:** forward whatever the user said when invoking this skill verbatim.
 
    `bmad-prd` takes the workflow from here. Do not execute any further steps in this shim.

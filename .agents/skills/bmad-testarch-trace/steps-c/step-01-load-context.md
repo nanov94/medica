@@ -67,19 +67,19 @@ Resolve the oracle in this order:
 4. **Synthetic oracle last**
    - If no formal oracle exists and `allow_synthetic_oracle` is enabled, inspect `{source_dir}` to infer a provisional trace target
    - For UI apps, infer journeys from:
-     - routes/pages/screens/layout entry points
-     - navigation flows and feature entry links
-     - forms, submit actions, create/update/delete paths
-     - auth/session/logout/role-gated flows
-     - loading, empty, validation, error, and permission-denied states
-     - feature flags and major conditional branches
+	 - routes/pages/screens/layout entry points
+	 - navigation flows and feature entry links
+	 - forms, submit actions, create/update/delete paths
+	 - auth/session/logout/role-gated flows
+	 - loading, empty, validation, error, and permission-denied states
+	 - feature flags and major conditional branches
    - Deduplicate the inferred items into a compact, traceable list (prefer 5-12 items)
    - Assign stable IDs such as `J-01`, `J-02`, etc.
    - Assign provisional priorities using `test-priorities-matrix.md`
-     - `P0`: auth, checkout/payment, destructive data changes, revenue-critical, hard blockers to core use
-     - `P1`: primary user journeys and common CRUD paths
-     - `P2`: secondary workflows and edge scenarios
-     - `P3`: low-risk polish or optional flows
+	 - `P0`: auth, checkout/payment, destructive data changes, revenue-critical, hard blockers to core use
+	 - `P1`: primary user journeys and common CRUD paths
+	 - `P2`: secondary workflows and edge scenarios
+	 - `P3`: low-risk polish or optional flows
 
 Record the resolved oracle metadata in step output/frontmatter using consistent keys:
 

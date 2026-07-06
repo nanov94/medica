@@ -146,14 +146,14 @@ Guide for prioritizing test scenarios based on risk, criticality, and business i
 Is it revenue-critical?
 ├─ YES → P0
 └─ NO → Does it affect core user journey?
-    ├─ YES → Is it high-risk?
-    │   ├─ YES → P0
-    │   └─ NO → P1
-    └─ NO → Is it frequently used?
-        ├─ YES → P1
-        └─ NO → Is it customer-facing?
-            ├─ YES → P2
-            └─ NO → P3
+	├─ YES → Is it high-risk?
+	│   ├─ YES → P0
+	│   └─ NO → P1
+	└─ NO → Is it frequently used?
+		├─ YES → P1
+		└─ NO → Is it customer-facing?
+			├─ YES → P2
+			└─ NO → P3
 ```
 
 ## Test Execution Order
@@ -203,29 +203,29 @@ export function calculatePriority(factors: PriorityFactors): Priority {
 
   // P0: Revenue-critical, security, or compliance
   if (revenueImpact === 'critical' || securityRisk || complianceRequired || (previousFailure && revenueImpact === 'high')) {
-    return 'P0';
+	return 'P0';
   }
 
   // P0: High revenue + high complexity + frequent usage
   if (revenueImpact === 'high' && complexity === 'high' && usage === 'frequent') {
-    return 'P0';
+	return 'P0';
   }
 
   // P1: Core user journey (majority impacted + frequent usage)
   if (userImpact === 'all' || userImpact === 'majority') {
-    if (usage === 'frequent' || complexity === 'high') {
-      return 'P1';
-    }
+	if (usage === 'frequent' || complexity === 'high') {
+	  return 'P1';
+	}
   }
 
   // P1: High revenue OR high complexity with regular usage
   if ((revenueImpact === 'high' && usage === 'regular') || (complexity === 'high' && usage === 'frequent')) {
-    return 'P1';
+	return 'P1';
   }
 
   // P2: Secondary features (some impact, occasional usage)
   if (userImpact === 'some' || usage === 'occasional') {
-    return 'P2';
+	return 'P2';
   }
 
   // P3: Rarely used, low impact
@@ -244,7 +244,7 @@ export function justifyPriority(factors: PriorityFactors): string {
   if (factors.complianceRequired) reasons.push('compliance requirement');
   if (factors.previousFailure) reasons.push('regression prevention');
   if (factors.userImpact === 'all' || factors.userImpact === 'majority') {
-    reasons.push(`impacts ${factors.userImpact} users`);
+	reasons.push(`impacts ${factors.userImpact} users`);
   }
   if (factors.complexity === 'high') reasons.push('high complexity');
   if (factors.usage === 'frequent') reasons.push('frequently used');
@@ -279,42 +279,42 @@ import { test, expect } from '@playwright/test';
 // Tag tests with priority for selective execution
 test.describe('Checkout Flow', () => {
   test('valid payment completes successfully @p0 @smoke @revenue', async ({ page }) => {
-    // P0: Revenue-critical happy path
-    await page.goto('/checkout');
-    await page.getByTestId('payment-method').selectOption('credit-card');
-    await page.getByTestId('card-number').fill('4242424242424242');
-    await page.getByRole('button', { name: 'Place Order' }).click();
+	// P0: Revenue-critical happy path
+	await page.goto('/checkout');
+	await page.getByTestId('payment-method').selectOption('credit-card');
+	await page.getByTestId('card-number').fill('4242424242424242');
+	await page.getByRole('button', { name: 'Place Order' }).click();
 
-    await expect(page.getByText('Order confirmed')).toBeVisible();
+	await expect(page.getByText('Order confirmed')).toBeVisible();
   });
 
   test('expired card shows user-friendly error @p1 @error-handling', async ({ page }) => {
-    // P1: Core error scenario (frequent user impact)
-    await page.goto('/checkout');
-    await page.getByTestId('payment-method').selectOption('credit-card');
-    await page.getByTestId('card-number').fill('4000000000000069'); // Test card: expired
-    await page.getByRole('button', { name: 'Place Order' }).click();
+	// P1: Core error scenario (frequent user impact)
+	await page.goto('/checkout');
+	await page.getByTestId('payment-method').selectOption('credit-card');
+	await page.getByTestId('card-number').fill('4000000000000069'); // Test card: expired
+	await page.getByRole('button', { name: 'Place Order' }).click();
 
-    await expect(page.getByText('Card expired. Please use a different card.')).toBeVisible();
+	await expect(page.getByText('Card expired. Please use a different card.')).toBeVisible();
   });
 
   test('coupon code applies discount correctly @p2', async ({ page }) => {
-    // P2: Secondary feature (nice-to-have)
-    await page.goto('/checkout');
-    await page.getByTestId('coupon-code').fill('SAVE10');
-    await page.getByRole('button', { name: 'Apply' }).click();
+	// P2: Secondary feature (nice-to-have)
+	await page.goto('/checkout');
+	await page.getByTestId('coupon-code').fill('SAVE10');
+	await page.getByRole('button', { name: 'Apply' }).click();
 
-    await expect(page.getByText('10% discount applied')).toBeVisible();
+	await expect(page.getByText('10% discount applied')).toBeVisible();
   });
 
   test('gift message formatting preserved @p3', async ({ page }) => {
-    // P3: Cosmetic feature (rarely used)
-    await page.goto('/checkout');
-    await page.getByTestId('gift-message').fill('Happy Birthday!\n\nWith love.');
-    await page.getByRole('button', { name: 'Place Order' }).click();
+	// P3: Cosmetic feature (rarely used)
+	await page.goto('/checkout');
+	await page.getByTestId('gift-message').fill('Happy Birthday!\n\nWith love.');
+	await page.getByRole('button', { name: 'Place Order' }).click();
 
-    // Message formatting preserved (linebreaks intact)
-    await expect(page.getByTestId('order-summary')).toContainText('Happy Birthday!');
+	// Message formatting preserved (linebreaks intact)
+	await expect(page.getByTestId('order-summary')).toContainText('Happy Birthday!');
   });
 });
 ```

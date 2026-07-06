@@ -92,16 +92,16 @@ Load {progressFile}, update session-03-architecture:
 // Base fixtures
 const baseFixtures = {
   page: async ({}, use) => {
-    /* ... */
+	/* ... */
   },
 };
 
 // Composed fixtures
 const authFixtures = {
   authenticatedPage: async ({ page }, use) => {
-    await page.goto('/login');
-    await login(page);
-    await use(page);
+	await page.goto('/login');
+	await login(page);
+	await use(page);
   },
 };
 
@@ -168,10 +168,10 @@ await page.click('Load Users');
 ```typescript
 function createUser(overrides = {}) {
   return {
-    id: faker.uuid(),
-    email: faker.email(),
-    role: 'user',
-    ...overrides,
+	id: faker.uuid(),
+	email: faker.email(),
+	role: 'user',
+	...overrides,
   };
 }
 

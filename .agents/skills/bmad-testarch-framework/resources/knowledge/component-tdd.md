@@ -23,16 +23,16 @@ import { Button } from './Button';
 
 describe('Button Component', () => {
   it('should render with label', () => {
-    cy.mount(<Button label="Click Me" />);
-    cy.contains('Click Me').should('be.visible');
+	cy.mount(<Button label="Click Me" />);
+	cy.contains('Click Me').should('be.visible');
   });
 
   it('should call onClick when clicked', () => {
-    const onClickSpy = cy.stub().as('onClick');
-    cy.mount(<Button label="Submit" onClick={onClickSpy} />);
+	const onClickSpy = cy.stub().as('onClick');
+	cy.mount(<Button label="Submit" onClick={onClickSpy} />);
 
-    cy.get('button').click();
-    cy.get('@onClick').should('have.been.calledOnce');
+	cy.get('button').click();
+	cy.get('@onClick').should('have.been.calledOnce');
   });
 });
 
@@ -70,46 +70,46 @@ export const Button = ({
   variant = 'primary'
 }: ButtonProps) => {
   return (
-    <button
-      onClick={onClick}
-      disabled={disabled || loading}
-      className={`btn btn-${variant}`}
-      data-testid="button"
-    >
-      {loading ? <Spinner /> : label}
-    </button>
+	<button
+	  onClick={onClick}
+	  disabled={disabled || loading}
+	  className={`btn btn-${variant}`}
+	  data-testid="button"
+	>
+	  {loading ? <Spinner /> : label}
+	</button>
   );
 };
 
 // Step 4: Expand tests for new features
 describe('Button Component', () => {
   it('should render with label', () => {
-    cy.mount(<Button label="Click Me" />);
-    cy.contains('Click Me').should('be.visible');
+	cy.mount(<Button label="Click Me" />);
+	cy.contains('Click Me').should('be.visible');
   });
 
   it('should call onClick when clicked', () => {
-    const onClickSpy = cy.stub().as('onClick');
-    cy.mount(<Button label="Submit" onClick={onClickSpy} />);
+	const onClickSpy = cy.stub().as('onClick');
+	cy.mount(<Button label="Submit" onClick={onClickSpy} />);
 
-    cy.get('button').click();
-    cy.get('@onClick').should('have.been.calledOnce');
+	cy.get('button').click();
+	cy.get('@onClick').should('have.been.calledOnce');
   });
 
   it('should be disabled when disabled prop is true', () => {
-    cy.mount(<Button label="Submit" disabled={true} />);
-    cy.get('button').should('be.disabled');
+	cy.mount(<Button label="Submit" disabled={true} />);
+	cy.get('button').should('be.disabled');
   });
 
   it('should show spinner when loading', () => {
-    cy.mount(<Button label="Submit" loading={true} />);
-    cy.get('[data-testid="spinner"]').should('be.visible');
-    cy.get('button').should('be.disabled');
+	cy.mount(<Button label="Submit" loading={true} />);
+	cy.get('[data-testid="spinner"]').should('be.visible');
+	cy.get('button').should('be.disabled');
   });
 
   it('should apply variant styles', () => {
-    cy.mount(<Button label="Delete" variant="danger" />);
-    cy.get('button').should('have.class', 'btn-danger');
+	cy.mount(<Button label="Delete" variant="danger" />);
+	cy.get('button').should('have.class', 'btn-danger');
   });
 });
 
@@ -121,19 +121,19 @@ import { Button } from './Button';
 
 test.describe('Button Component', () => {
   test('should call onClick when clicked', async ({ mount }) => {
-    let clicked = false;
-    const component = await mount(
-      <Button label="Submit" onClick={() => { clicked = true; }} />
-    );
+	let clicked = false;
+	const component = await mount(
+	  <Button label="Submit" onClick={() => { clicked = true; }} />
+	);
 
-    await component.getByRole('button').click();
-    expect(clicked).toBe(true);
+	await component.getByRole('button').click();
+	expect(clicked).toBe(true);
   });
 
   test('should be disabled when loading', async ({ mount }) => {
-    const component = await mount(<Button label="Submit" loading={true} />);
-    await expect(component.getByRole('button')).toBeDisabled();
-    await expect(component.getByTestId('spinner')).toBeVisible();
+	const component = await mount(<Button label="Submit" loading={true} />);
+	await expect(component.getByRole('button')).toBeDisabled();
+	await expect(component.getByTestId('spinner')).toBeVisible();
   });
 });
 ```
@@ -167,20 +167,20 @@ type Props = {
 export const AllTheProviders: FC<Props> = ({ children, initialAuth }) => {
   // Create NEW QueryClient per test (prevent state bleed)
   const queryClient = new QueryClient({
-    defaultOptions: {
-      queries: { retry: false },
-      mutations: { retry: false }
-    }
+	defaultOptions: {
+	  queries: { retry: false },
+	  mutations: { retry: false }
+	}
   });
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
-        <AuthProvider initialAuth={initialAuth}>
-          {children}
-        </AuthProvider>
-      </BrowserRouter>
-    </QueryClientProvider>
+	<QueryClientProvider client={queryClient}>
+	  <BrowserRouter>
+		<AuthProvider initialAuth={initialAuth}>
+		  {children}
+		</AuthProvider>
+	  </BrowserRouter>
+	</QueryClientProvider>
   );
 };
 
@@ -193,10 +193,10 @@ Cypress.Commands.add('wrappedMount', (component, options = {}) => {
   const { initialAuth, ...mountOptions } = options;
 
   return mount(
-    <AllTheProviders initialAuth={initialAuth}>
-      {component}
-    </AllTheProviders>,
-    mountOptions
+	<AllTheProviders initialAuth={initialAuth}>
+	  {component}
+	</AllTheProviders>,
+	mountOptions
   );
 });
 
@@ -206,22 +206,22 @@ import { UserProfile } from './UserProfile';
 
 describe('UserProfile Component', () => {
   it('should display user when authenticated', () => {
-    const user = { id: 1, name: 'John Doe', email: 'john@example.com' };
+	const user = { id: 1, name: 'John Doe', email: 'john@example.com' };
 
-    cy.wrappedMount(<UserProfile />, {
-      initialAuth: { user, token: 'fake-token' }
-    });
+	cy.wrappedMount(<UserProfile />, {
+	  initialAuth: { user, token: 'fake-token' }
+	});
 
-    cy.contains('John Doe').should('be.visible');
-    cy.contains('john@example.com').should('be.visible');
+	cy.contains('John Doe').should('be.visible');
+	cy.contains('john@example.com').should('be.visible');
   });
 
   it('should show login prompt when not authenticated', () => {
-    cy.wrappedMount(<UserProfile />, {
-      initialAuth: { user: null, token: null }
-    });
+	cy.wrappedMount(<UserProfile />, {
+	  initialAuth: { user: null, token: null }
+	});
 
-    cy.contains('Please log in').should('be.visible');
+	cy.contains('Please log in').should('be.visible');
   });
 });
 
@@ -233,19 +233,19 @@ import { AuthProvider } from '../contexts/AuthContext';
 
 test.describe('UserProfile Component', () => {
   test('should display user when authenticated', async ({ mount }) => {
-    const user = { id: 1, name: 'John Doe', email: 'john@example.com' };
-    const queryClient = new QueryClient();
+	const user = { id: 1, name: 'John Doe', email: 'john@example.com' };
+	const queryClient = new QueryClient();
 
-    const component = await mount(
-      <QueryClientProvider client={queryClient}>
-        <AuthProvider initialAuth={{ user, token: 'fake-token' }}>
-          <UserProfile />
-        </AuthProvider>
-      </QueryClientProvider>
-    );
+	const component = await mount(
+	  <QueryClientProvider client={queryClient}>
+		<AuthProvider initialAuth={{ user, token: 'fake-token' }}>
+		  <UserProfile />
+		</AuthProvider>
+	  </QueryClientProvider>
+	);
 
-    await expect(component.getByText('John Doe')).toBeVisible();
-    await expect(component.getByText('john@example.com')).toBeVisible();
+	await expect(component.getByText('John Doe')).toBeVisible();
+	await expect(component.getByText('john@example.com')).toBeVisible();
   });
 });
 ```
@@ -274,50 +274,50 @@ import { Form } from './Form';
 
 describe('Form Component Accessibility', () => {
   beforeEach(() => {
-    cy.wrappedMount(<Form />);
-    cy.injectAxe(); // Inject axe-core
+	cy.wrappedMount(<Form />);
+	cy.injectAxe(); // Inject axe-core
   });
 
   it('should have no accessibility violations', () => {
-    cy.checkA11y(); // Run axe scan
+	cy.checkA11y(); // Run axe scan
   });
 
   it('should have proper ARIA labels', () => {
-    cy.get('input[name="email"]').should('have.attr', 'aria-label', 'Email address');
-    cy.get('input[name="password"]').should('have.attr', 'aria-label', 'Password');
-    cy.get('button[type="submit"]').should('have.attr', 'aria-label', 'Submit form');
+	cy.get('input[name="email"]').should('have.attr', 'aria-label', 'Email address');
+	cy.get('input[name="password"]').should('have.attr', 'aria-label', 'Password');
+	cy.get('button[type="submit"]').should('have.attr', 'aria-label', 'Submit form');
   });
 
   it('should support keyboard navigation', () => {
-    // Tab through form fields
-    cy.get('input[name="email"]').focus().type('test@example.com');
-    cy.realPress('Tab'); // cypress-real-events plugin
-    cy.focused().should('have.attr', 'name', 'password');
+	// Tab through form fields
+	cy.get('input[name="email"]').focus().type('test@example.com');
+	cy.realPress('Tab'); // cypress-real-events plugin
+	cy.focused().should('have.attr', 'name', 'password');
 
-    cy.focused().type('password123');
-    cy.realPress('Tab');
-    cy.focused().should('have.attr', 'type', 'submit');
+	cy.focused().type('password123');
+	cy.realPress('Tab');
+	cy.focused().should('have.attr', 'type', 'submit');
 
-    cy.realPress('Enter'); // Submit via keyboard
-    cy.contains('Form submitted').should('be.visible');
+	cy.realPress('Enter'); // Submit via keyboard
+	cy.contains('Form submitted').should('be.visible');
   });
 
   it('should announce errors to screen readers', () => {
-    cy.get('button[type="submit"]').click(); // Submit without data
+	cy.get('button[type="submit"]').click(); // Submit without data
 
-    // Error has role="alert" and aria-live="polite"
-    cy.get('[role="alert"]')
-      .should('be.visible')
-      .and('have.attr', 'aria-live', 'polite')
-      .and('contain', 'Email is required');
+	// Error has role="alert" and aria-live="polite"
+	cy.get('[role="alert"]')
+	  .should('be.visible')
+	  .and('have.attr', 'aria-live', 'polite')
+	  .and('contain', 'Email is required');
   });
 
   it('should have sufficient color contrast', () => {
-    cy.checkA11y(null, {
-      rules: {
-        'color-contrast': { enabled: true }
-      }
-    });
+	cy.checkA11y(null, {
+	  rules: {
+		'color-contrast': { enabled: true }
+	  }
+	});
   });
 });
 
@@ -328,29 +328,29 @@ import { Form } from './Form';
 
 test.describe('Form Component Accessibility', () => {
   test('should have no accessibility violations', async ({ mount, page }) => {
-    await mount(<Form />);
+	await mount(<Form />);
 
-    const accessibilityScanResults = await new AxeBuilder({ page })
-      .analyze();
+	const accessibilityScanResults = await new AxeBuilder({ page })
+	  .analyze();
 
-    expect(accessibilityScanResults.violations).toEqual([]);
+	expect(accessibilityScanResults.violations).toEqual([]);
   });
 
   test('should support keyboard navigation', async ({ mount, page }) => {
-    const component = await mount(<Form />);
+	const component = await mount(<Form />);
 
-    await component.getByLabel('Email address').fill('test@example.com');
-    await page.keyboard.press('Tab');
+	await component.getByLabel('Email address').fill('test@example.com');
+	await page.keyboard.press('Tab');
 
-    await expect(component.getByLabel('Password')).toBeFocused();
+	await expect(component.getByLabel('Password')).toBeFocused();
 
-    await component.getByLabel('Password').fill('password123');
-    await page.keyboard.press('Tab');
+	await component.getByLabel('Password').fill('password123');
+	await page.keyboard.press('Tab');
 
-    await expect(component.getByRole('button', { name: 'Submit form' })).toBeFocused();
+	await expect(component.getByRole('button', { name: 'Submit form' })).toBeFocused();
 
-    await page.keyboard.press('Enter');
-    await expect(component.getByText('Form submitted')).toBeVisible();
+	await page.keyboard.press('Enter');
+	await expect(component.getByText('Form submitted')).toBeVisible();
   });
 });
 ```
@@ -376,25 +376,25 @@ import { Button } from './Button';
 
 test.describe('Button Visual Regression', () => {
   test('should match primary button snapshot', async ({ mount }) => {
-    const component = await mount(<Button label="Primary" variant="primary" />);
+	const component = await mount(<Button label="Primary" variant="primary" />);
 
-    // Capture and compare screenshot
-    await expect(component).toHaveScreenshot('button-primary.png');
+	// Capture and compare screenshot
+	await expect(component).toHaveScreenshot('button-primary.png');
   });
 
   test('should match secondary button snapshot', async ({ mount }) => {
-    const component = await mount(<Button label="Secondary" variant="secondary" />);
-    await expect(component).toHaveScreenshot('button-secondary.png');
+	const component = await mount(<Button label="Secondary" variant="secondary" />);
+	await expect(component).toHaveScreenshot('button-secondary.png');
   });
 
   test('should match disabled button snapshot', async ({ mount }) => {
-    const component = await mount(<Button label="Disabled" disabled={true} />);
-    await expect(component).toHaveScreenshot('button-disabled.png');
+	const component = await mount(<Button label="Disabled" disabled={true} />);
+	await expect(component).toHaveScreenshot('button-disabled.png');
   });
 
   test('should match loading button snapshot', async ({ mount }) => {
-    const component = await mount(<Button label="Loading" loading={true} />);
-    await expect(component).toHaveScreenshot('button-loading.png');
+	const component = await mount(<Button label="Loading" loading={true} />);
+	await expect(component).toHaveScreenshot('button-loading.png');
   });
 });
 
@@ -403,28 +403,28 @@ import { Button } from './Button';
 
 describe('Button Visual Regression', () => {
   it('should match primary button snapshot', () => {
-    cy.wrappedMount(<Button label="Primary" variant="primary" />);
+	cy.wrappedMount(<Button label="Primary" variant="primary" />);
 
-    // Option 1: Percy (cloud-based visual testing)
-    cy.percySnapshot('Button - Primary');
+	// Option 1: Percy (cloud-based visual testing)
+	cy.percySnapshot('Button - Primary');
 
-    // Option 2: cypress-plugin-snapshots (local snapshots)
-    cy.get('button').toMatchImageSnapshot({
-      name: 'button-primary',
-      threshold: 0.01 // 1% threshold for pixel differences
-    });
+	// Option 2: cypress-plugin-snapshots (local snapshots)
+	cy.get('button').toMatchImageSnapshot({
+	  name: 'button-primary',
+	  threshold: 0.01 // 1% threshold for pixel differences
+	});
   });
 
   it('should match hover state', () => {
-    cy.wrappedMount(<Button label="Hover Me" />);
-    cy.get('button').realHover(); // cypress-real-events
-    cy.percySnapshot('Button - Hover State');
+	cy.wrappedMount(<Button label="Hover Me" />);
+	cy.get('button').realHover(); // cypress-real-events
+	cy.percySnapshot('Button - Hover State');
   });
 
   it('should match focus state', () => {
-    cy.wrappedMount(<Button label="Focus Me" />);
-    cy.get('button').focus();
-    cy.percySnapshot('Button - Focus State');
+	cy.wrappedMount(<Button label="Focus Me" />);
+	cy.get('button').focus();
+	cy.percySnapshot('Button - Focus State');
   });
 });
 
@@ -432,13 +432,13 @@ describe('Button Visual Regression', () => {
 // playwright.config.ts
 export default defineConfig({
   expect: {
-    toHaveScreenshot: {
-      maxDiffPixels: 100, // Allow 100 pixels difference
-      threshold: 0.2 // 20% threshold
-    }
+	toHaveScreenshot: {
+	  maxDiffPixels: 100, // Allow 100 pixels difference
+	  threshold: 0.2 // 20% threshold
+	}
   },
   use: {
-    screenshot: 'only-on-failure'
+	screenshot: 'only-on-failure'
   }
 });
 

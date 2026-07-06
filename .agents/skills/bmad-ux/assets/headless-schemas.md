@@ -21,13 +21,13 @@ Every headless run ends with one of these payloads. Omit keys for artifacts not 
   "memlog": "{doc_workspace}/.memlog.md",
   "working_artifacts": ["{doc_workspace}/.working/color-themes-1.html"],
   "promoted_artifacts": {
-    "mockups": ["{doc_workspace}/mockups/direction-calm-sage.html"],
-    "wireframes": ["{doc_workspace}/wireframes/ia-2026-05-19.excalidraw"]
+	"mockups": ["{doc_workspace}/mockups/direction-calm-sage.html"],
+	"wireframes": ["{doc_workspace}/wireframes/ia-2026-05-19.excalidraw"]
   },
   "open_questions": [],
   "assumptions": [],
   "external_handoffs": [
-    {"directive": "Confluence upload", "tool": "corp:confluence_upload", "url": "https://confluence.corp/DESIGN/123", "status": "ok"}
+	{"directive": "Confluence upload", "tool": "corp:confluence_upload", "url": "https://confluence.corp/DESIGN/123", "status": "ok"}
   ]
 }
 ```
@@ -47,7 +47,7 @@ The `working_artifacts` and `promoted_artifacts` keys are optional and omitted e
   "conflicts_with_prior_decisions": [],
   "open_questions": [],
   "external_handoffs": [
-    {"directive": "Confluence upload", "tool": "corp:confluence_upload", "url": "https://confluence.corp/DESIGN/123", "status": "ok"}
+	{"directive": "Confluence upload", "tool": "corp:confluence_upload", "url": "https://confluence.corp/DESIGN/123", "status": "ok"}
   ]
 }
 ```
@@ -60,10 +60,10 @@ The `working_artifacts` and `promoted_artifacts` keys are optional and omitted e
   "intent": "validate",
   "validation_report": "{doc_workspace}/validation-report.md",
   "findings_summary": {
-    "critical": 0,
-    "high": 0,
-    "medium": 0,
-    "low": 0
+	"critical": 0,
+	"high": 0,
+	"medium": 0,
+	"low": 0
   },
   "offer_to_update": true
 }

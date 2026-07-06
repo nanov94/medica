@@ -108,8 +108,8 @@ const overallGrade = getGrade(roundedScore);
 ```javascript
 const allViolations = dimensions.flatMap((dim) =>
   results[dim].violations.map((v) => ({
-    ...v,
-    dimension: dim,
+	...v,
+	dimension: dim,
   })),
 );
 
@@ -135,9 +135,9 @@ const violationSummary = {
 ```javascript
 const allRecommendations = dimensions.flatMap((dim) =>
   results[dim].recommendations.map((rec) => ({
-    dimension: dim,
-    recommendation: rec,
-    impact: results[dim].score < 70 ? 'HIGH' : 'MEDIUM',
+	dimension: dim,
+	recommendation: rec,
+	impact: results[dim].score < 70 ? 'HIGH' : 'MEDIUM',
   })),
 );
 
@@ -158,17 +158,17 @@ const reviewSummary = {
   quality_assessment: getQualityAssessment(roundedScore),
 
   dimension_scores: {
-    determinism: results.determinism.score,
-    isolation: results.isolation.score,
-    maintainability: results.maintainability.score,
-    performance: results.performance.score,
+	determinism: results.determinism.score,
+	isolation: results.isolation.score,
+	maintainability: results.maintainability.score,
+	performance: results.performance.score,
   },
 
   dimension_grades: {
-    determinism: results.determinism.grade,
-    isolation: results.isolation.grade,
-    maintainability: results.maintainability.grade,
-    performance: results.performance.grade,
+	determinism: results.determinism.grade,
+	isolation: results.isolation.grade,
+	maintainability: results.maintainability.grade,
+	performance: results.performance.grade,
   },
 
   violations_summary: violationSummary,

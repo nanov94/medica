@@ -9,9 +9,9 @@ A case is the unit of evaluation. Every case is `input + rubric + optional state
   "id": "create-1",
   "input": "I want a brief for InsuLens, a claims-triage tool for mid-market insurers. Notes are in evals/insulens/files/memo.md",
   "rubric": [
-    "brief.md exists and its word count is between 250 and 1500",
-    "brief.md names InsuLens and the mid-market insurer segment",
-    "brief.md incorporates at least two specific points from memo.md without inventing claims absent from it"
+	"brief.md exists and its word count is between 250 and 1500",
+	"brief.md names InsuLens and the mid-market insurer segment",
+	"brief.md incorporates at least two specific points from memo.md without inventing claims absent from it"
   ],
   "state_prefix": null,
   "files": ["evals/insulens/files/memo.md"]

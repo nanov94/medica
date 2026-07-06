@@ -60,25 +60,25 @@ Merge the lens returns into one findings list, keeping each finding's `id`. You 
   "grade": "excellent | good | fair | poor",
   "summary": "<2-3 sentence narrative>",
   "standards": {
-    "canon": "<absolute path to this builder's references/prompt-quality-canon.md>",
-    "principles": "<absolute path to this builder's references/skill-quality-principles.md>",
-    "scripts": "<absolute path to this builder's references/script-standards.md>"
+	"canon": "<absolute path to this builder's references/prompt-quality-canon.md>",
+	"principles": "<absolute path to this builder's references/skill-quality-principles.md>",
+	"scripts": "<absolute path to this builder's references/script-standards.md>"
   },
   "themes": [
-    {
-      "title": "<root-cause name>",
-      "root_cause": "<what is happening and why it matters>",
-      "finding_ids": ["leanness-1", "determinism-2"],
-      "action": "<one coherent fix for the whole theme>"
-    }
+	{
+	  "title": "<root-cause name>",
+	  "root_cause": "<what is happening and why it matters>",
+	  "finding_ids": ["leanness-1", "determinism-2"],
+	  "action": "<one coherent fix for the whole theme>"
+	}
   ],
   "strengths": ["<what works and should be preserved>"],
   "recommendations": [
-    { "rank": 1, "action": "<what to do>", "resolves": ["leanness-1"] }
+	{ "rank": 1, "action": "<what to do>", "resolves": ["leanness-1"] }
   ],
   "experience": {
-    "journeys": [{ "name": "", "steps": "" }],
-    "headless": "<one line on the skill's headless story>"
+	"journeys": [{ "name": "", "steps": "" }],
+	"headless": "<one line on the skill's headless story>"
   },
   "findings": ["<every lens finding unchanged, per references/lens-contract.md>"]
 }

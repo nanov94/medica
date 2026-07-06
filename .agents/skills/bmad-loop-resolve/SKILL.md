@@ -35,11 +35,11 @@ These environment variables are set:
   "baseline_commit": "<sha>",
   "paused_reason": "CRITICAL escalation from review session: ...",
   "escalations": [
-    {
-      "type": "<kind>",
-      "severity": "CRITICAL",
-      "detail": "<what's ambiguous/contradictory>"
-    }
+	{
+	  "type": "<kind>",
+	  "severity": "CRITICAL",
+	  "detail": "<what's ambiguous/contradictory>"
+	}
   ],
   "resolution_path": "/abs/path/to/<run>/resolve/<story>/resolution.json"
 }

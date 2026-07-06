@@ -8,9 +8,9 @@ context: [] # optional: `{project-root}/`-prefixed paths to project-wide standar
 ---
 
 <!-- Target: 900–1300 tokens. Above 1600 = high risk of context rot.
-     Never over-specify "how" — use boundaries + examples instead.
-     Cohesive cross-layer stories (DB+BE+UI) stay in ONE file.
-     IMPORTANT: Remove all HTML comments when filling this template. -->
+	 Never over-specify "how" — use boundaries + examples instead.
+	 Cohesive cross-layer stories (DB+BE+UI) stay in ONE file.
+	 IMPORTANT: Remove all HTML comments when filling this template. -->
 
 <frozen-after-approval reason="human-owned intent — do not modify unless human renegotiates">
 
@@ -66,9 +66,9 @@ context: [] # optional: `{project-root}/`-prefixed paths to project-wide standar
 ## Spec Change Log
 
 <!-- Append-only. Populated by step-04 during review loops. Do not modify or delete existing entries.
-     Each entry records: what finding triggered the change, what was amended, what known-bad state
-     the amendment avoids, and any KEEP instructions (what worked well and must survive re-derivation).
-     Empty until the first bad_spec loopback. -->
+	 Each entry records: what finding triggered the change, what was amended, what known-bad state
+	 the amendment avoids, and any KEEP instructions (what worked well and must survive re-derivation).
+	 Empty until the first bad_spec loopback. -->
 
 ## Design Notes
 

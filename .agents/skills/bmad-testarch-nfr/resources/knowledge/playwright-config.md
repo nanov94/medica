@@ -60,16 +60,16 @@ export const baseConfig = defineConfig({
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
   reporter: [
-    ['html', { outputFolder: 'playwright-report', open: 'never' }],
-    ['junit', { outputFile: 'test-results/results.xml' }],
-    ['list'],
+	['html', { outputFolder: 'playwright-report', open: 'never' }],
+	['junit', { outputFile: 'test-results/results.xml' }],
+	['list'],
   ],
   use: {
-    actionTimeout: 15000,
-    navigationTimeout: 30000,
-    trace: 'retain-on-failure-and-retries',
-    screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+	actionTimeout: 15000,
+	navigationTimeout: 30000,
+	trace: 'retain-on-failure-and-retries',
+	screenshot: 'only-on-failure',
+	video: 'retain-on-failure',
   },
   globalSetup: path.resolve(__dirname, '../support/global-setup.ts'),
   timeout: 60000,
@@ -85,18 +85,18 @@ import { baseConfig } from './base.config';
 export default defineConfig({
   ...baseConfig,
   use: {
-    ...baseConfig.use,
-    baseURL: 'http://localhost:3000',
-    video: 'off', // No video locally for speed
+	...baseConfig.use,
+	baseURL: 'http://localhost:3000',
+	video: 'off', // No video locally for speed
   },
   webServer: {
-    command: 'npm run dev',
-    url: 'http://localhost:3000',
-    wait: {
-      stdout: /ready|listening|localhost:/i,
-    },
-    reuseExistingServer: !process.env.CI,
-    timeout: 120000,
+	command: 'npm run dev',
+	url: 'http://localhost:3000',
+	wait: {
+	  stdout: /ready|listening|localhost:/i,
+	},
+	reuseExistingServer: !process.env.CI,
+	timeout: 120000,
   },
 });
 ```
@@ -109,9 +109,9 @@ import { baseConfig } from './base.config';
 export default defineConfig({
   ...baseConfig,
   use: {
-    ...baseConfig.use,
-    baseURL: 'https://staging.example.com',
-    ignoreHTTPSErrors: true, // Allow self-signed certs in staging
+	...baseConfig.use,
+	baseURL: 'https://staging.example.com',
+	ignoreHTTPSErrors: true, // Allow self-signed certs in staging
   },
 });
 ```
@@ -125,9 +125,9 @@ export default defineConfig({
   ...baseConfig,
   retries: 3, // More retries in production
   use: {
-    ...baseConfig.use,
-    baseURL: 'https://example.com',
-    video: 'on', // Always record production failures
+	...baseConfig.use,
+	baseURL: 'https://example.com',
+	video: 'on', // Always record production failures
   },
 });
 ```
@@ -163,16 +163,16 @@ export default defineConfig({
   timeout: 60000,
 
   use: {
-    // Action timeout: 15 seconds (click, fill, etc.)
-    actionTimeout: 15000,
+	// Action timeout: 15 seconds (click, fill, etc.)
+	actionTimeout: 15000,
 
-    // Navigation timeout: 30 seconds (page.goto, page.reload)
-    navigationTimeout: 30000,
+	// Navigation timeout: 30 seconds (page.goto, page.reload)
+	navigationTimeout: 30000,
   },
 
   // Expect timeout: 10 seconds (all assertions)
   expect: {
-    timeout: 10000,
+	timeout: 10000,
   },
 });
 ```
@@ -187,14 +187,14 @@ type TimeoutOptions = {
 
 export const test = base.extend<TimeoutOptions>({
   extendedTimeout: async ({}, use, testInfo) => {
-    const originalTimeout = testInfo.timeout;
+	const originalTimeout = testInfo.timeout;
 
-    await use(async (timeoutMs: number) => {
-      testInfo.setTimeout(timeoutMs);
-    });
+	await use(async (timeoutMs: number) => {
+	  testInfo.setTimeout(timeoutMs);
+	});
 
-    // Restore original timeout after test
-    testInfo.setTimeout(originalTimeout);
+	// Restore original timeout after test
+	testInfo.setTimeout(originalTimeout);
   },
 });
 
@@ -227,7 +227,7 @@ test('slow data processing operation', async ({ page, extendedTimeout }) => {
 
   // Wait for long-running operation
   await expect(page.getByText('Processing complete')).toBeVisible({
-    timeout: 120000, // 2 minutes for assertion
+	timeout: 120000, // 2 minutes for assertion
   });
 });
 ```
@@ -269,36 +269,36 @@ export default defineConfig({
   outputDir: path.resolve(__dirname, './test-results'),
 
   use: {
-    // Screenshot on failure only (saves space)
-    screenshot: 'only-on-failure',
+	// Screenshot on failure only (saves space)
+	screenshot: 'only-on-failure',
 
-    // Video recording on failure + retry
-    video: 'retain-on-failure',
+	// Video recording on failure + retry
+	video: 'retain-on-failure',
 
-    // Keep failed attempts and retries for flake analysis
-    trace: 'retain-on-failure-and-retries',
+	// Keep failed attempts and retries for flake analysis
+	trace: 'retain-on-failure-and-retries',
   },
 
   reporter: [
-    // HTML report (visual, interactive)
-    [
-      'html',
-      {
-        outputFolder: 'playwright-report',
-        open: 'never', // Don't auto-open in CI
-      },
-    ],
+	// HTML report (visual, interactive)
+	[
+	  'html',
+	  {
+		outputFolder: 'playwright-report',
+		open: 'never', // Don't auto-open in CI
+	  },
+	],
 
-    // JUnit XML (CI integration)
-    [
-      'junit',
-      {
-        outputFile: 'test-results/results.xml',
-      },
-    ],
+	// JUnit XML (CI integration)
+	[
+	  'junit',
+	  {
+		outputFile: 'test-results/results.xml',
+	  },
+	],
 
-    // List reporter (console output)
-    ['list'],
+	// List reporter (console output)
+	['list'],
   ],
 });
 ```
@@ -312,24 +312,24 @@ import path from 'path';
 export const test = base.extend({
   // Auto-capture console logs on failure
   page: async ({ page }, use, testInfo) => {
-    const logs: string[] = [];
+	const logs: string[] = [];
 
-    page.on('console', (msg) => {
-      logs.push(`[${msg.type()}] ${msg.text()}`);
-    });
+	page.on('console', (msg) => {
+	  logs.push(`[${msg.type()}] ${msg.text()}`);
+	});
 
-    await use(page);
+	await use(page);
 
-    // Save logs on failure
-    if (testInfo.status !== testInfo.expectedStatus) {
-      const logsPath = path.join(testInfo.outputDir, 'console-logs.txt');
-      fs.writeFileSync(logsPath, logs.join('\n'));
-      testInfo.attachments.push({
-        name: 'console-logs',
-        contentType: 'text/plain',
-        path: logsPath,
-      });
-    }
+	// Save logs on failure
+	if (testInfo.status !== testInfo.expectedStatus) {
+	  const logsPath = path.join(testInfo.outputDir, 'console-logs.txt');
+	  fs.writeFileSync(logsPath, logs.join('\n'));
+	  testInfo.attachments.push({
+		name: 'console-logs',
+		contentType: 'text/plain',
+		path: logsPath,
+	  });
+	}
   },
 });
 ```
@@ -341,40 +341,40 @@ on: [push, pull_request]
 
 jobs:
   test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: '.nvmrc'
+	runs-on: ubuntu-latest
+	steps:
+	  - uses: actions/checkout@v4
+	  - uses: actions/setup-node@v4
+		with:
+		  node-version-file: '.nvmrc'
 
-      - name: Install dependencies
-        run: npm ci
+	  - name: Install dependencies
+		run: npm ci
 
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps
+	  - name: Install Playwright browsers
+		run: npx playwright install --with-deps
 
-      - name: Run tests
-        run: npm run test
-        env:
-          TEST_ENV: staging
+	  - name: Run tests
+		run: npm run test
+		env:
+		  TEST_ENV: staging
 
-      # Upload test artifacts on failure
-      - name: Upload test results
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: test-results
-          path: test-results/
-          retention-days: 30
+	  # Upload test artifacts on failure
+	  - name: Upload test results
+		if: failure()
+		uses: actions/upload-artifact@v4
+		with:
+		  name: test-results
+		  path: test-results/
+		  retention-days: 30
 
-      - name: Upload Playwright report
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: playwright-report
-          path: playwright-report/
-          retention-days: 30
+	  - name: Upload Playwright report
+		if: failure()
+		uses: actions/upload-artifact@v4
+		with:
+		  name: playwright-report
+		  path: playwright-report/
+		  retention-days: 30
 ```
 
 ```typescript
@@ -383,15 +383,15 @@ test('capture screenshot on specific error', async ({ page }) => {
   await page.goto('/checkout');
 
   try {
-    await page.click('[data-testid="submit-payment"]');
-    await expect(page.getByText('Order Confirmed')).toBeVisible();
+	await page.click('[data-testid="submit-payment"]');
+	await expect(page.getByText('Order Confirmed')).toBeVisible();
   } catch (error) {
-    // Capture custom screenshot with timestamp
-    await page.screenshot({
-      path: `test-results/payment-error-${Date.now()}.png`,
-      fullPage: true,
-    });
-    throw error;
+	// Capture custom screenshot with timestamp
+	await page.screenshot({
+	  path: `test-results/payment-error-${Date.now()}.png`,
+	  fullPage: true,
+	});
+	throw error;
   }
 });
 ```
@@ -424,8 +424,8 @@ export default defineConfig({
 
   // Worker configuration
   workers: process.env.CI
-    ? 1 // Serial in CI for stability (or 2 for faster CI)
-    : os.cpus().length - 1, // Parallel locally (leave 1 CPU for OS)
+	? 1 // Serial in CI for stability (or 2 for faster CI)
+	: os.cpus().length - 1, // Parallel locally (leave 1 CPU for OS)
 
   // Prevent accidentally committed .only() from blocking CI
   forbidOnly: !!process.env.CI,
@@ -435,12 +435,12 @@ export default defineConfig({
 
   // Shard configuration (split tests across multiple machines)
   shard:
-    process.env.SHARD_INDEX && process.env.SHARD_TOTAL
-      ? {
-          current: parseInt(process.env.SHARD_INDEX, 10),
-          total: parseInt(process.env.SHARD_TOTAL, 10),
-        }
-      : undefined,
+	process.env.SHARD_INDEX && process.env.SHARD_TOTAL
+	  ? {
+		  current: parseInt(process.env.SHARD_INDEX, 10),
+		  total: parseInt(process.env.SHARD_TOTAL, 10),
+		}
+	  : undefined,
 });
 ```
 
@@ -451,36 +451,36 @@ on: [push, pull_request]
 
 jobs:
   test:
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2, 3, 4] # Split tests across 4 machines
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version-file: '.nvmrc'
+	runs-on: ubuntu-latest
+	strategy:
+	  fail-fast: false
+	  matrix:
+		shard: [1, 2, 3, 4] # Split tests across 4 machines
+	steps:
+	  - uses: actions/checkout@v4
+	  - uses: actions/setup-node@v4
+		with:
+		  node-version-file: '.nvmrc'
 
-      - name: Install dependencies
-        run: npm ci
+	  - name: Install dependencies
+		run: npm ci
 
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps
+	  - name: Install Playwright browsers
+		run: npx playwright install --with-deps
 
-      - name: Run tests (shard ${{ matrix.shard }})
-        run: npm run test
-        env:
-          SHARD_INDEX: ${{ matrix.shard }}
-          SHARD_TOTAL: 4
-          TEST_ENV: staging
+	  - name: Run tests (shard ${{ matrix.shard }})
+		run: npm run test
+		env:
+		  SHARD_INDEX: ${{ matrix.shard }}
+		  SHARD_TOTAL: 4
+		  TEST_ENV: staging
 
-      - name: Upload test results
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: test-results-shard-${{ matrix.shard }}
-          path: test-results/
+	  - name: Upload test results
+		if: failure()
+		uses: actions/upload-artifact@v4
+		with:
+		  name: test-results-shard-${{ matrix.shard }}
+		  path: test-results/
 ```
 
 ```typescript
@@ -508,11 +508,11 @@ test.describe.configure({ mode: 'serial' });
 
 test.describe('Authentication Flow', () => {
   test('user can log in', async ({ page }) => {
-    // First test in serial block
+	// First test in serial block
   });
 
   test('user can access dashboard', async ({ page }) => {
-    // Depends on previous test (serial)
+	// Depends on previous test (serial)
   });
 });
 ```
@@ -523,11 +523,11 @@ import { test } from '@playwright/test';
 
 test.describe('Product Catalog', () => {
   test('can view product 1', async ({ page }) => {
-    // Runs in parallel with other tests
+	// Runs in parallel with other tests
   });
 
   test('can view product 2', async ({ page }) => {
-    // Runs in parallel with other tests
+	// Runs in parallel with other tests
   });
 });
 ```
@@ -553,35 +553,35 @@ import { defineConfig, devices } from '@playwright/test';
 
 export default defineConfig({
   projects: [
-    // Desktop browsers
-    {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
-    },
-    {
-      name: 'firefox',
-      use: { ...devices['Desktop Firefox'] },
-    },
-    {
-      name: 'webkit',
-      use: { ...devices['Desktop Safari'] },
-    },
+	// Desktop browsers
+	{
+	  name: 'chromium',
+	  use: { ...devices['Desktop Chrome'] },
+	},
+	{
+	  name: 'firefox',
+	  use: { ...devices['Desktop Firefox'] },
+	},
+	{
+	  name: 'webkit',
+	  use: { ...devices['Desktop Safari'] },
+	},
 
-    // Mobile browsers
-    {
-      name: 'mobile-chrome',
-      use: { ...devices['Pixel 5'] },
-    },
-    {
-      name: 'mobile-safari',
-      use: { ...devices['iPhone 13'] },
-    },
+	// Mobile browsers
+	{
+	  name: 'mobile-chrome',
+	  use: { ...devices['Pixel 5'] },
+	},
+	{
+	  name: 'mobile-safari',
+	  use: { ...devices['iPhone 13'] },
+	},
 
-    // Tablet
-    {
-      name: 'tablet',
-      use: { ...devices['iPad Pro'] },
-    },
+	// Tablet
+	{
+	  name: 'tablet',
+	  use: { ...devices['iPad Pro'] },
+	},
   ],
 });
 ```
@@ -593,27 +593,27 @@ import path from 'path';
 
 export default defineConfig({
   projects: [
-    // Setup project (runs first, creates auth state)
-    {
-      name: 'setup',
-      testMatch: /global-setup\.ts/,
-    },
+	// Setup project (runs first, creates auth state)
+	{
+	  name: 'setup',
+	  testMatch: /global-setup\.ts/,
+	},
 
-    // Authenticated tests (reuse auth state)
-    {
-      name: 'authenticated',
-      dependencies: ['setup'],
-      use: {
-        storageState: path.resolve(__dirname, './playwright/.auth/user.json'),
-      },
-      testMatch: /.*authenticated\.spec\.ts/,
-    },
+	// Authenticated tests (reuse auth state)
+	{
+	  name: 'authenticated',
+	  dependencies: ['setup'],
+	  use: {
+		storageState: path.resolve(__dirname, './playwright/.auth/user.json'),
+	  },
+	  testMatch: /.*authenticated\.spec\.ts/,
+	},
 
-    // Unauthenticated tests (public pages)
-    {
-      name: 'unauthenticated',
-      testMatch: /.*unauthenticated\.spec\.ts/,
-    },
+	// Unauthenticated tests (public pages)
+	{
+	  name: 'unauthenticated',
+	  testMatch: /.*unauthenticated\.spec\.ts/,
+	},
   ],
 });
 ```
@@ -638,7 +638,7 @@ async function globalSetup(config: FullConfig) {
 
   // Save authentication state
   await page.context().storageState({
-    path: path.resolve(__dirname, '../.auth/user.json'),
+	path: path.resolve(__dirname, '../.auth/user.json'),
   });
 
   await browser.close();
@@ -668,8 +668,8 @@ test('mobile navigation works', async ({ page, isMobile }) => {
   await page.goto('/');
 
   if (isMobile) {
-    // Open mobile menu
-    await page.click('[data-testid="hamburger-menu"]');
+	// Open mobile menu
+	await page.click('[data-testid="hamburger-menu"]');
   }
 
   await page.click('[data-testid="products-link"]');
@@ -684,19 +684,19 @@ on: [push, pull_request]
 
 jobs:
   test:
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        project: [chromium, firefox, webkit, mobile-chrome]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-      - run: npm ci
-      - run: npx playwright install --with-deps
+	runs-on: ubuntu-latest
+	strategy:
+	  fail-fast: false
+	  matrix:
+		project: [chromium, firefox, webkit, mobile-chrome]
+	steps:
+	  - uses: actions/checkout@v4
+	  - uses: actions/setup-node@v4
+	  - run: npm ci
+	  - run: npx playwright install --with-deps
 
-      - name: Run tests (${{ matrix.project }})
-        run: npx playwright test --project=${{ matrix.project }}
+	  - name: Run tests (${{ matrix.project }})
+		run: npx playwright test --project=${{ matrix.project }}
 ```
 
 **Key Points**:

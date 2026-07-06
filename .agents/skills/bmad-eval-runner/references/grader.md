@@ -45,29 +45,29 @@ The grader receives:
 {
   "case_id": "create-1",
   "expectations": [
-    {
-      "text": "brief.md exists and word count is between 250 and 1500",
-      "passed": true,
-      "evidence": "artifacts/insulens/brief.md, 487 words"
-    },
-    {
-      "text": "the memlog references having ingested the memo as source material",
-      "passed": false,
-      "evidence": ".memlog.md exists but contains only the init entry; no mention of memo.md"
-    }
+	{
+	  "text": "brief.md exists and word count is between 250 and 1500",
+	  "passed": true,
+	  "evidence": "artifacts/insulens/brief.md, 487 words"
+	},
+	{
+	  "text": "the memlog references having ingested the memo as source material",
+	  "passed": false,
+	  "evidence": ".memlog.md exists but contains only the init entry; no mention of memo.md"
+	}
   ],
   "summary": { "passed": 1, "failed": 1, "total": 2, "pass_rate": 0.5 },
   "rubric_feedback": {
-    "weak": [
-      {
-        "assertion": "brief.md exists",
-        "reason": "Existence alone passes for an empty file; pair with a content or word-count check."
-      }
-    ],
-    "uncovered": [
-      "The brief invented a competitor not present in the input or the memlog; no assertion would have caught this."
-    ],
-    "overall": "Assertions check structure but not content fidelity in two places."
+	"weak": [
+	  {
+		"assertion": "brief.md exists",
+		"reason": "Existence alone passes for an empty file; pair with a content or word-count check."
+	  }
+	],
+	"uncovered": [
+	  "The brief invented a competitor not present in the input or the memlog; no assertion would have caught this."
+	],
+	"overall": "Assertions check structure but not content fidelity in two places."
   }
 }
 ```

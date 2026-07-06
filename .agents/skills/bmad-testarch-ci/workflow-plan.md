@@ -1,7 +1,7 @@
-    # Workflow Plan: testarch-ci
+	# Workflow Plan: testarch-ci
 
-    ## Create Mode (steps-c)
-    - step-01-preflight.md
+	## Create Mode (steps-c)
+	- step-01-preflight.md
 
 - step-02-generate-pipeline.md
 - step-03-configure-quality-gates.md

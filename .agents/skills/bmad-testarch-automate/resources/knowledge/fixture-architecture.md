@@ -40,16 +40,16 @@ export async function apiRequest({
   headers = {}
 }: ApiRequestParams) {
   const response = await request.fetch(url, {
-    method,
-    data,
-    headers: {
-      'Content-Type': 'application/json',
-      ...headers
-    }
+	method,
+	data,
+	headers: {
+	  'Content-Type': 'application/json',
+	  ...headers
+	}
   });
 
   if (!response.ok()) {
-    throw new Error(`API request failed: ${response.status()} ${await response.text()}`);
+	throw new Error(`API request failed: ${response.status()} ${await response.text()}`);
   }
 
   return response.json();
@@ -62,8 +62,8 @@ import { apiRequest } from '../helpers/api-request';
 
 export const test = base.extend<{ apiRequest: typeof apiRequest }>({
   apiRequest: async ({ request }, use) => {
-    // Inject framework dependency, expose pure function
-    await use((params) => apiRequest({ request, ...params }));
+	// Inject framework dependency, expose pure function
+	await use((params) => apiRequest({ request, ...params }));
   }
 });
 
@@ -71,8 +71,8 @@ export const test = base.extend<{ apiRequest: typeof apiRequest }>({
 // package.json
 {
   "exports": {
-    "./api-request": "./playwright/support/helpers/api-request.ts",
-    "./api-request/fixtures": "./playwright/support/fixtures/api-request-fixture.ts"
+	"./api-request": "./playwright/support/helpers/api-request.ts",
+	"./api-request/fixtures": "./playwright/support/fixtures/api-request-fixture.ts"
   }
 }
 ```
@@ -121,41 +121,41 @@ export { expect } from '@playwright/test';
 // network-fixture.ts
 export const test = base.extend({
   network: async ({ page }, use) => {
-    const interceptedRoutes = new Map();
+	const interceptedRoutes = new Map();
 
-    const interceptRoute = async (method: string, url: string, response: unknown) => {
-      await page.route(url, (route) => {
-        if (route.request().method() === method) {
-          route.fulfill({ body: JSON.stringify(response) });
-        }
-      });
-      interceptedRoutes.set(`${method}:${url}`, response);
-    };
+	const interceptRoute = async (method: string, url: string, response: unknown) => {
+	  await page.route(url, (route) => {
+		if (route.request().method() === method) {
+		  route.fulfill({ body: JSON.stringify(response) });
+		}
+	  });
+	  interceptedRoutes.set(`${method}:${url}`, response);
+	};
 
-    await use({ interceptRoute });
+	await use({ interceptRoute });
 
-    // Cleanup
-    interceptedRoutes.clear();
+	// Cleanup
+	interceptedRoutes.clear();
   },
 });
 
 // auth-fixture.ts
 export const test = base.extend({
   auth: async ({ page, context }, use) => {
-    const loginAs = async (email: string) => {
-      // Use API to setup auth (fast!)
-      const token = await getAuthToken(email);
-      await context.addCookies([
-        {
-          name: 'auth_token',
-          value: token,
-          domain: 'localhost',
-          path: '/',
-        },
-      ]);
-    };
+	const loginAs = async (email: string) => {
+	  // Use API to setup auth (fast!)
+	  const token = await getAuthToken(email);
+	  await context.addCookies([
+		{
+		  name: 'auth_token',
+		  value: token,
+		  domain: 'localhost',
+		  path: '/',
+		},
+	  ]);
+	};
 
-    await use({ loginAs });
+	await use({ loginAs });
   },
 });
 ```
@@ -188,20 +188,20 @@ type HttpHelperParams = {
 export async function makeHttpRequest({ baseUrl, endpoint, method, body, headers = {}, token }: HttpHelperParams): Promise<unknown> {
   const url = `${baseUrl}${endpoint}`;
   const requestHeaders = {
-    'Content-Type': 'application/json',
-    ...(token && { Authorization: `Bearer ${token}` }),
-    ...headers,
+	'Content-Type': 'application/json',
+	...(token && { Authorization: `Bearer ${token}` }),
+	...headers,
   };
 
   const response = await fetch(url, {
-    method,
-    headers: requestHeaders,
-    body: body ? JSON.stringify(body) : undefined,
+	method,
+	headers: requestHeaders,
+	body: body ? JSON.stringify(body) : undefined,
   });
 
   if (!response.ok) {
-    const errorText = await response.text();
-    throw new Error(`HTTP ${method} ${url} failed: ${response.status} ${errorText}`);
+	const errorText = await response.text();
+	throw new Error(`HTTP ${method} ${url} failed: ${response.status} ${errorText}`);
   }
 
   return response.json();
@@ -214,9 +214,9 @@ import { makeHttpRequest } from '../../shared/helpers/http-helper';
 
 export const test = base.extend({
   httpHelper: async ({}, use) => {
-    const baseUrl = process.env.API_BASE_URL || 'http://localhost:3000';
+	const baseUrl = process.env.API_BASE_URL || 'http://localhost:3000';
 
-    await use((params) => makeHttpRequest({ baseUrl, ...params }));
+	await use((params) => makeHttpRequest({ baseUrl, ...params }));
   },
 });
 
@@ -255,39 +255,39 @@ type DatabaseFixture = {
 
 export const test = base.extend<DatabaseFixture>({
   seedUser: async ({}, use) => {
-    const createdUsers: string[] = [];
+	const createdUsers: string[] = [];
 
-    const seedUser = async (userData: Partial<User>) => {
-      const user = await seedDatabase('users', userData);
-      createdUsers.push(user.id);
-      return user;
-    };
+	const seedUser = async (userData: Partial<User>) => {
+	  const user = await seedDatabase('users', userData);
+	  createdUsers.push(user.id);
+	  return user;
+	};
 
-    await use(seedUser);
+	await use(seedUser);
 
-    // Auto-cleanup: Delete all users created during test
-    for (const userId of createdUsers) {
-      await deleteRecord('users', userId);
-    }
-    createdUsers.length = 0;
+	// Auto-cleanup: Delete all users created during test
+	for (const userId of createdUsers) {
+	  await deleteRecord('users', userId);
+	}
+	createdUsers.length = 0;
   },
 
   seedOrder: async ({}, use) => {
-    const createdOrders: string[] = [];
+	const createdOrders: string[] = [];
 
-    const seedOrder = async (orderData: Partial<Order>) => {
-      const order = await seedDatabase('orders', orderData);
-      createdOrders.push(order.id);
-      return order;
-    };
+	const seedOrder = async (orderData: Partial<Order>) => {
+	  const order = await seedDatabase('orders', orderData);
+	  createdOrders.push(order.id);
+	  return order;
+	};
 
-    await use(seedOrder);
+	await use(seedOrder);
 
-    // Auto-cleanup: Delete all orders
-    for (const orderId of createdOrders) {
-      await deleteRecord('orders', orderId);
-    }
-    createdOrders.length = 0;
+	// Auto-cleanup: Delete all orders
+	for (const orderId of createdOrders) {
+	  await deleteRecord('orders', orderId);
+	}
+	createdOrders.length = 0;
   },
 });
 
@@ -320,27 +320,27 @@ class BasePage {
   constructor(public page: Page) {}
 
   async navigate(url: string) {
-    await this.page.goto(url);
+	await this.page.goto(url);
   }
 
   async clickButton(selector: string) {
-    await this.page.click(selector);
+	await this.page.click(selector);
   }
 }
 
 class LoginPage extends BasePage {
   async login(email: string, password: string) {
-    await this.navigate('/login');
-    await this.page.fill('#email', email);
-    await this.page.fill('#password', password);
-    await this.clickButton('#submit');
+	await this.navigate('/login');
+	await this.page.fill('#email', email);
+	await this.page.fill('#password', password);
+	await this.clickButton('#submit');
   }
 }
 
 class AdminPage extends LoginPage {
   async accessAdminPanel() {
-    await this.login('admin@example.com', 'admin123');
-    await this.navigate('/admin');
+	await this.login('admin@example.com', 'admin123');
+	await this.navigate('/admin');
   }
 }
 ```
@@ -372,9 +372,9 @@ export async function login(page: Page, email: string, password: string) {
 // fixtures/admin-fixture.ts
 export const test = base.extend({
   adminPage: async ({ page }, use) => {
-    await login(page, 'admin@example.com', 'admin123');
-    await navigate(page, '/admin');
-    await use(page);
+	await login(page, 'admin@example.com', 'admin123');
+	await navigate(page, '/admin');
+	await use(page);
   },
 });
 

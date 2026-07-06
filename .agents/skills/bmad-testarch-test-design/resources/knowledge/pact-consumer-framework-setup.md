@@ -23,9 +23,9 @@ tests/contract/
 │   ├── filter-transactions.pacttest.ts
 │   └── get-transaction-stats.pacttest.ts
 └── support/
-    ├── pact-config.ts                   # PactV4 factory (consumer/provider names, output dir)
-    ├── provider-states.ts               # Provider state factory functions
-    └── consumer-helpers.ts              # Local shim (until pactjs-utils is published)
+	├── pact-config.ts                   # PactV4 factory (consumer/provider names, output dir)
+	├── provider-states.ts               # Provider state factory functions
+	└── consumer-helpers.ts              # Local shim (until pactjs-utils is published)
 
 scripts/
 ├── env-setup.sh                         # Shared env loader (sourced by all broker scripts)
@@ -38,7 +38,7 @@ scripts/
 │   └── detect-breaking-change/
 │       └── action.yml                   # PR checkbox-driven breaking change detection
 └── workflows/
-    └── contract-test-consumer.yml       # Consumer CDC CI workflow
+	└── contract-test-consumer.yml       # Consumer CDC CI workflow
 ```
 
 **Key Points**:
@@ -64,12 +64,12 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
-    environment: 'node',
-    include: ['tests/contract/**/*.pacttest.ts'],
-    testTimeout: 30000,
-    fileParallelism: false,
-    pool: 'forks',
-    poolOptions: { forks: { singleFork: true } },
+	environment: 'node',
+	include: ['tests/contract/**/*.pacttest.ts'],
+	testTimeout: 30000,
+	fileParallelism: false,
+	pool: 'forks',
+	poolOptions: { forks: { singleFork: true } },
   },
 });
 ```
@@ -96,11 +96,11 @@ export default defineConfig({
 ```json
 {
   "scripts": {
-    "test:pact:consumer": "./scripts/check-pact-determinism.sh 'npm run test:pact:consumer:run' 3 ./pacts",
-    "test:pact:consumer:run": "vitest run --config vitest.config.pact.ts",
-    "publish:pact": ". ./scripts/env-setup.sh && ./scripts/publish-pact.sh",
-    "can:i:deploy:consumer": ". ./scripts/env-setup.sh && PACTICIPANT=<service-name> ./scripts/can-i-deploy.sh",
-    "record:consumer:deployment": ". ./scripts/env-setup.sh && PACTICIPANT=<service-name> ./scripts/record-deployment.sh"
+	"test:pact:consumer": "./scripts/check-pact-determinism.sh 'npm run test:pact:consumer:run' 3 ./pacts",
+	"test:pact:consumer:run": "vitest run --config vitest.config.pact.ts",
+	"publish:pact": ". ./scripts/env-setup.sh && ./scripts/publish-pact.sh",
+	"can:i:deploy:consumer": ". ./scripts/env-setup.sh && PACTICIPANT=<service-name> ./scripts/can-i-deploy.sh",
+	"record:consumer:deployment": ". ./scripts/env-setup.sh && PACTICIPANT=<service-name> ./scripts/record-deployment.sh"
   }
 }
 ```
@@ -163,15 +163,15 @@ PACT_DIR="./pacts"
 for f in "$PACT_DIR"/*.json; do
   tmp="$(mktemp)"
   jq -S '.interactions |= sort_by(.description, (.providerStates[0].name // ""), .request.method, .request.path)' \
-     "$f" > "$tmp"
+	 "$f" > "$tmp"
   mv "$tmp" "$f"
 done
 
 pact-broker publish "$PACT_DIR" \
-    --consumer-app-version="$GITHUB_SHA" \
-    --branch="$GITHUB_BRANCH" \
-    --broker-base-url="$PACT_BROKER_BASE_URL" \
-    --broker-token="$PACT_BROKER_TOKEN"
+	--consumer-app-version="$GITHUB_SHA" \
+	--branch="$GITHUB_BRANCH" \
+	--broker-base-url="$PACT_BROKER_BASE_URL" \
+	--broker-token="$PACT_BROKER_TOKEN"
 ```
 
 #### `scripts/can-i-deploy.sh` — Deployment Safety Check
@@ -190,11 +190,11 @@ PACTICIPANT="${PACTICIPANT:?PACTICIPANT env var is required}"
 ENVIRONMENT="${ENVIRONMENT:-dev}"
 
 pact-broker can-i-deploy \
-    --pacticipant "$PACTICIPANT" \
-    --version="$GITHUB_SHA" \
-    --to-environment "$ENVIRONMENT" \
-    --retry-while-unknown=10 \
-    --retry-interval=30
+	--pacticipant "$PACTICIPANT" \
+	--version="$GITHUB_SHA" \
+	--to-environment "$ENVIRONMENT" \
+	--retry-while-unknown=10 \
+	--retry-interval=30
 ```
 
 #### `scripts/record-deployment.sh` — Record Deployment
@@ -214,9 +214,9 @@ PACTICIPANT="${PACTICIPANT:?PACTICIPANT env var is required}"
 
 if [ "$GITHUB_BRANCH" = "main" ] || [ "$GITHUB_BRANCH" = "master" ]; then
   pact-broker record-deployment \
-      --pacticipant "$PACTICIPANT" \
-      --version "$GITHUB_SHA" \
-      --environment "${npm_config_env:-dev}"
+	  --pacticipant "$PACTICIPANT" \
+	  --version "$GITHUB_SHA" \
+	  --environment "${npm_config_env:-dev}"
 else
   echo "Skipping record-deployment: not on main branch (current: $GITHUB_BRANCH)"
 fi
@@ -244,9 +244,9 @@ fi
 name: Contract Test - Consumer
 on:
   pull_request:
-    types: [opened, synchronize, reopened, edited]
+	types: [opened, synchronize, reopened, edited]
   push:
-    branches: [main]
+	branches: [main]
 
 env:
   PACT_BROKER_BASE_URL: ${{ secrets.PACT_BROKER_BASE_URL }}
@@ -260,43 +260,43 @@ concurrency:
 
 jobs:
   consumer-contract-test:
-    if: github.actor != 'dependabot[bot]'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
+	if: github.actor != 'dependabot[bot]'
+	runs-on: ubuntu-latest
+	steps:
+	  - uses: actions/checkout@v6
 
-      - uses: actions/setup-node@v6
-        with:
-          node-version-file: '.nvmrc'
-          cache: 'npm'
+	  - uses: actions/setup-node@v6
+		with:
+		  node-version-file: '.nvmrc'
+		  cache: 'npm'
 
-      - name: Detect Pact breaking change
-        uses: ./.github/actions/detect-breaking-change
+	  - name: Detect Pact breaking change
+		uses: ./.github/actions/detect-breaking-change
 
-      - name: Install dependencies
-        run: npm ci
+	  - name: Install dependencies
+		run: npm ci
 
-      # (1) Generate pact files — runs the determinism gate (3 runs + byte-stable check via jq)
-      - name: Consumer pact tests (determinism gate)
-        run: npm run test:pact:consumer
+	  # (1) Generate pact files — runs the determinism gate (3 runs + byte-stable check via jq)
+	  - name: Consumer pact tests (determinism gate)
+		run: npm run test:pact:consumer
 
-      # (2) Publish pacts to broker (publish-pact.sh also normalizes interaction order as defense-in-depth)
-      - name: Publish pacts to PactFlow
-        run: npm run publish:pact
+	  # (2) Publish pacts to broker (publish-pact.sh also normalizes interaction order as defense-in-depth)
+	  - name: Publish pacts to PactFlow
+		run: npm run publish:pact
 
-      # After publish, PactFlow fires a webhook that triggers
-      # the provider's contract-test-provider.yml workflow.
-      # can-i-deploy retries while waiting for provider verification.
+	  # After publish, PactFlow fires a webhook that triggers
+	  # the provider's contract-test-provider.yml workflow.
+	  # can-i-deploy retries while waiting for provider verification.
 
-      # (4) Check deployment safety (main only — on PRs, local verification is the gate)
-      - name: Can I deploy consumer? (main only)
-        if: github.ref == 'refs/heads/main' && env.PACT_BREAKING_CHANGE != 'true'
-        run: npm run can:i:deploy:consumer
+	  # (4) Check deployment safety (main only — on PRs, local verification is the gate)
+	  - name: Can I deploy consumer? (main only)
+		if: github.ref == 'refs/heads/main' && env.PACT_BREAKING_CHANGE != 'true'
+		run: npm run can:i:deploy:consumer
 
-      # (5) Record deployment (main only)
-      - name: Record consumer deployment (main only)
-        if: github.ref == 'refs/heads/main'
-        run: npm run record:consumer:deployment --env=dev
+	  # (5) Record deployment (main only)
+	  - name: Record consumer deployment (main only)
+		if: github.ref == 'refs/heads/main'
+		run: npm run record:consumer:deployment --env=dev
 ```
 
 **Key Points**:
@@ -329,46 +329,46 @@ description: 'Reads the PR template checkbox to determine if this change is a Pa
 
 outputs:
   is_breaking_change:
-    description: 'Whether the change is a breaking change (true/false)'
-    value: ${{ steps.result.outputs.is_breaking_change }}
+	description: 'Whether the change is a breaking change (true/false)'
+	value: ${{ steps.result.outputs.is_breaking_change }}
 
 runs:
   using: 'composite'
   steps:
-    # PR event path: read checkbox directly from current PR body.
-    - name: Set PACT_BREAKING_CHANGE from PR description (PR only)
-      if: github.event_name == 'pull_request'
-      uses: actions/github-script@v7
-      with:
-        script: |
-          const prBody = context.payload.pull_request.body || '';
-          const breakingChangePattern = /\[\s*[xX]\s*\]\s*Pact breaking change/i;
-          const isBreakingChange = breakingChangePattern.test(prBody);
-          core.exportVariable('PACT_BREAKING_CHANGE', isBreakingChange ? 'true' : 'false');
-          console.log(`PACT_BREAKING_CHANGE=${isBreakingChange ? 'true' : 'false'} (from PR description checkbox).`);
+	# PR event path: read checkbox directly from current PR body.
+	- name: Set PACT_BREAKING_CHANGE from PR description (PR only)
+	  if: github.event_name == 'pull_request'
+	  uses: actions/github-script@v7
+	  with:
+		script: |
+		  const prBody = context.payload.pull_request.body || '';
+		  const breakingChangePattern = /\[\s*[xX]\s*\]\s*Pact breaking change/i;
+		  const isBreakingChange = breakingChangePattern.test(prBody);
+		  core.exportVariable('PACT_BREAKING_CHANGE', isBreakingChange ? 'true' : 'false');
+		  console.log(`PACT_BREAKING_CHANGE=${isBreakingChange ? 'true' : 'false'} (from PR description checkbox).`);
 
-    # Push-to-main path: resolve the merged PR and read the same checkbox.
-    - name: Set PACT_BREAKING_CHANGE from merged PR (push to main)
-      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-      uses: actions/github-script@v7
-      with:
-        script: |
-          const { data: prs } = await github.rest.repos.listPullRequestsAssociatedWithCommit({
-            owner: context.repo.owner,
-            repo: context.repo.repo,
-            commit_sha: context.sha,
-          });
-          const merged = prs.find(pr => pr.merged_at);
-          const mergedBody = merged?.body || '';
-          const breakingChangePattern = /\[\s*[xX]\s*\]\s*Pact breaking change/i;
-          const isBreakingChange = breakingChangePattern.test(mergedBody);
-          core.exportVariable('PACT_BREAKING_CHANGE', isBreakingChange ? 'true' : 'false');
-          console.log(`PACT_BREAKING_CHANGE=${isBreakingChange ? 'true' : 'false'} (from merged PR lookup).`);
+	# Push-to-main path: resolve the merged PR and read the same checkbox.
+	- name: Set PACT_BREAKING_CHANGE from merged PR (push to main)
+	  if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+	  uses: actions/github-script@v7
+	  with:
+		script: |
+		  const { data: prs } = await github.rest.repos.listPullRequestsAssociatedWithCommit({
+			owner: context.repo.owner,
+			repo: context.repo.repo,
+			commit_sha: context.sha,
+		  });
+		  const merged = prs.find(pr => pr.merged_at);
+		  const mergedBody = merged?.body || '';
+		  const breakingChangePattern = /\[\s*[xX]\s*\]\s*Pact breaking change/i;
+		  const isBreakingChange = breakingChangePattern.test(mergedBody);
+		  core.exportVariable('PACT_BREAKING_CHANGE', isBreakingChange ? 'true' : 'false');
+		  console.log(`PACT_BREAKING_CHANGE=${isBreakingChange ? 'true' : 'false'} (from merged PR lookup).`);
 
-    - name: Export result
-      id: result
-      shell: bash
-      run: echo "is_breaking_change=${PACT_BREAKING_CHANGE:-false}" >> "$GITHUB_OUTPUT"
+	- name: Export result
+	  id: result
+	  shell: bash
+	  run: echo "is_breaking_change=${PACT_BREAKING_CHANGE:-false}" >> "$GITHUB_OUTPUT"
 ```
 
 **Key Points**:
@@ -432,55 +432,55 @@ describe('Movies API Consumer Contract', () => {
   const movieWithId = { id: 1, name: 'The Matrix', year: 1999, rating: 8.7, director: 'Wachowskis' };
 
   it('should get a movie by ID', async () => {
-    const [stateName, stateParams] = createProviderState(movieExists(movieWithId));
+	const [stateName, stateParams] = createProviderState(movieExists(movieWithId));
 
-    await pact
-      .addInteraction()
-      .given(stateName, stateParams)
-      .uponReceiving('a request to get movie by ID')
-      .withRequest(
-        'GET',
-        '/movies/1',
-        setJsonContent({
-          headers: { Accept: 'application/json' },
-        }),
-      )
-      .willRespondWith(
-        200,
-        setJsonBody(
-          like({
-            id: integer(1),
-            name: string('The Matrix'),
-            year: integer(1999),
-            rating: like(8.7),
-            director: string('Wachowskis'),
-          }),
-        ),
-      )
-      .executeTest(async (mockServer: V3MockServer) => {
-        // Inject mock server URL into the REAL consumer code
-        setApiUrl(mockServer.url);
+	await pact
+	  .addInteraction()
+	  .given(stateName, stateParams)
+	  .uponReceiving('a request to get movie by ID')
+	  .withRequest(
+		'GET',
+		'/movies/1',
+		setJsonContent({
+		  headers: { Accept: 'application/json' },
+		}),
+	  )
+	  .willRespondWith(
+		200,
+		setJsonBody(
+		  like({
+			id: integer(1),
+			name: string('The Matrix'),
+			year: integer(1999),
+			rating: like(8.7),
+			director: string('Wachowskis'),
+		  }),
+		),
+	  )
+	  .executeTest(async (mockServer: V3MockServer) => {
+		// Inject mock server URL into the REAL consumer code
+		setApiUrl(mockServer.url);
 
-        // Call the REAL consumer function — this is what CDC testing validates
-        const movie = await getMovieById(1);
+		// Call the REAL consumer function — this is what CDC testing validates
+		const movie = await getMovieById(1);
 
-        expect(movie.id).toBe(1);
-        expect(movie.name).toBe('The Matrix');
-      });
+		expect(movie.id).toBe(1);
+		expect(movie.name).toBe('The Matrix');
+	  });
   });
 
   it('should handle movie not found', async () => {
-    await pact
-      .addInteraction()
-      .given('No movies exist')
-      .uponReceiving('a request for a non-existent movie')
-      .withRequest('GET', '/movies/999')
-      .willRespondWith(404, setJsonBody({ error: 'Movie not found' }))
-      .executeTest(async (mockServer: V3MockServer) => {
-        setApiUrl(mockServer.url);
+	await pact
+	  .addInteraction()
+	  .given('No movies exist')
+	  .uponReceiving('a request for a non-existent movie')
+	  .withRequest('GET', '/movies/999')
+	  .willRespondWith(404, setJsonBody({ error: 'Movie not found' }))
+	  .executeTest(async (mockServer: V3MockServer) => {
+		setApiUrl(mockServer.url);
 
-        await expect(getMovieById(999)).rejects.toThrow();
-      });
+		await expect(getMovieById(999)).rejects.toThrow();
+	  });
   });
 });
 ```
@@ -519,10 +519,10 @@ import { PactV4 } from '@pact-foundation/pact';
 
 export const createPact = (overrides?: { consumer?: string; provider?: string }) =>
   new PactV4({
-    dir: path.resolve(process.cwd(), 'pacts'),
-    consumer: overrides?.consumer ?? 'MyConsumerApp',
-    provider: overrides?.provider ?? 'MyProviderAPI',
-    logLevel: 'warn',
+	dir: path.resolve(process.cwd(), 'pacts'),
+	consumer: overrides?.consumer ?? 'MyConsumerApp',
+	provider: overrides?.provider ?? 'MyProviderAPI',
+	logLevel: 'warn',
   });
 ```
 
@@ -574,13 +574,13 @@ export type JsonContentInput = {
 
 export const toJsonMap = (obj: Record<string, unknown>): JsonMap =>
   Object.fromEntries(
-    Object.entries(obj).map(([key, value]) => {
-      if (value === null || value === undefined) return [key, 'null'];
-      if (typeof value === 'object' && !(value instanceof Date) && !Array.isArray(value)) return [key, JSON.stringify(value)];
-      if (typeof value === 'number' || typeof value === 'boolean') return [key, value];
-      if (value instanceof Date) return [key, value.toISOString()];
-      return [key, String(value)];
-    }),
+	Object.entries(obj).map(([key, value]) => {
+	  if (value === null || value === undefined) return [key, 'null'];
+	  if (typeof value === 'object' && !(value instanceof Date) && !Array.isArray(value)) return [key, JSON.stringify(value)];
+	  if (typeof value === 'number' || typeof value === 'boolean') return [key, value];
+	  if (value instanceof Date) return [key, value.toISOString()];
+	  return [key, String(value)];
+	}),
   );
 
 export const createProviderState = ({ name, params }: ProviderStateInput): [string, JsonMap] => [name, toJsonMap(params)];
@@ -588,17 +588,17 @@ export const createProviderState = ({ name, params }: ProviderStateInput): [stri
 export const setJsonContent =
   ({ body, headers, query }: JsonContentInput) =>
   (builder: JsonContentBuilder): void => {
-    if (query && builder.query) {
-      builder.query(query);
-    }
+	if (query && builder.query) {
+	  builder.query(query);
+	}
 
-    if (headers) {
-      builder.headers(headers);
-    }
+	if (headers) {
+	  builder.headers(headers);
+	}
 
-    if (body !== undefined) {
-      builder.jsonBody(body);
-    }
+	if (body !== undefined) {
+	  builder.jsonBody(body);
+	}
   };
 
 export const setJsonBody = (body: unknown) => setJsonContent({ body });
@@ -656,21 +656,21 @@ hash_pact_file() {
   # The sorted output is what we hash — so ordering-only drift does NOT count as non-determinism here.
   # (The gate catches deeper drift; ordering drift is handled by publish-pact.sh normalization.)
   jq -S '.interactions |= sort_by(.description, (.providerStates[0].name // ""), .request.method, .request.path)' "$1" \
-    | shasum -a 256 | awk '{print $1}'
+	| shasum -a 256 | awk '{print $1}'
 }
 
 for run in $(seq 1 "$RUNS"); do
   echo "→ determinism run $run/$RUNS"
   rm -f "$PACT_DIR"/*.json 2>/dev/null || true
   eval "$CMD" >"$TMP_DIR/run-$run.log" 2>&1 || {
-    echo "❌ run $run failed — dumping log:"
-    cat "$TMP_DIR/run-$run.log"
-    exit 1
+	echo "❌ run $run failed — dumping log:"
+	cat "$TMP_DIR/run-$run.log"
+	exit 1
   }
   : > "$TMP_DIR/run-$run.hashes"
   for f in "$PACT_DIR"/*.json; do
-    [ -f "$f" ] || continue
-    printf '%s  %s\n' "$(hash_pact_file "$f")" "$(basename "$f")" >> "$TMP_DIR/run-$run.hashes"
+	[ -f "$f" ] || continue
+	printf '%s  %s\n' "$(hash_pact_file "$f")" "$(basename "$f")" >> "$TMP_DIR/run-$run.hashes"
   done
   sort -o "$TMP_DIR/run-$run.hashes" "$TMP_DIR/run-$run.hashes"
 done
@@ -679,10 +679,10 @@ done
 FAIL=0
 for run in $(seq 2 "$RUNS"); do
   if ! diff -q "$TMP_DIR/run-1.hashes" "$TMP_DIR/run-$run.hashes" >/dev/null; then
-    FAIL=1
-    echo ""
-    echo "❌ Pact output differs between run 1 and run $run:"
-    diff "$TMP_DIR/run-1.hashes" "$TMP_DIR/run-$run.hashes" || true
+	FAIL=1
+	echo ""
+	echo "❌ Pact output differs between run 1 and run $run:"
+	diff "$TMP_DIR/run-1.hashes" "$TMP_DIR/run-$run.hashes" || true
   fi
 done
 

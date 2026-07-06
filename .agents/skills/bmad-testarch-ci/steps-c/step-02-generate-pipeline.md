@@ -43,8 +43,8 @@ Create platform-specific CI configuration with test execution, sharding, burn-in
 ```javascript
 const orchestrationContext = {
   config: {
-    execution_mode: config.tea_execution_mode || 'auto', // "auto" | "subagent" | "agent-team" | "sequential"
-    capability_probe: config.tea_capability_probe !== false, // true by default
+	execution_mode: config.tea_execution_mode || 'auto', // "auto" | "subagent" | "agent-team" | "sequential"
+	capability_probe: config.tea_capability_probe !== false, // true by default
   },
   timestamp: new Date().toISOString().replace(/[:.]/g, '-'),
 };
@@ -56,10 +56,10 @@ const normalizeUserExecutionMode = (mode) => {
   if (normalized === 'auto') return 'auto';
   if (normalized === 'sequential') return 'sequential';
   if (normalized === 'subagent' || normalized === 'sub agent' || normalized === 'subagents' || normalized === 'sub agents') {
-    return 'subagent';
+	return 'subagent';
   }
   if (normalized === 'agent team' || normalized === 'agent teams' || normalized === 'agentteam') {
-    return 'agent-team';
+	return 'agent-team';
   }
 
   return null;
@@ -68,7 +68,7 @@ const normalizeUserExecutionMode = (mode) => {
 const normalizeConfigExecutionMode = (mode) => {
   if (mode === 'subagent') return 'subagent';
   if (mode === 'auto' || mode === 'sequential' || mode === 'subagent' || mode === 'agent-team') {
-    return mode;
+	return mode;
   }
   return null;
 };
@@ -135,20 +135,20 @@ When the generated pipeline is extended into reusable workflows (`on: workflow_c
 # ✅ SAFE — input is DATA interpolated into a fixed command
 - name: Run tests
   env:
-    TEST_GREP: ${{ inputs.test-grep }}
+	TEST_GREP: ${{ inputs.test-grep }}
   run: |
-    # Security: inputs passed through env: to prevent script injection
-    npx playwright test --grep "$TEST_GREP"
+	# Security: inputs passed through env: to prevent script injection
+	npx playwright test --grep "$TEST_GREP"
 
 # ❌ NEVER — direct GitHub expression injection
 - name: Run tests
   run: |
-    npx playwright test --grep "${{ inputs.test-grep }}"
+	npx playwright test --grep "${{ inputs.test-grep }}"
 
 # ❌ NEVER — executing input-derived env var as a command
 - name: Install
   env:
-    CMD: ${{ inputs.install-command }}
+	CMD: ${{ inputs.install-command }}
   run: $CMD
 ```
 

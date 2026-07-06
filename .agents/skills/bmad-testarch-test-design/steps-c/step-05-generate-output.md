@@ -43,8 +43,8 @@ Write the final test-design document(s) using the correct template(s), then vali
 ```javascript
 const orchestrationContext = {
   config: {
-    execution_mode: config.tea_execution_mode || 'auto', // "auto" | "subagent" | "agent-team" | "sequential"
-    capability_probe: config.tea_capability_probe !== false, // true by default
+	execution_mode: config.tea_execution_mode || 'auto', // "auto" | "subagent" | "agent-team" | "sequential"
+	capability_probe: config.tea_capability_probe !== false, // true by default
   },
   timestamp: new Date().toISOString().replace(/[:.]/g, '-'),
 };
@@ -56,10 +56,10 @@ const normalizeUserExecutionMode = (mode) => {
   if (normalized === 'auto') return 'auto';
   if (normalized === 'sequential') return 'sequential';
   if (normalized === 'subagent' || normalized === 'sub agent' || normalized === 'subagents' || normalized === 'sub agents') {
-    return 'subagent';
+	return 'subagent';
   }
   if (normalized === 'agent team' || normalized === 'agent teams' || normalized === 'agentteam') {
-    return 'agent-team';
+	return 'agent-team';
   }
 
   return null;
@@ -68,7 +68,7 @@ const normalizeUserExecutionMode = (mode) => {
 const normalizeConfigExecutionMode = (mode) => {
   if (mode === 'subagent') return 'subagent';
   if (mode === 'auto' || mode === 'sequential' || mode === 'subagent' || mode === 'agent-team') {
-    return mode;
+	return mode;
   }
   return null;
 };

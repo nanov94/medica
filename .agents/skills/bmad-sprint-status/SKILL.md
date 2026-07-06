@@ -77,15 +77,15 @@ Activation is complete. If `activation_steps_prepend` or `activation_steps_appen
   <action>Set mode = {{mode}} if provided by caller; otherwise mode = "interactive"</action>
 
   <check if="mode == data">
-    <action>Jump to Step 20</action>
+	<action>Jump to Step 20</action>
   </check>
 
   <check if="mode == validate">
-    <action>Jump to Step 30</action>
+	<action>Jump to Step 30</action>
   </check>
 
   <check if="mode == interactive">
-    <action>Continue to Step 1</action>
+	<action>Continue to Step 1</action>
   </check>
 </step>
 
@@ -93,9 +93,9 @@ Activation is complete. If `activation_steps_prepend` or `activation_steps_appen
   <action>Load {project_context} for project-wide patterns and conventions (if exists)</action>
   <action>Try {sprint_status_file}</action>
   <check if="file not found">
-    <output>sprint-status.yaml not found.
+	<output>sprint-status.yaml not found.
 Run `/bmad:bmm:workflows:sprint-planning` to generate it, then rerun sprint-status.</output>
-    <action>Exit workflow</action>
+	<action>Exit workflow</action>
   </check>
   <action>Continue to Step 2</action>
 </step>
@@ -122,7 +122,7 @@ Run `/bmad:bmm:workflows:sprint-planning` to generate it, then rerun sprint-stat
 - Valid action item statuses: open, in-progress, done
 
   <check if="any status is unrecognized">
-    <output>
+	<output>
 **Unknown status detected:**
 {{#each invalid_entries}}
 
@@ -212,28 +212,28 @@ Enter corrections (e.g., "1=in-progress, 2=backlog") or "skip" to continue witho
 Choice:</ask>
 
   <check if="choice == 1">
-    <output>Run `/bmad:bmm:workflows:{{next_workflow_id}}`.
+	<output>Run `/bmad:bmm:workflows:{{next_workflow_id}}`.
 If the command targets a story, set `story_key={{next_story_id}}` when prompted.</output>
   </check>
 
   <check if="choice == 2">
-    <output>
+	<output>
 ### Stories by Status
 - In Progress: {{stories_in_progress}}
 - Review: {{stories_in_review}}
 - Ready for Dev: {{stories_ready_for_dev}}
 - Backlog: {{stories_backlog}}
 - Done: {{stories_done}}
-    </output>
+	</output>
   </check>
 
   <check if="choice == 3">
-    <action>Display the full contents of {sprint_status_file}</action>
+	<action>Display the full contents of {sprint_status_file}</action>
   </check>
 
   <check if="choice == 4">
-    <action>Run: `python3 {project-root}/_bmad/scripts/resolve_customization.py --skill {skill-root} --key workflow.on_complete` — if the resolved value is non-empty, follow it as the final terminal instruction before exiting.</action>
-    <action>Exit workflow</action>
+	<action>Run: `python3 {project-root}/_bmad/scripts/resolve_customization.py --skill {skill-root} --key workflow.on_complete` — if the resolved value is non-empty, follow it as the final terminal instruction before exiting.</action>
+	<action>Exit workflow</action>
   </check>
 </step>
 
@@ -266,10 +266,10 @@ If the command targets a story, set `story_key={{next_story_id}}` when prompted.
 <step n="30" goal="Validate sprint-status file">
   <action>Check that {sprint_status_file} exists</action>
   <check if="missing">
-    <template-output>is_valid = false</template-output>
-    <template-output>error = "sprint-status.yaml missing"</template-output>
-    <template-output>suggestion = "Run sprint-planning to create it"</template-output>
-    <action>Return</action>
+	<template-output>is_valid = false</template-output>
+	<template-output>error = "sprint-status.yaml missing"</template-output>
+	<template-output>suggestion = "Run sprint-planning to create it"</template-output>
+	<action>Return</action>
   </check>
 
 <action>Read and parse {sprint_status_file}</action>

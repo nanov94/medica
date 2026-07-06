@@ -18,8 +18,8 @@ const webhookProviderFixture = base.extend<{
   webhookProvider: WireMockWebhookProvider;
 }>({
   webhookProvider: async ({ request }, use) => {
-    const provider = new WireMockWebhookProvider(API_URL, request);
-    await use(provider);
+	const provider = new WireMockWebhookProvider(API_URL, request);
+	await use(provider);
   },
 });
 ```
@@ -39,7 +39,7 @@ const webhookProviderFixture = base.extend<{
   webhookProvider: MockServerWebhookProvider;
 }>({
   webhookProvider: async ({ request }, use) => {
-    await use(new MockServerWebhookProvider(API_URL, request));
+	await use(new MockServerWebhookProvider(API_URL, request));
   },
 });
 
@@ -62,7 +62,7 @@ const webhookProviderFixture = base.extend<{
   webhookProvider: MockoonWebhookProvider;
 }>({
   webhookProvider: async ({ request }, use) => {
-    await use(new MockoonWebhookProvider(API_URL, request));
+	await use(new MockoonWebhookProvider(API_URL, request));
   },
 });
 
@@ -89,39 +89,39 @@ import type { APIRequestContext } from '@playwright/test';
 
 export class CustomWebhookProvider implements WebhookProvider {
   constructor(
-    private readonly baseUrl: string,
-    private readonly request: APIRequestContext,
+	private readonly baseUrl: string,
+	private readonly request: APIRequestContext,
   ) {}
 
   async getReceivedWebhooks(filter?: WebhookQueryFilter): Promise<ReceivedWebhook[]> {
-    const params = new URLSearchParams();
-    if (filter?.since) params.set('since', filter.since.toISOString());
-    if (filter?.method) params.set('method', filter.method);
+	const params = new URLSearchParams();
+	if (filter?.since) params.set('since', filter.since.toISOString());
+	if (filter?.method) params.set('method', filter.method);
 
-    const response = await this.request.get(`${this.baseUrl}/webhooks/received?${params}`);
-    const { webhooks } = await response.json();
-    return webhooks.map((w: Record<string, unknown>) => ({
-      id: String(w.id),
-      url: String(w.url),
-      method: String(w.method),
-      headers: (w.headers as Record<string, string>) ?? {},
-      body: w.body,
-      receivedAt: new Date(String(w.receivedAt)),
-    }));
+	const response = await this.request.get(`${this.baseUrl}/webhooks/received?${params}`);
+	const { webhooks } = await response.json();
+	return webhooks.map((w: Record<string, unknown>) => ({
+	  id: String(w.id),
+	  url: String(w.url),
+	  method: String(w.method),
+	  headers: (w.headers as Record<string, string>) ?? {},
+	  body: w.body,
+	  receivedAt: new Date(String(w.receivedAt)),
+	}));
   }
 
   async resetJournal(): Promise<void> {
-    await this.request.delete(`${this.baseUrl}/webhooks/received`);
+	await this.request.delete(`${this.baseUrl}/webhooks/received`);
   }
 
   async deleteById(id: string): Promise<void> {
-    await this.request.delete(`${this.baseUrl}/webhooks/received/${id}`);
+	await this.request.delete(`${this.baseUrl}/webhooks/received/${id}`);
   }
 
   async getCount(): Promise<number> {
-    const response = await this.request.get(`${this.baseUrl}/webhooks/count`);
-    const { count } = await response.json();
-    return count as number;
+	const response = await this.request.get(`${this.baseUrl}/webhooks/count`);
+	const { count } = await response.json();
+	return count as number;
   }
 }
 ```

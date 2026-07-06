@@ -96,15 +96,15 @@ export function assessTestFailureRisk(failure: {
   const score = calculateRiskScore(probability, impact);
 
   return {
-    id: `risk-${Date.now()}`,
-    category: failure.category,
-    title: `Test failure: ${failure.test}`,
-    description: `Affects ${failure.affectedUsers} users, $${failure.revenueImpact} revenue`,
-    probability,
-    impact,
-    score,
-    owner: 'unassigned',
-    status: score === 9 ? 'OPEN' : 'OPEN',
+	id: `risk-${Date.now()}`,
+	category: failure.category,
+	title: `Test failure: ${failure.test}`,
+	description: `Affects ${failure.affectedUsers} users, $${failure.revenueImpact} revenue`,
+	probability,
+	impact,
+	score,
+	owner: 'unassigned',
+	status: score === 9 ? 'OPEN' : 'OPEN',
   };
 }
 ```
@@ -157,44 +157,44 @@ export function evaluateGate(params: { risks: RiskScore[]; coverageGaps: Coverag
 
   // FAIL: Critical blockers (score=9) or missing coverage
   if (criticalRisks.length > 0 || unresolvedGaps.length > 0) {
-    decision = 'FAIL';
+	decision = 'FAIL';
   }
   // WAIVED: All risks waived by authorized approver
   else if (risks.every((r) => r.status === 'WAIVED') && waiverApprover) {
-    decision = 'WAIVED';
+	decision = 'WAIVED';
   }
   // CONCERNS: High risks (score 6-8) with mitigation plans
   else if (highRisks.length > 0 && highRisks.every((r) => r.mitigationPlan && r.owner !== 'unassigned')) {
-    decision = 'CONCERNS';
+	decision = 'CONCERNS';
   }
   // PASS: No critical issues, all risks mitigated or low
   else {
-    decision = 'PASS';
+	decision = 'PASS';
   }
 
   // Generate recommendations
   const recommendations: string[] = [];
   if (criticalRisks.length > 0) {
-    recommendations.push(`🚨 ${criticalRisks.length} CRITICAL risk(s) must be mitigated before release`);
+	recommendations.push(`🚨 ${criticalRisks.length} CRITICAL risk(s) must be mitigated before release`);
   }
   if (unresolvedGaps.length > 0) {
-    recommendations.push(`📋 ${unresolvedGaps.length} acceptance criteria lack test coverage`);
+	recommendations.push(`📋 ${unresolvedGaps.length} acceptance criteria lack test coverage`);
   }
   if (highRisks.some((r) => !r.mitigationPlan)) {
-    recommendations.push(`⚠️  High risks without mitigation plans: assign owners and deadlines`);
+	recommendations.push(`⚠️  High risks without mitigation plans: assign owners and deadlines`);
   }
   if (decision === 'PASS') {
-    recommendations.push(`✅ All risks mitigated or acceptable. Ready for release.`);
+	recommendations.push(`✅ All risks mitigated or acceptable. Ready for release.`);
   }
 
   return {
-    decision,
-    timestamp: new Date(),
-    criticalRisks,
-    highRisks,
-    coverageGaps: unresolvedGaps,
-    summary: generateSummary(decision, risks, unresolvedGaps),
-    recommendations,
+	decision,
+	timestamp: new Date(),
+	criticalRisks,
+	highRisks,
+	coverageGaps: unresolvedGaps,
+	summary: generateSummary(decision, risks, unresolvedGaps),
+	recommendations,
   };
 }
 
@@ -216,27 +216,27 @@ import { assessTestFailureRisk, evaluateGate } from './gate-decision-engine';
 // Collect risks from test results
 const risks: RiskScore[] = [
   assessTestFailureRisk({
-    test: 'Payment processing with expired card',
-    category: 'BUS',
-    affectedUsers: 5000,
-    revenueImpact: 50000,
-    securityVulnerability: false,
+	test: 'Payment processing with expired card',
+	category: 'BUS',
+	affectedUsers: 5000,
+	revenueImpact: 50000,
+	securityVulnerability: false,
   }),
   assessTestFailureRisk({
-    test: 'SQL injection in search endpoint',
-    category: 'SEC',
-    affectedUsers: 10000,
-    revenueImpact: 0,
-    securityVulnerability: true,
+	test: 'SQL injection in search endpoint',
+	category: 'SEC',
+	affectedUsers: 10000,
+	revenueImpact: 0,
+	securityVulnerability: true,
   }),
 ];
 
 // Identify coverage gaps
 const coverageGaps: CoverageGap[] = [
   {
-    acceptanceCriteria: 'User can reset password via email',
-    testMissing: 'e2e/auth/password-reset.spec.ts',
-    reason: '', // Empty = unresolved
+	acceptanceCriteria: 'User can reset password via email',
+	testMissing: 'e2e/auth/password-reset.spec.ts',
+	reason: '', // Empty = unresolved
   },
 ];
 
@@ -288,104 +288,104 @@ export class RiskMitigationTracker {
 
   // Register a new risk
   addRisk(risk: RiskScore): void {
-    this.risks.set(risk.id, risk);
-    this.logHistory(risk.id, `Risk registered: ${risk.title} (Score: ${risk.score})`);
+	this.risks.set(risk.id, risk);
+	this.logHistory(risk.id, `Risk registered: ${risk.title} (Score: ${risk.score})`);
 
-    // Auto-assign mitigation requirements for score ≥6
-    if (requiresMitigation(risk.score) && !risk.mitigationPlan) {
-      this.logHistory(risk.id, `⚠️  Mitigation required (score ${risk.score}). Assign owner and plan.`);
-    }
+	// Auto-assign mitigation requirements for score ≥6
+	if (requiresMitigation(risk.score) && !risk.mitigationPlan) {
+	  this.logHistory(risk.id, `⚠️  Mitigation required (score ${risk.score}). Assign owner and plan.`);
+	}
   }
 
   // Add mitigation action
   addMitigationAction(action: MitigationAction): void {
-    const risk = this.risks.get(action.riskId);
-    if (!risk) throw new Error(`Risk ${action.riskId} not found`);
+	const risk = this.risks.get(action.riskId);
+	if (!risk) throw new Error(`Risk ${action.riskId} not found`);
 
-    const existingActions = this.actions.get(action.riskId) || [];
-    existingActions.push(action);
-    this.actions.set(action.riskId, existingActions);
+	const existingActions = this.actions.get(action.riskId) || [];
+	existingActions.push(action);
+	this.actions.set(action.riskId, existingActions);
 
-    this.logHistory(action.riskId, `Mitigation action added: ${action.action} (Owner: ${action.owner})`);
+	this.logHistory(action.riskId, `Mitigation action added: ${action.action} (Owner: ${action.owner})`);
   }
 
   // Complete mitigation action
   completeMitigation(riskId: string, actionIndex: number): void {
-    const actions = this.actions.get(riskId);
-    if (!actions || !actions[actionIndex]) throw new Error('Action not found');
+	const actions = this.actions.get(riskId);
+	if (!actions || !actions[actionIndex]) throw new Error('Action not found');
 
-    actions[actionIndex].status = 'COMPLETED';
-    actions[actionIndex].completedAt = new Date();
+	actions[actionIndex].status = 'COMPLETED';
+	actions[actionIndex].completedAt = new Date();
 
-    this.logHistory(riskId, `Mitigation completed: ${actions[actionIndex].action}`);
+	this.logHistory(riskId, `Mitigation completed: ${actions[actionIndex].action}`);
 
-    // If all actions completed, mark risk as MITIGATED
-    if (actions.every((a) => a.status === 'COMPLETED')) {
-      const risk = this.risks.get(riskId)!;
-      risk.status = 'MITIGATED';
-      this.logHistory(riskId, `✅ Risk mitigated. All actions complete.`);
-    }
+	// If all actions completed, mark risk as MITIGATED
+	if (actions.every((a) => a.status === 'COMPLETED')) {
+	  const risk = this.risks.get(riskId)!;
+	  risk.status = 'MITIGATED';
+	  this.logHistory(riskId, `✅ Risk mitigated. All actions complete.`);
+	}
   }
 
   // Request waiver for a risk
   requestWaiver(riskId: string, reason: string, approver: string, expiryDays: number): void {
-    const risk = this.risks.get(riskId);
-    if (!risk) throw new Error(`Risk ${riskId} not found`);
+	const risk = this.risks.get(riskId);
+	if (!risk) throw new Error(`Risk ${riskId} not found`);
 
-    risk.status = 'WAIVED';
-    risk.waiverReason = reason;
-    risk.waiverApprover = approver;
-    risk.waiverExpiry = new Date(Date.now() + expiryDays * 24 * 60 * 60 * 1000);
+	risk.status = 'WAIVED';
+	risk.waiverReason = reason;
+	risk.waiverApprover = approver;
+	risk.waiverExpiry = new Date(Date.now() + expiryDays * 24 * 60 * 60 * 1000);
 
-    this.logHistory(riskId, `⚠️  Waiver granted by ${approver}. Expires: ${risk.waiverExpiry}`);
+	this.logHistory(riskId, `⚠️  Waiver granted by ${approver}. Expires: ${risk.waiverExpiry}`);
   }
 
   // Generate risk report
   generateReport(): string {
-    const allRisks = Array.from(this.risks.values());
-    const critical = allRisks.filter((r) => r.score === 9 && r.status === 'OPEN');
-    const high = allRisks.filter((r) => r.score >= 6 && r.score < 9 && r.status === 'OPEN');
-    const mitigated = allRisks.filter((r) => r.status === 'MITIGATED');
-    const waived = allRisks.filter((r) => r.status === 'WAIVED');
+	const allRisks = Array.from(this.risks.values());
+	const critical = allRisks.filter((r) => r.score === 9 && r.status === 'OPEN');
+	const high = allRisks.filter((r) => r.score >= 6 && r.score < 9 && r.status === 'OPEN');
+	const mitigated = allRisks.filter((r) => r.status === 'MITIGATED');
+	const waived = allRisks.filter((r) => r.status === 'WAIVED');
 
-    let report = `# Risk Mitigation Report\n\n`;
-    report += `**Generated**: ${new Date().toISOString()}\n\n`;
-    report += `## Summary\n`;
-    report += `- Total Risks: ${allRisks.length}\n`;
-    report += `- Critical (Score=9, OPEN): ${critical.length}\n`;
-    report += `- High (Score 6-8, OPEN): ${high.length}\n`;
-    report += `- Mitigated: ${mitigated.length}\n`;
-    report += `- Waived: ${waived.length}\n\n`;
+	let report = `# Risk Mitigation Report\n\n`;
+	report += `**Generated**: ${new Date().toISOString()}\n\n`;
+	report += `## Summary\n`;
+	report += `- Total Risks: ${allRisks.length}\n`;
+	report += `- Critical (Score=9, OPEN): ${critical.length}\n`;
+	report += `- High (Score 6-8, OPEN): ${high.length}\n`;
+	report += `- Mitigated: ${mitigated.length}\n`;
+	report += `- Waived: ${waived.length}\n\n`;
 
-    if (critical.length > 0) {
-      report += `## 🚨 Critical Risks (BLOCKERS)\n\n`;
-      critical.forEach((r) => {
-        report += `- **${r.title}** (${r.category})\n`;
-        report += `  - Score: ${r.score} (Probability: ${r.probability}, Impact: ${r.impact})\n`;
-        report += `  - Owner: ${r.owner}\n`;
-        report += `  - Mitigation: ${r.mitigationPlan || 'NOT ASSIGNED'}\n\n`;
-      });
-    }
+	if (critical.length > 0) {
+	  report += `## 🚨 Critical Risks (BLOCKERS)\n\n`;
+	  critical.forEach((r) => {
+		report += `- **${r.title}** (${r.category})\n`;
+		report += `  - Score: ${r.score} (Probability: ${r.probability}, Impact: ${r.impact})\n`;
+		report += `  - Owner: ${r.owner}\n`;
+		report += `  - Mitigation: ${r.mitigationPlan || 'NOT ASSIGNED'}\n\n`;
+	  });
+	}
 
-    if (high.length > 0) {
-      report += `## ⚠️  High Risks\n\n`;
-      high.forEach((r) => {
-        report += `- **${r.title}** (${r.category})\n`;
-        report += `  - Score: ${r.score}\n`;
-        report += `  - Owner: ${r.owner}\n`;
-        report += `  - Deadline: ${r.deadline?.toISOString().split('T')[0] || 'NOT SET'}\n\n`;
-      });
-    }
+	if (high.length > 0) {
+	  report += `## ⚠️  High Risks\n\n`;
+	  high.forEach((r) => {
+		report += `- **${r.title}** (${r.category})\n`;
+		report += `  - Score: ${r.score}\n`;
+		report += `  - Owner: ${r.owner}\n`;
+		report += `  - Deadline: ${r.deadline?.toISOString().split('T')[0] || 'NOT SET'}\n\n`;
+	  });
+	}
 
-    return report;
+	return report;
   }
 
   private logHistory(riskId: string, event: string): void {
-    this.history.push({ riskId, event, timestamp: new Date() });
+	this.history.push({ riskId, event, timestamp: new Date() });
   }
 
   getHistory(riskId: string): Array<{ event: string; timestamp: Date }> {
-    return this.history.filter((h) => h.riskId === riskId).map((h) => ({ event: h.event, timestamp: h.timestamp }));
+	return this.history.filter((h) => h.riskId === riskId).map((h) => ({ event: h.event, timestamp: h.timestamp }));
   }
 }
 ```
@@ -480,13 +480,13 @@ export type CoverageMatrix = {
 
 export function buildCoverageMatrix(criteria: AcceptanceCriterion[], tests: TestCase[]): CoverageMatrix[] {
   return criteria.map((criterion) => {
-    const matchingTests = tests.filter((t) => t.criteriaIds.includes(criterion.id));
+	const matchingTests = tests.filter((t) => t.criteriaIds.includes(criterion.id));
 
-    return {
-      criterion,
-      tests: matchingTests,
-      covered: matchingTests.length > 0,
-    };
+	return {
+	  criterion,
+	  tests: matchingTests,
+	  covered: matchingTests.length > 0,
+	};
   });
 }
 
@@ -505,16 +505,16 @@ export function extractCriteriaFromTests(testFiles: string[]): TestCase[] {
   // Simplified: In real implementation, parse test files with AST
   // Here we simulate extraction from test names
   return [
-    {
-      file: 'tests/e2e/auth/login.spec.ts',
-      name: 'should allow user to login with valid credentials',
-      criteriaIds: ['AC-001', 'AC-002'], // Linked to acceptance criteria
-    },
-    {
-      file: 'tests/e2e/auth/password-reset.spec.ts',
-      name: 'should send password reset email',
-      criteriaIds: ['AC-003'],
-    },
+	{
+	  file: 'tests/e2e/auth/login.spec.ts',
+	  name: 'should allow user to login with valid credentials',
+	  criteriaIds: ['AC-001', 'AC-002'], // Linked to acceptance criteria
+	},
+	{
+	  file: 'tests/e2e/auth/password-reset.spec.ts',
+	  name: 'should send password reset email',
+	  criteriaIds: ['AC-003'],
+	},
   ];
 }
 
@@ -533,24 +533,24 @@ export function generateTraceabilityReport(matrix: CoverageMatrix[]): string {
   report += `- Coverage Rate: ${passRate.toFixed(1)}%\n\n`;
 
   if (gaps.length > 0) {
-    report += `## ❌ Coverage Gaps (MUST RESOLVE)\n\n`;
-    report += `| Story | Criterion | Priority | Tests |\n`;
-    report += `|-------|-----------|----------|-------|\n`;
-    gaps.forEach((m) => {
-      report += `| ${m.criterion.story} | ${m.criterion.criterion} | ${m.criterion.priority} | None |\n`;
-    });
-    report += `\n`;
+	report += `## ❌ Coverage Gaps (MUST RESOLVE)\n\n`;
+	report += `| Story | Criterion | Priority | Tests |\n`;
+	report += `|-------|-----------|----------|-------|\n`;
+	gaps.forEach((m) => {
+	  report += `| ${m.criterion.story} | ${m.criterion.criterion} | ${m.criterion.priority} | None |\n`;
+	});
+	report += `\n`;
   }
 
   report += `## ✅ Covered Criteria\n\n`;
   report += `| Story | Criterion | Tests |\n`;
   report += `|-------|-----------|-------|\n`;
   matrix
-    .filter((m) => m.covered)
-    .forEach((m) => {
-      const testList = m.tests.map((t) => `\`${t.file}\``).join(', ');
-      report += `| ${m.criterion.story} | ${m.criterion.criterion} | ${testList} |\n`;
-    });
+	.filter((m) => m.covered)
+	.forEach((m) => {
+	  const testList = m.tests.map((t) => `\`${t.file}\``).join(', ');
+	  report += `| ${m.criterion.story} | ${m.criterion.criterion} | ${testList} |\n`;
+	});
 
   return report;
 }

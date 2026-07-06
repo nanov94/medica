@@ -88,11 +88,11 @@ test('should show error on invalid input', { annotation: [{ type: 'skipNetworkMo
 // Or opt-out entire describe block
 test.describe('error handling', { annotation: [{ type: 'skipNetworkMonitoring' }] }, () => {
   test('handles 404', async ({ page }) => {
-    // All tests in this block skip monitoring
+	// All tests in this block skip monitoring
   });
 
   test('handles 500', async ({ page }) => {
-    // Monitoring disabled
+	// Monitoring disabled
   });
 });
 ```
@@ -139,11 +139,11 @@ import { createNetworkErrorMonitorFixture } from '@seontechnologies/playwright-u
 
 export const test = base.extend(
   createNetworkErrorMonitorFixture({
-    excludePatterns: [
-      /email-cluster\/ml-app\/has-active-run/, // ML service returns 404 when no active run
-      /idv\/session-templates\/list/, // IDV service returns 404 when not configured
-      /sentry\.io\/api/, // External Sentry errors should not fail tests
-    ],
+	excludePatterns: [
+	  /email-cluster\/ml-app\/has-active-run/, // ML service returns 404 when no active run
+	  /idv\/session-templates\/list/, // IDV service returns 404 when not configured
+	  /sentry\.io\/api/, // External Sentry errors should not fail tests
+	],
   }),
 );
 ```
@@ -156,7 +156,7 @@ import { createNetworkErrorMonitorFixture } from '@seontechnologies/playwright-u
 
 const networkErrorMonitor = base.extend(
   createNetworkErrorMonitorFixture({
-    excludePatterns: [/analytics\.google\.com/, /cdn\.example\.com/],
+	excludePatterns: [/analytics\.google\.com/, /cdn\.example\.com/],
   }),
 );
 
@@ -175,8 +175,8 @@ import { createNetworkErrorMonitorFixture } from '@seontechnologies/playwright-u
 
 const networkErrorMonitor = base.extend(
   createNetworkErrorMonitorFixture({
-    excludePatterns: [], // Required when using maxTestsPerError
-    maxTestsPerError: 1, // Only first test fails per error pattern, rest just log
+	excludePatterns: [], // Required when using maxTestsPerError
+	maxTestsPerError: 1, // Only first test fails per error pattern, rest just log
   }),
 );
 ```
@@ -281,16 +281,16 @@ When test fails due to network errors, artifact attached:
 ```json
 [
   {
-    "url": "https://api.example.com/users",
-    "status": 500,
-    "method": "GET",
-    "timestamp": "2025-11-10T12:34:56.789Z"
+	"url": "https://api.example.com/users",
+	"status": 500,
+	"method": "GET",
+	"timestamp": "2025-11-10T12:34:56.789Z"
   },
   {
-    "url": "https://api.example.com/metrics",
-    "status": 503,
-    "method": "POST",
-    "timestamp": "2025-11-10T12:34:57.123Z"
+	"url": "https://api.example.com/metrics",
+	"status": 503,
+	"method": "POST",
+	"timestamp": "2025-11-10T12:34:57.123Z"
   }
 ]
 ```

@@ -60,15 +60,15 @@ When burn-in is extracted into a reusable workflow (`on: workflow_call`), all `$
   run: npm ci
 - name: Run burn-in loop
   env:
-    TEST_GREP: ${{ inputs.test-grep }}
-    BURN_IN_COUNT: ${{ inputs.burn-in-count }}
-    BASE_REF: ${{ inputs.base-ref }}
+	TEST_GREP: ${{ inputs.test-grep }}
+	BURN_IN_COUNT: ${{ inputs.burn-in-count }}
+	BASE_REF: ${{ inputs.base-ref }}
   run: |
-    # Security: inputs passed through env: to prevent script injection
-    for i in $(seq 1 "$BURN_IN_COUNT"); do
-      echo "Burn-in iteration $i/$BURN_IN_COUNT"
-      npx playwright test --grep "$TEST_GREP" || exit 1
-    done
+	# Security: inputs passed through env: to prevent script injection
+	for i in $(seq 1 "$BURN_IN_COUNT"); do
+	  echo "Burn-in iteration $i/$BURN_IN_COUNT"
+	  npx playwright test --grep "$TEST_GREP" || exit 1
+	done
 ```
 
 ---

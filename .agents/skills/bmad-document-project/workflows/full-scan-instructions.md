@@ -62,20 +62,20 @@ Your choice [1/2/3]:
 </ask>
 
   <check if="user selects 1">
-    <action>Set workflow_mode = "full_rescan"</action>
-    <action>Continue to scan level selection below</action>
+	<action>Set workflow_mode = "full_rescan"</action>
+	<action>Continue to scan level selection below</action>
   </check>
 
   <check if="user selects 2">
-    <action>Set workflow_mode = "deep_dive"</action>
-    <action>Set scan_level = "exhaustive"</action>
-    <action>Initialize state file with mode=deep_dive, scan_level=exhaustive</action>
-    <action>Jump to Step 13</action>
+	<action>Set workflow_mode = "deep_dive"</action>
+	<action>Set scan_level = "exhaustive"</action>
+	<action>Initialize state file with mode=deep_dive, scan_level=exhaustive</action>
+	<action>Jump to Step 13</action>
   </check>
 
   <check if="user selects 3">
-    <action>Display message: "Keeping existing documentation. Exiting workflow."</action>
-    <action>Exit workflow</action>
+	<action>Display message: "Keeping existing documentation. Exiting workflow."</action>
+	<action>Exit workflow</action>
   </check>
 </check>
 
@@ -114,18 +114,18 @@ Your choice [1/2/3] (default: 1):
 </ask>
 
   <action if="user selects 1 OR user presses enter">
-    <action>Set scan_level = "quick"</action>
-    <action>Display: "Using Quick Scan (pattern-based, no source file reading)"</action>
+	<action>Set scan_level = "quick"</action>
+	<action>Display: "Using Quick Scan (pattern-based, no source file reading)"</action>
   </action>
 
   <action if="user selects 2">
-    <action>Set scan_level = "deep"</action>
-    <action>Display: "Using Deep Scan (reading critical files per project type)"</action>
+	<action>Set scan_level = "deep"</action>
+	<action>Display: "Using Deep Scan (reading critical files per project type)"</action>
   </action>
 
   <action if="user selects 3">
-    <action>Set scan_level = "exhaustive"</action>
-    <action>Display: "Using Exhaustive Scan (reading all source files)"</action>
+	<action>Set scan_level = "exhaustive"</action>
+	<action>Display: "Using Exhaustive Scan (reading all source files)"</action>
   </action>
 
 <action>Initialize state file: {project_knowledge}/project-scan-report.json</action>
@@ -317,12 +317,12 @@ findings.batches_completed: [
   <action>Look for: controllers/, routes/, api/, handlers/, endpoints/</action>
 
   <check if="scan_level == quick">
-    <action>Use glob to find route files, extract patterns from filenames and folder structure</action>
+	<action>Use glob to find route files, extract patterns from filenames and folder structure</action>
   </check>
 
   <check if="scan_level == deep OR scan_level == exhaustive">
-    <action>Read files in batches (one subfolder at a time)</action>
-    <action>Extract: HTTP methods, paths, request/response types from actual code</action>
+	<action>Read files in batches (one subfolder at a time)</action>
+	<action>Extract: HTTP methods, paths, request/response types from actual code</action>
   </check>
 
 <action>Build API contracts catalog</action>
@@ -338,12 +338,12 @@ findings.batches_completed: [
   <action>Look for: models/, schemas/, entities/, migrations/, prisma/, ORM configs</action>
 
   <check if="scan_level == quick">
-    <action>Identify schema files via glob, parse migration file names for table discovery</action>
+	<action>Identify schema files via glob, parse migration file names for table discovery</action>
   </check>
 
   <check if="scan_level == deep OR scan_level == exhaustive">
-    <action>Read model files in batches (one subfolder at a time)</action>
-    <action>Extract: table names, fields, relationships, constraints from actual code</action>
+	<action>Read model files in batches (one subfolder at a time)</action>
+	<action>Extract: table names, fields, relationships, constraints from actual code</action>
   </check>
 
 <action>Build database schema documentation</action>
@@ -487,10 +487,10 @@ project-root/
 
 <action if="CONTRIBUTING.md or similar found">
   <action>Extract contribution guidelines:
-    - Code style rules
-    - PR process
-    - Commit conventions
-    - Testing requirements
+	- Code style rules
+	- PR process
+	- Commit conventions
+	- Testing requirements
   </action>
 </action>
 
@@ -539,16 +539,16 @@ project-root/
 <action>For each part in project_parts:
   - Use matched architecture template from Step 3 as base structure
   - Fill in all sections with discovered information:
-    * Executive Summary
-    * Technology Stack (from Step 3)
-    * Architecture Pattern (from registry match)
-    * Data Architecture (from Step 4 data models scan)
-    * API Design (from Step 4 API scan if applicable)
-    * Component Overview (from Step 4 component scan if applicable)
-    * Source Tree (from Step 5)
-    * Development Workflow (from Step 6)
-    * Deployment Architecture (from Step 6)
-    * Testing Strategy (from test patterns)
+	* Executive Summary
+	* Technology Stack (from Step 3)
+	* Architecture Pattern (from registry match)
+	* Data Architecture (from Step 4 data models scan)
+	* API Design (from Step 4 API scan if applicable)
+	* Component Overview (from Step 4 component scan if applicable)
+	* Source Tree (from Step 5)
+	* Development Workflow (from Step 6)
+	* Deployment Architecture (from Step 6)
+	* Testing Strategy (from test patterns)
 </action>
 
 <action if="single part project">
@@ -622,61 +622,61 @@ project-root/
 
 <action if="deployment configuration found">
   <action>Generate deployment-guide.md with:
-    - Infrastructure requirements
-    - Deployment process
-    - Environment configuration
-    - CI/CD pipeline details
+	- Infrastructure requirements
+	- Deployment process
+	- Environment configuration
+	- CI/CD pipeline details
   </action>
   <action>IMMEDIATELY write to disk and validate</action>
 </action>
 
 <action if="contribution guidelines found">
   <action>Generate contribution-guide.md with:
-    - Code style and conventions
-    - PR process
-    - Testing requirements
-    - Documentation standards
+	- Code style and conventions
+	- PR process
+	- Testing requirements
+	- Documentation standards
   </action>
   <action>IMMEDIATELY write to disk and validate</action>
 </action>
 
 <action if="API contracts documented">
   <action>Generate api-contracts.md (or per-part) with:
-    - All API endpoints
-    - Request/response schemas
-    - Authentication requirements
-    - Example requests
+	- All API endpoints
+	- Request/response schemas
+	- Authentication requirements
+	- Example requests
   </action>
   <action>IMMEDIATELY write to disk and validate</action>
 </action>
 
 <action if="Data models documented">
   <action>Generate data-models.md (or per-part) with:
-    - Database schema
-    - Table relationships
-    - Data models and entities
-    - Migration strategy
+	- Database schema
+	- Table relationships
+	- Data models and entities
+	- Migration strategy
   </action>
   <action>IMMEDIATELY write to disk and validate</action>
 </action>
 
 <action if="multi-part project">
   <action>Generate integration-architecture.md with:
-    - How parts communicate
-    - Integration points diagram/description
-    - Data flow between parts
-    - Shared dependencies
+	- How parts communicate
+	- Integration points diagram/description
+	- Data flow between parts
+	- Shared dependencies
   </action>
   <action>IMMEDIATELY write to disk and validate</action>
 
 <action>Generate project-parts.json metadata file:
 `json
-    {
-      "repository_type": "monorepo",
-      "parts": [ ... ],
-      "integration_points": [ ... ]
-    }
-    `
+	{
+	  "repository_type": "monorepo",
+	  "parts": [ ... ],
+	  "integration_points": [ ... ]
+	}
+	`
 </action>
 <action>IMMEDIATELY write to disk</action>
 </action>
@@ -709,22 +709,22 @@ When a document SHOULD be generated but wasn't (due to quick scan, missing data,
 
 <action if="single part project">
   <action>Generate simple index with:
-    - Project name and type
-    - Quick reference (tech stack, architecture type)
-    - Links to all generated docs
-    - Links to discovered existing docs
-    - Getting started section
+	- Project name and type
+	- Quick reference (tech stack, architecture type)
+	- Links to all generated docs
+	- Links to discovered existing docs
+	- Getting started section
   </action>
 </action>
 
 <action if="multi-part project">
   <action>Generate comprehensive index with:
-    - Project overview and structure summary
-    - Part-based navigation section
-    - Quick reference by part
-    - Cross-part integration links
-    - Links to all generated and existing docs
-    - Getting started per part
+	- Project overview and structure summary
+	- Part-based navigation section
+	- Quick reference by part
+	- Cross-part integration links
+	- Links to all generated and existing docs
+	- Getting started per part
   </action>
 </action>
 
@@ -986,7 +986,7 @@ Enter number(s) separated by commas (e.g., "1,3,5"), or type 'all':
 4. **Handle errors:**
    - If generation fails, log error and continue with next item
    - Track failed items in {{failed_generations}} list
-     </action>
+	 </action>
 
 <action>After all selected items are processed:
 

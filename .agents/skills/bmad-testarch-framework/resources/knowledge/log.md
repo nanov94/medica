@@ -61,10 +61,10 @@ test('logging demo', async ({ page }) => {
 
   // Errors still throw but get logged first
   try {
-    await page.click('#nonexistent');
+	await page.click('#nonexistent');
   } catch (error) {
-    await log.error('Click failed', false); // false = no console output
-    throw error;
+	await log.error('Click failed', false); // false = no console output
+	throw error;
   }
 });
 ```
@@ -86,8 +86,8 @@ test('logging demo', async ({ page }) => {
 ```typescript
 test('object logging', async ({ apiRequest }) => {
   const { body } = await apiRequest({
-    method: 'GET',
-    path: '/api/users',
+	method: 'GET',
+	path: '/api/users',
   });
 
   // Log array of objects
@@ -95,22 +95,22 @@ test('object logging', async ({ apiRequest }) => {
 
   // Log specific object
   await log.info({
-    totalUsers: body.length,
-    firstUser: body[0]?.name,
-    timestamp: new Date().toISOString(),
+	totalUsers: body.length,
+	firstUser: body[0]?.name,
+	timestamp: new Date().toISOString(),
   });
 
   // Complex nested structures
   await log.debug({
-    request: {
-      method: 'GET',
-      path: '/api/users',
-      timestamp: Date.now(),
-    },
-    response: {
-      status: 200,
-      body: body.slice(0, 3), // First 3 items
-    },
+	request: {
+	  method: 'GET',
+	  path: '/api/users',
+	  timestamp: Date.now(),
+	},
+	response: {
+	  status: 200,
+	  body: body.slice(0, 3), // First 3 items
+	},
   });
 });
 ```
@@ -132,9 +132,9 @@ test('object logging', async ({ apiRequest }) => {
 test('organized with steps', async ({ page, apiRequest }) => {
   await log.step('ARRANGE: Setup test data');
   const { body: user } = await apiRequest({
-    method: 'POST',
-    path: '/api/users',
-    body: { name: 'Test User' },
+	method: 'POST',
+	path: '/api/users',
+	body: { name: 'Test User' },
   });
 
   await log.step('ACT: Perform user action');
@@ -168,25 +168,25 @@ import { methodTestStep } from '@seontechnologies/playwright-utils';
 
 class TodoPage {
   constructor(private page: Page) {
-    this.name = 'TodoPage';
+	this.name = 'TodoPage';
   }
 
   readonly name: string;
 
   @methodTestStep('Add todo item')
   async addTodo(text: string) {
-    await log.info(`Adding todo: ${text}`);
-    const newTodo = this.page.getByPlaceholder('What needs to be done?');
-    await newTodo.fill(text);
-    await newTodo.press('Enter');
-    await log.step('step within a decorator');
-    await log.success(`Added todo: ${text}`);
+	await log.info(`Adding todo: ${text}`);
+	const newTodo = this.page.getByPlaceholder('What needs to be done?');
+	await newTodo.fill(text);
+	await newTodo.press('Enter');
+	await log.step('step within a decorator');
+	await log.success(`Added todo: ${text}`);
   }
 
   @methodTestStep('Get all todos')
   async getTodos() {
-    await log.info('Getting all todos');
-    return this.page.getByTestId('todo-title');
+	await log.info('Getting all todos');
+	return this.page.getByTestId('todo-title');
   }
 }
 ```
@@ -205,7 +205,7 @@ const createDefaultTodos = functionTestStep('Create default todos', async (page:
   const todoPage = new TodoPage(page);
 
   for (const item of TODO_ITEMS) {
-    await todoPage.addTodo(item);
+	await todoPage.addTodo(item);
   }
 
   await log.success('Created all default todos');
@@ -233,9 +233,9 @@ import { log, captureTestContext } from '@seontechnologies/playwright-utils';
 // Configure file logging globally
 log.configure({
   fileLogging: {
-    enabled: true,
-    outputDir: 'playwright-logs/organized-logs',
-    forceConsolidated: false, // One file per test
+	enabled: true,
+	outputDir: 'playwright-logs/organized-logs',
+	forceConsolidated: false, // One file per test
   },
 });
 
@@ -243,11 +243,11 @@ log.configure({
 export const test = base.extend({
   // Auto-capture test context for file logging
   autoTestContext: [
-    async ({}, use, testInfo) => {
-      captureTestContext(testInfo);
-      await use(undefined);
-    },
-    { auto: true },
+	async ({}, use, testInfo) => {
+	  captureTestContext(testInfo);
+	  await use(undefined);
+	},
+	{ auto: true },
   ],
 });
 ```
@@ -272,17 +272,17 @@ test('should log auth flow', async ({ authToken, apiRequest }) => {
 
   await log.step('Fetch protected resource');
   const { status, body } = await apiRequest({
-    method: 'GET',
-    path: '/api/protected',
-    headers: { Authorization: `Bearer ${authToken}` },
+	method: 'GET',
+	path: '/api/protected',
+	headers: { Authorization: `Bearer ${authToken}` },
   });
 
   await log.debug({
-    status,
-    bodyPreview: {
-      id: body.id,
-      recordCount: body.data?.length,
-    },
+	status,
+	bodyPreview: {
+	  id: body.id,
+	  recordCount: body.data?.length,
+	},
   });
 
   await log.success('Protected resource accessed successfully');
@@ -305,9 +305,9 @@ test('should log auth flow', async ({ authToken, apiRequest }) => {
 log.configure({
   console: true, // default
   fileLogging: {
-    enabled: true,
-    outputDir: 'playwright-logs',
-    forceConsolidated: false, // One file per test
+	enabled: true,
+	outputDir: 'playwright-logs',
+	forceConsolidated: false, // One file per test
   },
 });
 

@@ -98,15 +98,15 @@ If any skills in the folder are agents (identified by a `customize.toml` with an
 ```yaml
 agents:
   - code: analyst
-    name: Mary
-    title: Business Analyst
-    icon: 📊
-    description: Strategic business analyst and requirements expert.
+	name: Mary
+	title: Business Analyst
+	icon: 📊
+	description: Strategic business analyst and requirements expert.
   - code: creative-muse
-    name: ""                    # learned at First Breath — owner fills post-activation
-    title: Creative Muse
-    icon: ✨
-    description: Creative companion and muse.
+	name: ""                    # learned at First Breath — owner fills post-activation
+	title: Creative Muse
+	icon: ✨
+	description: Creative companion and muse.
 ```
 
 **First-Breath-named agents:** if an agent's `[agent]` block has `name = ""`, carry the empty string through to `module.yaml` verbatim. The installer tolerates it, and roster-consuming UIs fall back to `title` until the owner fills the name by adding `[agents.<code>] name = "..."` to `{project-root}/_bmad/custom/config.toml` after their first activation.

@@ -17,10 +17,10 @@ expect(webhook.body).toMatchObject({
   event: 'movie.created',
   timestamp: expect.any(String),
   data: {
-    id: movieId,
-    name: movie.name,
-    year: movie.year,
-    rating: movie.rating,
+	id: movieId,
+	name: movie.name,
+	year: movie.year,
+	rating: movie.rating,
   },
 });
 ```
@@ -44,8 +44,8 @@ test('movie deletion triggers a webhook with correct payload', async ({ authToke
   const webhook = await webhookRegistry.waitFor(movieDeleted(movieId));
 
   expect(webhook.body).toMatchObject({
-    event: 'movie.deleted',
-    data: { id: movieId, name: movie.name },
+	event: 'movie.deleted',
+	data: { id: movieId, name: movie.name },
   });
 });
 ```
@@ -123,9 +123,9 @@ Always scope template factories to the entity's ID:
 // ✅ Scoped — only matches webhooks for this specific movie
 const movieCreated = (movieId: number) =>
   webhookTemplate('movie.created')
-    .matchField('event', 'movie.created')
-    .matchField('data.id', movieId) // scoped by ID
-    .build();
+	.matchField('event', 'movie.created')
+	.matchField('data.id', movieId) // scoped by ID
+	.build();
 
 // ❌ Unscoped — will match any movie.created from any parallel worker
 const movieCreatedUnscoped = webhookTemplate('movie.created').matchField('event', 'movie.created').build();

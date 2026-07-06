@@ -292,11 +292,11 @@ Before starting this workflow, verify:
 - [ ] For each failing test:
   - [ ] Failure pattern identified (selector, timing, data, network, hard wait)
   - [ ] Appropriate healing strategy applied:
-    - [ ] Stale selector → Replaced with data-testid or ARIA role
-    - [ ] Race condition → Added network-first interception or state waits
-    - [ ] Dynamic data → Replaced hardcoded values with regex/dynamic generation
-    - [ ] Network error → Added route mocking
-    - [ ] Hard wait → Replaced with event-based wait
+	- [ ] Stale selector → Replaced with data-testid or ARIA role
+	- [ ] Race condition → Added network-first interception or state waits
+	- [ ] Dynamic data → Replaced hardcoded values with regex/dynamic generation
+	- [ ] Network error → Added route mocking
+	- [ ] Hard wait → Replaced with event-based wait
   - [ ] Healed test re-run to validate fix
   - [ ] Iteration count tracked (max 3 attempts)
 

@@ -36,8 +36,8 @@ import { runBurnIn } from '@seontechnologies/playwright-utils/burn-in'
 
 async function main() {
   await runBurnIn({
-    configPath: 'playwright/config/.burn-in.config.ts',
-    baseBranch: 'main'
+	configPath: 'playwright/config/.burn-in.config.ts',
+	baseBranch: 'main'
   })
 }
 
@@ -50,11 +50,11 @@ import type { BurnInConfig } from '@seontechnologies/playwright-utils/burn-in'
 const config: BurnInConfig = {
   // Files that never trigger tests (first filter)
   skipBurnInPatterns: [
-    '**/config/**',
-    '**/*constants*',
-    '**/*types*',
-    '**/*.md',
-    '**/README*'
+	'**/config/**',
+	'**/*constants*',
+	'**/*types*',
+	'**/*.md',
+	'**/README*'
   ],
 
   // Run 30% of remaining tests after skip filter
@@ -62,8 +62,8 @@ const config: BurnInConfig = {
 
   // Burn-in repetition
   burnIn: {
-    repeatEach: 3,  // Run each test 3 times
-    retries: 1      // Allow 1 retry
+	repeatEach: 3,  // Run each test 3 times
+	retries: 1      // Allow 1 retry
   }
 }
 
@@ -72,7 +72,7 @@ export default config
 // Step 3: Add package.json script
 {
   "scripts": {
-    "test:pw:burn-in-changed": "tsx playwright/scripts/burn-in-changed.ts"
+	"test:pw:burn-in-changed": "tsx playwright/scripts/burn-in-changed.ts"
   }
 }
 ```
@@ -96,31 +96,31 @@ name: Burn-in Changed Tests
 
 on:
   pull_request:
-    branches: [main]
+	branches: [main]
 
 jobs:
   burn-in:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0 # Need git history
+	runs-on: ubuntu-latest
+	steps:
+	  - uses: actions/checkout@v4
+		with:
+		  fetch-depth: 0 # Need git history
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+	  - name: Setup Node
+		uses: actions/setup-node@v4
 
-      - name: Install dependencies
-        run: npm ci
+	  - name: Install dependencies
+		run: npm ci
 
-      - name: Run burn-in on changed tests
-        run: npm run test:pw:burn-in-changed -- --base-branch=origin/main
+	  - name: Run burn-in on changed tests
+		run: npm run test:pw:burn-in-changed -- --base-branch=origin/main
 
-      - name: Upload artifacts
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: burn-in-failures
-          path: test-results/
+	  - name: Upload artifacts
+		if: failure()
+		uses: actions/upload-artifact@v4
+		with:
+		  name: burn-in-failures
+		  path: test-results/
 ```
 
 **Key Points**:
@@ -174,8 +174,8 @@ const config: BurnInConfig = {
   burnInTestPercentage: process.env.CI ? 0.2 : 0.3,
 
   burnIn: {
-    repeatEach: process.env.CI ? 2 : 3,
-    retries: process.env.CI ? 0 : 1, // No retries in CI
+	repeatEach: process.env.CI ? 2 : 3,
+	retries: process.env.CI ? 0 : 1, // No retries in CI
   },
 };
 
@@ -203,11 +203,11 @@ async function main() {
   const shardArg = process.argv.find((arg) => arg.startsWith('--shard='));
 
   if (shardArg) {
-    process.env.PW_SHARD = shardArg.split('=')[1];
+	process.env.PW_SHARD = shardArg.split('=')[1];
   }
 
   await runBurnIn({
-    configPath: 'playwright/config/.burn-in.config.ts',
+	configPath: 'playwright/config/.burn-in.config.ts',
   });
 }
 ```
@@ -216,11 +216,11 @@ async function main() {
 # GitHub Actions with sharding
 jobs:
   burn-in:
-    strategy:
-      matrix:
-        shard: [1/3, 2/3, 3/3]
-    steps:
-      - run: npm run test:pw:burn-in-changed -- --shard=${{ matrix.shard }}
+	strategy:
+	  matrix:
+		shard: [1/3, 2/3, 3/3]
+	steps:
+	  - run: npm run test:pw:burn-in-changed -- --shard=${{ matrix.shard }}
 ```
 
 **Key Points**:

@@ -32,8 +32,8 @@ Deduplicate all review findings. Three categories only:
 - **defer** — pre-existing issue not caused by this change. Append one new entry to `{deferred_work_file}` using this format. Do not modify existing entries or look for duplicates.
   ```markdown
   - source_spec: `{spec_file}`
-    summary: <one sentence>
-    evidence: <why this is real>
+	summary: <one sentence>
+	evidence: <why this is real>
   ```
 - **reject** — noise. Drop silently.
 

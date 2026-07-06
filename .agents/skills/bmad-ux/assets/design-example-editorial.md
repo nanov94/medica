@@ -50,48 +50,48 @@ colors:
   surface-variant: '#e4e2dd'
 typography:
   display-lg:
-    fontFamily: Libre Caslon Text
-    fontSize: 48px
-    fontWeight: '400'
-    lineHeight: '1.1'
-    letterSpacing: -0.02em
+	fontFamily: Libre Caslon Text
+	fontSize: 48px
+	fontWeight: '400'
+	lineHeight: '1.1'
+	letterSpacing: -0.02em
   display-lg-mobile:
-    fontFamily: Libre Caslon Text
-    fontSize: 36px
-    fontWeight: '400'
-    lineHeight: '1.1'
+	fontFamily: Libre Caslon Text
+	fontSize: 36px
+	fontWeight: '400'
+	lineHeight: '1.1'
   headline-md:
-    fontFamily: Libre Caslon Text
-    fontSize: 32px
-    fontWeight: '400'
-    lineHeight: '1.2'
+	fontFamily: Libre Caslon Text
+	fontSize: 32px
+	fontWeight: '400'
+	lineHeight: '1.2'
   headline-sm:
-    fontFamily: Libre Caslon Text
-    fontSize: 24px
-    fontWeight: '400'
-    lineHeight: '1.3'
+	fontFamily: Libre Caslon Text
+	fontSize: 24px
+	fontWeight: '400'
+	lineHeight: '1.3'
   body-lg:
-    fontFamily: DM Sans
-    fontSize: 18px
-    fontWeight: '400'
-    lineHeight: '1.6'
-    letterSpacing: 0.01em
+	fontFamily: DM Sans
+	fontSize: 18px
+	fontWeight: '400'
+	lineHeight: '1.6'
+	letterSpacing: 0.01em
   body-md:
-    fontFamily: DM Sans
-    fontSize: 16px
-    fontWeight: '400'
-    lineHeight: '1.6'
+	fontFamily: DM Sans
+	fontSize: 16px
+	fontWeight: '400'
+	lineHeight: '1.6'
   label-caps:
-    fontFamily: DM Sans
-    fontSize: 12px
-    fontWeight: '500'
-    lineHeight: '1.4'
-    letterSpacing: 0.1em
+	fontFamily: DM Sans
+	fontSize: 12px
+	fontWeight: '500'
+	lineHeight: '1.4'
+	letterSpacing: 0.1em
   caption:
-    fontFamily: DM Sans
-    fontSize: 13px
-    fontWeight: '400'
-    lineHeight: '1.4'
+	fontFamily: DM Sans
+	fontSize: 13px
+	fontWeight: '400'
+	lineHeight: '1.4'
 rounded:
   sm: 0.125rem
   DEFAULT: 0.25rem

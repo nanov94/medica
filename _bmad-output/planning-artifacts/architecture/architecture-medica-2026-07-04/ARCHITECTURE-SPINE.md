@@ -143,16 +143,16 @@ flowchart LR
 ```mermaid
 flowchart TB
   subgraph CF[Cloudflare]
-    FE[Pages: apps/web]
-    BOT[Worker: apps/telegram-bot]
-    API[Worker: apps/backend-api]
-    DOCS[Worker: apps/docs-service]
-    QUEUE[Queues: docs-events]
+	FE[Pages: apps/web]
+	BOT[Worker: apps/telegram-bot]
+	API[Worker: apps/backend-api]
+	DOCS[Worker: apps/docs-service]
+	QUEUE[Queues: docs-events]
   end
 
   subgraph SB[Supabase]
-    PG[(Postgres schemas: core/docs/integration)]
-    OBJ[(Storage bucket: medical-documents)]
+	PG[(Postgres schemas: core/docs/integration)]
+	OBJ[(Storage bucket: medical-documents)]
   end
 
   FE --> API

@@ -33,43 +33,43 @@ import { test, expect } from '@playwright/test';
 test.describe('Checkout Flow', () => {
   // P0 + Smoke: Must run on every commit
   test('@smoke @p0 should complete purchase with valid payment', async ({ page }) => {
-    await page.goto('/checkout');
-    await page.getByTestId('card-number').fill('4242424242424242');
-    await page.getByTestId('submit-payment').click();
+	await page.goto('/checkout');
+	await page.getByTestId('card-number').fill('4242424242424242');
+	await page.getByTestId('submit-payment').click();
 
-    await expect(page.getByTestId('order-confirmation')).toBeVisible();
+	await expect(page.getByTestId('order-confirmation')).toBeVisible();
   });
 
   // P0 but not smoke: Run pre-merge
   test('@regression @p0 should handle payment decline gracefully', async ({ page }) => {
-    await page.goto('/checkout');
-    await page.getByTestId('card-number').fill('4000000000000002'); // Decline card
-    await page.getByTestId('submit-payment').click();
+	await page.goto('/checkout');
+	await page.getByTestId('card-number').fill('4000000000000002'); // Decline card
+	await page.getByTestId('submit-payment').click();
 
-    await expect(page.getByTestId('payment-error')).toBeVisible();
-    await expect(page.getByTestId('payment-error')).toContainText('declined');
+	await expect(page.getByTestId('payment-error')).toBeVisible();
+	await expect(page.getByTestId('payment-error')).toContainText('declined');
   });
 
   // P1 + Smoke: Important but not critical
   test('@smoke @p1 should apply discount code', async ({ page }) => {
-    await page.goto('/checkout');
-    await page.getByTestId('promo-code').fill('SAVE10');
-    await page.getByTestId('apply-promo').click();
+	await page.goto('/checkout');
+	await page.getByTestId('promo-code').fill('SAVE10');
+	await page.getByTestId('apply-promo').click();
 
-    await expect(page.getByTestId('discount-applied')).toBeVisible();
+	await expect(page.getByTestId('discount-applied')).toBeVisible();
   });
 
   // P2: Run in full regression only
   test('@regression @p2 should remember saved payment methods', async ({ page }) => {
-    await page.goto('/checkout');
-    await expect(page.getByTestId('saved-cards')).toBeVisible();
+	await page.goto('/checkout');
+	await expect(page.getByTestId('saved-cards')).toBeVisible();
   });
 
   // P3: Low priority, run nightly or weekly
   test('@nightly @p3 should display checkout page analytics', async ({ page }) => {
-    await page.goto('/checkout');
-    const analyticsEvents = await page.evaluate(() => (window as any).__ANALYTICS__);
-    expect(analyticsEvents).toBeDefined();
+	await page.goto('/checkout');
+	const analyticsEvents = await page.evaluate(() => (window as any).__ANALYTICS__);
+	expect(analyticsEvents).toBeDefined();
   });
 });
 ```
@@ -79,14 +79,14 @@ test.describe('Checkout Flow', () => {
 ```json
 {
   "scripts": {
-    "test": "playwright test",
-    "test:smoke": "playwright test --grep '@smoke'",
-    "test:p0": "playwright test --grep '@p0'",
-    "test:p0-p1": "playwright test --grep '@p0|@p1'",
-    "test:regression": "playwright test --grep '@regression'",
-    "test:nightly": "playwright test --grep '@nightly'",
-    "test:not-slow": "playwright test --grep-invert '@slow'",
-    "test:critical-smoke": "playwright test --grep '@smoke.*@p0'"
+	"test": "playwright test",
+	"test:smoke": "playwright test --grep '@smoke'",
+	"test:p0": "playwright test --grep '@p0'",
+	"test:p0-p1": "playwright test --grep '@p0|@p1'",
+	"test:regression": "playwright test --grep '@regression'",
+	"test:nightly": "playwright test --grep '@nightly'",
+	"test:not-slow": "playwright test --grep-invert '@slow'",
+	"test:critical-smoke": "playwright test --grep '@smoke.*@p0'"
   }
 }
 ```
@@ -97,31 +97,31 @@ test.describe('Checkout Flow', () => {
 // cypress/e2e/checkout.cy.ts
 describe('Checkout Flow', { tags: ['@checkout'] }, () => {
   it('should complete purchase', { tags: ['@smoke', '@p0'] }, () => {
-    cy.visit('/checkout');
-    cy.get('[data-cy="card-number"]').type('4242424242424242');
-    cy.get('[data-cy="submit-payment"]').click();
-    cy.get('[data-cy="order-confirmation"]').should('be.visible');
+	cy.visit('/checkout');
+	cy.get('[data-cy="card-number"]').type('4242424242424242');
+	cy.get('[data-cy="submit-payment"]').click();
+	cy.get('[data-cy="order-confirmation"]').should('be.visible');
   });
 
   it('should handle decline', { tags: ['@regression', '@p0'] }, () => {
-    cy.visit('/checkout');
-    cy.get('[data-cy="card-number"]').type('4000000000000002');
-    cy.get('[data-cy="submit-payment"]').click();
-    cy.get('[data-cy="payment-error"]').should('be.visible');
+	cy.visit('/checkout');
+	cy.get('[data-cy="card-number"]').type('4000000000000002');
+	cy.get('[data-cy="submit-payment"]').click();
+	cy.get('[data-cy="payment-error"]').should('be.visible');
   });
 });
 
 // cypress.config.ts
 export default defineConfig({
   e2e: {
-    env: {
-      grepTags: process.env.GREP_TAGS || '',
-      grepFilterSpecs: true,
-    },
-    setupNodeEvents(on, config) {
-      require('@cypress/grep/src/plugin')(config);
-      return config;
-    },
+	env: {
+	  grepTags: process.env.GREP_TAGS || '',
+	  grepFilterSpecs: true,
+	},
+	setupNodeEvents(on, config) {
+	  require('@cypress/grep/src/plugin')(config);
+	  return config;
+	},
   },
 });
 ```
@@ -175,29 +175,29 @@ echo ""
 # Pattern examples and their use cases
 case "$PATTERN" in
   "**/checkout*")
-    echo "📦 Running checkout-related tests"
-    npx playwright test --grep-files="**/checkout*"
-    ;;
+	echo "📦 Running checkout-related tests"
+	npx playwright test --grep-files="**/checkout*"
+	;;
   "**/auth*"|"**/login*"|"**/signup*")
-    echo "🔐 Running authentication tests"
-    npx playwright test --grep-files="**/auth*|**/login*|**/signup*"
-    ;;
+	echo "🔐 Running authentication tests"
+	npx playwright test --grep-files="**/auth*|**/login*|**/signup*"
+	;;
   "tests/e2e/**")
-    echo "🌐 Running all E2E tests"
-    npx playwright test tests/e2e/
-    ;;
+	echo "🌐 Running all E2E tests"
+	npx playwright test tests/e2e/
+	;;
   "tests/integration/**")
-    echo "🔌 Running all integration tests"
-    npx playwright test tests/integration/
-    ;;
+	echo "🔌 Running all integration tests"
+	npx playwright test tests/integration/
+	;;
   "tests/component/**")
-    echo "🧩 Running all component tests"
-    npx playwright test tests/component/
-    ;;
+	echo "🧩 Running all component tests"
+	npx playwright test tests/component/
+	;;
   *)
-    echo "🔍 Running tests matching pattern: $PATTERN"
-    npx playwright test "$PATTERN"
-    ;;
+	echo "🔍 Running tests matching pattern: $PATTERN"
+	npx playwright test "$PATTERN"
+	;;
 esac
 ```
 
@@ -212,26 +212,26 @@ export default defineConfig({
 
   // Project-based organization
   projects: [
-    {
-      name: 'smoke',
-      testMatch: /.*smoke.*\.spec\.ts/,
-      retries: 0,
-    },
-    {
-      name: 'e2e',
-      testMatch: /tests\/e2e\/.*\.spec\.ts/,
-      retries: 2,
-    },
-    {
-      name: 'integration',
-      testMatch: /tests\/integration\/.*\.spec\.ts/,
-      retries: 1,
-    },
-    {
-      name: 'component',
-      testMatch: /tests\/component\/.*\.spec\.ts/,
-      use: { ...devices['Desktop Chrome'] },
-    },
+	{
+	  name: 'smoke',
+	  testMatch: /.*smoke.*\.spec\.ts/,
+	  retries: 0,
+	},
+	{
+	  name: 'e2e',
+	  testMatch: /tests\/e2e\/.*\.spec\.ts/,
+	  retries: 2,
+	},
+	{
+	  name: 'integration',
+	  testMatch: /tests\/integration\/.*\.spec\.ts/,
+	  retries: 1,
+	},
+	{
+	  name: 'component',
+	  testMatch: /tests\/component\/.*\.spec\.ts/,
+	  use: { ...devices['Desktop Chrome'] },
+	},
   ],
 });
 ```
@@ -263,8 +263,8 @@ console.log(`Patterns: ${patterns}`);
 
 try {
   execSync(`npx playwright test ${patterns}`, {
-    stdio: 'inherit',
-    env: { ...process.env, CI: 'false' },
+	stdio: 'inherit',
+	env: { ...process.env, CI: 'false' },
   });
 } catch (error) {
   process.exit(1);
@@ -276,13 +276,13 @@ try {
 ```json
 {
   "scripts": {
-    "test:checkout": "playwright test **/checkout*.spec.ts",
-    "test:auth": "playwright test **/auth*.spec.ts **/login*.spec.ts",
-    "test:e2e": "playwright test tests/e2e/",
-    "test:integration": "playwright test tests/integration/",
-    "test:component": "ts-node scripts/run-by-component.ts",
-    "test:project": "playwright test --project",
-    "test:smoke-project": "playwright test --project smoke"
+	"test:checkout": "playwright test **/checkout*.spec.ts",
+	"test:auth": "playwright test **/auth*.spec.ts **/login*.spec.ts",
+	"test:e2e": "playwright test tests/e2e/",
+	"test:integration": "playwright test tests/integration/",
+	"test:component": "ts-node scripts/run-by-component.ts",
+	"test:project": "playwright test --project",
+	"test:smoke-project": "playwright test --project smoke"
   }
 }
 ```
@@ -339,60 +339,60 @@ RUN_ALL_TESTS=false
 # Process each changed file
 while IFS= read -r file; do
   case "$file" in
-    # Changed test files: run them directly
-    *.spec.ts|*.spec.js|*.test.ts|*.test.js|*.cy.ts|*.cy.js)
-      DIRECT_TEST_FILES+=("$file")
-      ;;
+	# Changed test files: run them directly
+	*.spec.ts|*.spec.js|*.test.ts|*.test.js|*.cy.ts|*.cy.js)
+	  DIRECT_TEST_FILES+=("$file")
+	  ;;
 
-    # Critical config changes: run ALL tests
-    package.json|package-lock.json|playwright.config.ts|cypress.config.ts|tsconfig.json|.github/workflows/*)
-      echo "⚠️  Critical file changed: $file"
-      RUN_ALL_TESTS=true
-      break
-      ;;
+	# Critical config changes: run ALL tests
+	package.json|package-lock.json|playwright.config.ts|cypress.config.ts|tsconfig.json|.github/workflows/*)
+	  echo "⚠️  Critical file changed: $file"
+	  RUN_ALL_TESTS=true
+	  break
+	  ;;
 
-    # Component changes: find related tests
-    src/components/*.tsx|src/components/*.jsx)
-      COMPONENT_NAME=$(basename "$file" | sed 's/\.[^.]*$//')
-      echo "🧩 Component changed: $COMPONENT_NAME"
+	# Component changes: find related tests
+	src/components/*.tsx|src/components/*.jsx)
+	  COMPONENT_NAME=$(basename "$file" | sed 's/\.[^.]*$//')
+	  echo "🧩 Component changed: $COMPONENT_NAME"
 
-      # Find tests matching component name
-      FOUND_TESTS=$(find tests -name "*${COMPONENT_NAME}*.spec.ts" -o -name "*${COMPONENT_NAME}*.cy.ts" 2>/dev/null || true)
-      if [ -n "$FOUND_TESTS" ]; then
-        while IFS= read -r test_file; do
-          RELATED_TEST_FILES+=("$test_file")
-        done <<< "$FOUND_TESTS"
-      fi
-      ;;
+	  # Find tests matching component name
+	  FOUND_TESTS=$(find tests -name "*${COMPONENT_NAME}*.spec.ts" -o -name "*${COMPONENT_NAME}*.cy.ts" 2>/dev/null || true)
+	  if [ -n "$FOUND_TESTS" ]; then
+		while IFS= read -r test_file; do
+		  RELATED_TEST_FILES+=("$test_file")
+		done <<< "$FOUND_TESTS"
+	  fi
+	  ;;
 
-    # Utility/lib changes: run integration + unit tests
-    src/utils/*|src/lib/*|src/helpers/*)
-      echo "⚙️  Utility file changed: $file"
-      RELATED_TEST_FILES+=($(find tests/unit tests/integration -name "*.spec.ts" 2>/dev/null || true))
-      ;;
+	# Utility/lib changes: run integration + unit tests
+	src/utils/*|src/lib/*|src/helpers/*)
+	  echo "⚙️  Utility file changed: $file"
+	  RELATED_TEST_FILES+=($(find tests/unit tests/integration -name "*.spec.ts" 2>/dev/null || true))
+	  ;;
 
-    # API changes: run integration + e2e tests
-    src/api/*|src/services/*|src/controllers/*)
-      echo "🔌 API file changed: $file"
-      RELATED_TEST_FILES+=($(find tests/integration tests/e2e -name "*.spec.ts" 2>/dev/null || true))
-      ;;
+	# API changes: run integration + e2e tests
+	src/api/*|src/services/*|src/controllers/*)
+	  echo "🔌 API file changed: $file"
+	  RELATED_TEST_FILES+=($(find tests/integration tests/e2e -name "*.spec.ts" 2>/dev/null || true))
+	  ;;
 
-    # Type changes: run all TypeScript tests
-    *.d.ts|src/types/*)
-      echo "📝 Type definition changed: $file"
-      RUN_ALL_TESTS=true
-      break
-      ;;
+	# Type changes: run all TypeScript tests
+	*.d.ts|src/types/*)
+	  echo "📝 Type definition changed: $file"
+	  RUN_ALL_TESTS=true
+	  break
+	  ;;
 
-    # Documentation only: skip tests
-    *.md|docs/*|README*)
-      echo "📄 Documentation changed: $file (no tests needed)"
-      ;;
+	# Documentation only: skip tests
+	*.md|docs/*|README*)
+	  echo "📄 Documentation changed: $file (no tests needed)"
+	  ;;
 
-    *)
-      echo "❓ Unclassified change: $file (running smoke tests)"
-      RELATED_TEST_FILES+=($(find tests -name "*smoke*.spec.ts" 2>/dev/null || true))
-      ;;
+	*)
+	  echo "❓ Unclassified change: $file (running smoke tests)"
+	  RELATED_TEST_FILES+=($(find tests -name "*smoke*.spec.ts" 2>/dev/null || true))
+	  ;;
   esac
 done <<< "$CHANGED_FILES"
 
@@ -437,36 +437,36 @@ npm run test -- "${UNIQUE_TEST_FILES[@]}"
 name: Test Changed Files
 on:
   pull_request:
-    types: [opened, synchronize, reopened]
+	types: [opened, synchronize, reopened]
 
 jobs:
   detect-and-test:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0 # Full history for accurate diff
+	runs-on: ubuntu-latest
+	steps:
+	  - uses: actions/checkout@v4
+		with:
+		  fetch-depth: 0 # Full history for accurate diff
 
-      - name: Get changed files
-        id: changed-files
-        uses: tj-actions/changed-files@v40
-        with:
-          files: |
-            src/**
-            tests/**
-            *.config.ts
-          files_ignore: |
-            **/*.md
-            docs/**
+	  - name: Get changed files
+		id: changed-files
+		uses: tj-actions/changed-files@v40
+		with:
+		  files: |
+			src/**
+			tests/**
+			*.config.ts
+		  files_ignore: |
+			**/*.md
+			docs/**
 
-      - name: Run tests for changed files
-        if: steps.changed-files.outputs.any_changed == 'true'
-        run: |
-          echo "Changed files: ${{ steps.changed-files.outputs.all_changed_files }}"
-          bash scripts/test-changed-files.sh
-        env:
-          BASE_BRANCH: ${{ github.base_ref }}
-          TEST_ENV: staging
+	  - name: Run tests for changed files
+		if: steps.changed-files.outputs.any_changed == 'true'
+		run: |
+		  echo "Changed files: ${{ steps.changed-files.outputs.all_changed_files }}"
+		  bash scripts/test-changed-files.sh
+		env:
+		  BASE_BRANCH: ${{ github.base_ref }}
+		  TEST_ENV: staging
 ```
 
 **Key Points**:
@@ -505,44 +505,44 @@ export type TestPromotion = {
 
 export const TEST_PROMOTION_RULES: Record<TestStage, TestPromotion> = {
   'pre-commit': {
-    stage: 'pre-commit',
-    description: 'Local developer checks before git commit',
-    testCommand: 'npm run test:smoke',
-    timebudget: '2',
-    required: true,
-    failureAction: 'block',
+	stage: 'pre-commit',
+	description: 'Local developer checks before git commit',
+	testCommand: 'npm run test:smoke',
+	timebudget: '2',
+	required: true,
+	failureAction: 'block',
   },
   'ci-pr': {
-    stage: 'ci-pr',
-    description: 'CI checks on pull request creation/update',
-    testCommand: 'npm run test:changed && npm run test:p0-p1',
-    timebudget: '10',
-    required: true,
-    failureAction: 'block',
+	stage: 'ci-pr',
+	description: 'CI checks on pull request creation/update',
+	testCommand: 'npm run test:changed && npm run test:p0-p1',
+	timebudget: '10',
+	required: true,
+	failureAction: 'block',
   },
   'ci-merge': {
-    stage: 'ci-merge',
-    description: 'Full regression before merge to main',
-    testCommand: 'npm run test:regression',
-    timebudget: '30',
-    required: true,
-    failureAction: 'block',
+	stage: 'ci-merge',
+	description: 'Full regression before merge to main',
+	testCommand: 'npm run test:regression',
+	timebudget: '30',
+	required: true,
+	failureAction: 'block',
   },
   staging: {
-    stage: 'staging',
-    description: 'Post-deployment validation in staging environment',
-    testCommand: 'npm run test:e2e -- --grep "@smoke"',
-    timebudget: '15',
-    required: true,
-    failureAction: 'block',
+	stage: 'staging',
+	description: 'Post-deployment validation in staging environment',
+	testCommand: 'npm run test:e2e -- --grep "@smoke"',
+	timebudget: '15',
+	required: true,
+	failureAction: 'block',
   },
   production: {
-    stage: 'production',
-    description: 'Production smoke tests post-deployment',
-    testCommand: 'npm run test:e2e:prod -- --grep "@smoke.*@p0"',
-    timebudget: '5',
-    required: false,
-    failureAction: 'alert',
+	stage: 'production',
+	description: 'Production smoke tests post-deployment',
+	testCommand: 'npm run test:e2e:prod -- --grep "@smoke.*@p0"',
+	timebudget: '5',
+	required: false,
+	failureAction: 'alert',
   },
 };
 
@@ -560,7 +560,7 @@ export function canPromote(currentStage: TestStage, testsPassed: boolean): boole
   const promotion = TEST_PROMOTION_RULES[currentStage];
 
   if (!promotion.required) {
-    return true; // Non-required tests don't block promotion
+	return true; // Non-required tests don't block promotion
   }
 
   return testsPassed;
@@ -598,64 +598,64 @@ name: Test Promotion Strategy
 on:
   pull_request:
   push:
-    branches: [main]
+	branches: [main]
   workflow_dispatch:
 
 jobs:
   # Stage 1: PR tests (changed + P0-P1)
   pr-tests:
-    if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - name: Run PR-level tests
-        run: |
-          npm run test:changed
-          npm run test:p0-p1
+	if: github.event_name == 'pull_request'
+	runs-on: ubuntu-latest
+	timeout-minutes: 10
+	steps:
+	  - uses: actions/checkout@v4
+	  - name: Run PR-level tests
+		run: |
+		  npm run test:changed
+		  npm run test:p0-p1
 
   # Stage 2: Full regression (pre-merge)
   regression-tests:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - name: Run full regression
-        run: npm run test:regression
+	if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+	runs-on: ubuntu-latest
+	timeout-minutes: 30
+	steps:
+	  - uses: actions/checkout@v4
+	  - name: Run full regression
+		run: npm run test:regression
 
   # Stage 3: Staging validation (post-deploy)
   staging-smoke:
-    if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - name: Run staging smoke tests
-        run: npm run test:e2e -- --grep "@smoke"
-        env:
-          TEST_ENV: staging
+	if: github.event_name == 'workflow_dispatch'
+	runs-on: ubuntu-latest
+	timeout-minutes: 15
+	steps:
+	  - uses: actions/checkout@v4
+	  - name: Run staging smoke tests
+		run: npm run test:e2e -- --grep "@smoke"
+		env:
+		  TEST_ENV: staging
 
   # Stage 4: Production smoke (post-deploy, non-blocking)
   production-smoke:
-    if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    continue-on-error: true # Don't fail deployment if smoke tests fail
-    steps:
-      - uses: actions/checkout@v4
-      - name: Run production smoke tests
-        run: npm run test:e2e:prod -- --grep "@smoke.*@p0"
-        env:
-          TEST_ENV: production
+	if: github.event_name == 'workflow_dispatch'
+	runs-on: ubuntu-latest
+	timeout-minutes: 5
+	continue-on-error: true # Don't fail deployment if smoke tests fail
+	steps:
+	  - uses: actions/checkout@v4
+	  - name: Run production smoke tests
+		run: npm run test:e2e:prod -- --grep "@smoke.*@p0"
+		env:
+		  TEST_ENV: production
 
-      - name: Alert on failure
-        if: failure()
-        uses: 8398a7/action-slack@v3
-        with:
-          status: ${{ job.status }}
-          text: '🚨 Production smoke tests failed!'
-          webhook_url: ${{ secrets.SLACK_WEBHOOK }}
+	  - name: Alert on failure
+		if: failure()
+		uses: 8398a7/action-slack@v3
+		with:
+		  status: ${{ job.status }}
+		  text: '🚨 Production smoke tests failed!'
+		  webhook_url: ${{ secrets.SLACK_WEBHOOK }}
 ```
 
 **Selection strategy documentation**:

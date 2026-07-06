@@ -1,7 +1,7 @@
-    # Workflow Plan: testarch-test-review
+	# Workflow Plan: testarch-test-review
 
-    ## Create Mode (steps-c)
-    - step-01-load-context.md
+	## Create Mode (steps-c)
+	- step-01-load-context.md
 
 - step-02-discover-tests.md
 - step-03-quality-evaluation.md

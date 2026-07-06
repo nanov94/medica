@@ -203,8 +203,8 @@ The final {planning_artifacts}/epics.md must follow this structure exactly:
 5. **Epic sections** for each epic (N = 1, 2, 3...)
    - Epic title and goal
    - All stories for that epic (M = 1, 2, 3...)
-     - Story title and user story
-     - Acceptance Criteria using Given/When/Then format
+	 - Story title and user story
+	 - Acceptance Criteria using Given/When/Then format
 
 ### 7. Present FINAL MENU OPTIONS
 

@@ -88,18 +88,18 @@ import { test, expect } from '@playwright/test';
 
 test.describe('[Feature] E2E User Journey', () => {
   test('[P0] should complete [user journey]', async ({ page }) => {
-    // Navigate to starting point
-    await page.goto('/feature');
+	// Navigate to starting point
+	await page.goto('/feature');
 
-    // Interact with UI
-    await page.getByRole('button', { name: 'Submit' }).click();
+	// Interact with UI
+	await page.getByRole('button', { name: 'Submit' }).click();
 
-    // Assert expected state
-    await expect(page.getByText('Success')).toBeVisible();
+	// Assert expected state
+	await expect(page.getByText('Success')).toBeVisible();
   });
 
   test('[P1] should handle [edge case]', async ({ page }) => {
-    // Test edge case scenario
+	// Test edge case scenario
   });
 });
 ```
@@ -136,28 +136,28 @@ Write JSON to temp file: `/tmp/tea-automate-e2e-tests-{{timestamp}}.json`
   "success": true,
   "subagent": "e2e-tests",
   "tests": [
-    {
-      "file": "tests/e2e/authentication.spec.ts",
-      "content": "[full TypeScript test file content]",
-      "description": "E2E tests for user authentication journey",
-      "priority_coverage": {
-        "P0": 2,
-        "P1": 3,
-        "P2": 2,
-        "P3": 0
-      }
-    },
-    {
-      "file": "tests/e2e/checkout.spec.ts",
-      "content": "[full TypeScript test file content]",
-      "description": "E2E tests for checkout journey",
-      "priority_coverage": {
-        "P0": 3,
-        "P1": 2,
-        "P2": 1,
-        "P3": 0
-      }
-    }
+	{
+	  "file": "tests/e2e/authentication.spec.ts",
+	  "content": "[full TypeScript test file content]",
+	  "description": "E2E tests for user authentication journey",
+	  "priority_coverage": {
+		"P0": 2,
+		"P1": 3,
+		"P2": 2,
+		"P3": 0
+	  }
+	},
+	{
+	  "file": "tests/e2e/checkout.spec.ts",
+	  "content": "[full TypeScript test file content]",
+	  "description": "E2E tests for checkout journey",
+	  "priority_coverage": {
+		"P0": 3,
+		"P1": 2,
+		"P2": 1,
+		"P3": 0
+	  }
+	}
   ],
   "fixture_needs": ["authenticatedUserFixture", "paymentMockFixture", "checkoutDataFixture"],
   "knowledge_fragments_used": ["fixture-architecture", "network-first", "selector-resilience", "playwright-cli"],
@@ -174,7 +174,7 @@ Write JSON to temp file: `/tmp/tea-automate-e2e-tests-{{timestamp}}.json`
   "subagent": "e2e-tests",
   "error": "Error message describing what went wrong",
   "partial_output": {
-    /* any tests generated before error */
+	/* any tests generated before error */
   }
 }
 ```

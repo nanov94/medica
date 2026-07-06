@@ -16,16 +16,16 @@ colors:
 typography:
   # Body, label, and muted inherit from shadcn (Geist Sans). Only display is overridden.
   display:
-    fontFamily: 'Instrument Serif'
-    fontSize: 36px
-    fontWeight: '400'
-    lineHeight: '1.15'
-    letterSpacing: -0.01em
+	fontFamily: 'Instrument Serif'
+	fontSize: 36px
+	fontWeight: '400'
+	lineHeight: '1.15'
+	letterSpacing: -0.01em
   display-sm:
-    fontFamily: 'Instrument Serif'
-    fontSize: 24px
-    fontWeight: '400'
-    lineHeight: '1.2'
+	fontFamily: 'Instrument Serif'
+	fontSize: 24px
+	fontWeight: '400'
+	lineHeight: '1.2'
 rounded:
   # Tighter than shadcn defaults — Drift reads sharper.
   sm: 4px
@@ -35,17 +35,17 @@ spacing:
   # shadcn / Tailwind defaults inherited; no overrides.
 components:
   button-primary:
-    background: '{colors.primary}'
-    foreground: '{colors.primary-foreground}'
-    radius: '{rounded.md}'
+	background: '{colors.primary}'
+	foreground: '{colors.primary-foreground}'
+	radius: '{rounded.md}'
   focus-card:
-    background: '{colors.accent}'
-    foreground: '{colors.accent-foreground}'
-    radius: '{rounded.md}'
-    border: 'none'
+	background: '{colors.accent}'
+	foreground: '{colors.accent-foreground}'
+	radius: '{rounded.md}'
+	border: 'none'
   command-palette-result-active:
-    background: '{colors.accent}'
-    foreground: '{colors.accent-foreground}'
+	background: '{colors.accent}'
+	foreground: '{colors.accent-foreground}'
 ---
 
 ## Brand & Style

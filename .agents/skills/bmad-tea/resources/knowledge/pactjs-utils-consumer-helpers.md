@@ -37,25 +37,25 @@ const provider = new PactV3({
 
 describe('Movie API Contract', () => {
   it('should return movie by id', async () => {
-    // createProviderState returns [stateName, JsonMap] tuple
-    const providerState = createProviderState({
-      name: 'movie with id 1 exists',
-      params: { id: 1, name: 'Inception', year: 2010 },
-    });
+	// createProviderState returns [stateName, JsonMap] tuple
+	const providerState = createProviderState({
+	  name: 'movie with id 1 exists',
+	  params: { id: 1, name: 'Inception', year: 2010 },
+	});
 
-    await provider
-      .given(...providerState) // Spread tuple into .given(name, params)
-      .uponReceiving('a request for movie 1')
-      .withRequest({ method: 'GET', path: '/movies/1' })
-      .willRespondWith({
-        status: 200,
-        body: MatchersV3.like({ id: 1, name: 'Inception', year: 2010 }),
-      })
-      .executeTest(async (mockServer) => {
-        const res = await fetch(`${mockServer.url}/movies/1`);
-        const movie = await res.json();
-        expect(movie.name).toBe('Inception');
-      });
+	await provider
+	  .given(...providerState) // Spread tuple into .given(name, params)
+	  .uponReceiving('a request for movie 1')
+	  .withRequest({ method: 'GET', path: '/movies/1' })
+	  .willRespondWith({
+		status: 200,
+		body: MatchersV3.like({ id: 1, name: 'Inception', year: 2010 }),
+	  })
+	  .executeTest(async (mockServer) => {
+		const res = await fetch(`${mockServer.url}/movies/1`);
+		const movie = await res.json();
+		expect(movie.name).toBe('Inception');
+	  });
   });
 });
 ```
@@ -122,9 +122,9 @@ await provider
   .withRequest({ method: 'GET', path: '/movies' })
   .willRespondWith({ status: 200, body: [] })
   .executeTest(async (mockServer) => {
-    const res = await fetch(`${mockServer.url}/movies`);
-    const movies = await res.json();
-    expect(movies).toEqual([]);
+	const res = await fetch(`${mockServer.url}/movies`);
+	const movies = await res.json();
+	expect(movies).toEqual([]);
   });
 ```
 
@@ -140,13 +140,13 @@ await provider
   .given(...createProviderState({ name: 'movie with id 5 exists', params: { id: 5 } }))
   .uponReceiving('an authenticated request for movie 5')
   .withRequest({
-    method: 'GET',
-    path: '/movies/5',
-    headers: { Authorization: MatchersV3.like('Bearer token') },
+	method: 'GET',
+	path: '/movies/5',
+	headers: { Authorization: MatchersV3.like('Bearer token') },
   })
   .willRespondWith({ status: 200, body: MatchersV3.like({ id: 5 }) })
   .executeTest(async (mockServer) => {
-    // test implementation
+	// test implementation
   });
 ```
 
@@ -163,19 +163,19 @@ await pact
   .given('movie exists')
   .uponReceiving('a request to get movie by name')
   .withRequest(
-    'GET',
-    '/movies',
-    setJsonContent({
-      query: { name: 'Inception' },
-      headers: { Accept: 'application/json' },
-    }),
+	'GET',
+	'/movies',
+	setJsonContent({
+	  query: { name: 'Inception' },
+	  headers: { Accept: 'application/json' },
+	}),
   )
   .willRespondWith(
-    200,
-    setJsonBody({
-      status: 200,
-      data: { id: integer(1), name: string('Inception') },
-    }),
+	200,
+	setJsonBody({
+	  status: 200,
+	  data: { id: integer(1), name: string('Inception') },
+	}),
   );
 ```
 
@@ -195,50 +195,50 @@ await pact
 // ❌ WRONG — two addInteraction() inside one it() — FFI non-deterministically drops one
 it('handles movie lookup scenarios', async () => {
   await pact
-    .addInteraction()
-    .given('movie exists')
-    .uponReceiving('a request to get movie by id')
-    .withRequest('GET', '/movies/1')
-    .willRespondWith(200, setJsonBody({ id: integer(1), name: string('The Matrix') }))
-    .executeTest(async (mockServer) => {
-      /* ... */
-    });
+	.addInteraction()
+	.given('movie exists')
+	.uponReceiving('a request to get movie by id')
+	.withRequest('GET', '/movies/1')
+	.willRespondWith(200, setJsonBody({ id: integer(1), name: string('The Matrix') }))
+	.executeTest(async (mockServer) => {
+	  /* ... */
+	});
 
   // Sometimes this second interaction never makes it to the pact JSON:
   await pact
-    .addInteraction()
-    .given('no movies exist')
-    .uponReceiving('a request for an empty list')
-    .withRequest('GET', '/movies')
-    .willRespondWith(200, setJsonBody([]))
-    .executeTest(async (mockServer) => {
-      /* ... */
-    });
+	.addInteraction()
+	.given('no movies exist')
+	.uponReceiving('a request for an empty list')
+	.withRequest('GET', '/movies')
+	.willRespondWith(200, setJsonBody([]))
+	.executeTest(async (mockServer) => {
+	  /* ... */
+	});
 });
 
 // ✅ RIGHT — one addInteraction() per it()
 it('gets a movie by id', async () => {
   await pact
-    .addInteraction()
-    .given('movie exists')
-    .uponReceiving('a request to get movie by id')
-    .withRequest('GET', '/movies/1')
-    .willRespondWith(200, setJsonBody({ id: integer(1), name: string('The Matrix') }))
-    .executeTest(async (mockServer) => {
-      /* ... */
-    });
+	.addInteraction()
+	.given('movie exists')
+	.uponReceiving('a request to get movie by id')
+	.withRequest('GET', '/movies/1')
+	.willRespondWith(200, setJsonBody({ id: integer(1), name: string('The Matrix') }))
+	.executeTest(async (mockServer) => {
+	  /* ... */
+	});
 });
 
 it('returns empty list when no movies exist', async () => {
   await pact
-    .addInteraction()
-    .given('no movies exist')
-    .uponReceiving('a request for an empty list')
-    .withRequest('GET', '/movies')
-    .willRespondWith(200, setJsonBody([]))
-    .executeTest(async (mockServer) => {
-      /* ... */
-    });
+	.addInteraction()
+	.given('no movies exist')
+	.uponReceiving('a request for an empty list')
+	.withRequest('GET', '/movies')
+	.willRespondWith(200, setJsonBody([]))
+	.executeTest(async (mockServer) => {
+	  /* ... */
+	});
 });
 
 // ✅ RIGHT — parameterized via it.each for data-driven coverage
@@ -247,14 +247,14 @@ it.each([
   { id: 2, name: 'Inception' },
 ])('gets movie $id', async ({ id, name }) => {
   await pact
-    .addInteraction()
-    .given('movie exists', { id, name })
-    .uponReceiving(`a request to get movie ${id}`)
-    .withRequest('GET', `/movies/${id}`)
-    .willRespondWith(200, setJsonBody({ id: integer(id), name: string(name) }))
-    .executeTest(async (mockServer) => {
-      /* ... */
-    });
+	.addInteraction()
+	.given('movie exists', { id, name })
+	.uponReceiving(`a request to get movie ${id}`)
+	.withRequest('GET', `/movies/${id}`)
+	.willRespondWith(200, setJsonBody({ id: integer(id), name: string(name) }))
+	.executeTest(async (mockServer) => {
+	  /* ... */
+	});
 });
 ```
 
@@ -305,8 +305,8 @@ provider.given('user exists', {
 // ✅ Automatic conversion with type safety
 provider.given(
   ...createProviderState({
-    name: 'user exists',
-    params: { id: 1, createdAt: new Date(), metadata: { role: 'admin' } },
+	name: 'user exists',
+	params: { id: 1, createdAt: new Date(), metadata: { role: 'admin' } },
   }),
 );
 ```
@@ -364,13 +364,13 @@ it('handles both success and empty list', async () => {
 // ✅ Deterministic pact JSON — FFI receives one interaction per test
 it('gets a movie', async () => {
   await pact
-    .addInteraction() /* ... */
-    .executeTest(/* ... */);
+	.addInteraction() /* ... */
+	.executeTest(/* ... */);
 });
 it('returns empty list', async () => {
   await pact
-    .addInteraction() /* ... */
-    .executeTest(/* ... */);
+	.addInteraction() /* ... */
+	.executeTest(/* ... */);
 });
 ```
 

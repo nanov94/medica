@@ -46,9 +46,9 @@ tempOutputFile: '/tmp/tea-trace-coverage-matrix-{{timestamp}}.json'
 ```javascript
 const parseBooleanFlag = (value, defaultValue = true) => {
   if (typeof value === 'string') {
-    const normalized = value.trim().toLowerCase();
-    if (['false', '0', 'off', 'no'].includes(normalized)) return false;
-    if (['true', '1', 'on', 'yes'].includes(normalized)) return true;
+	const normalized = value.trim().toLowerCase();
+	if (['false', '0', 'off', 'no'].includes(normalized)) return false;
+	if (['true', '1', 'on', 'yes'].includes(normalized)) return true;
   }
   if (value === undefined || value === null) return defaultValue;
   return Boolean(value);
@@ -56,8 +56,8 @@ const parseBooleanFlag = (value, defaultValue = true) => {
 
 const orchestrationContext = {
   config: {
-    execution_mode: config.tea_execution_mode || 'auto', // "auto" | "subagent" | "agent-team" | "sequential"
-    capability_probe: parseBooleanFlag(config.tea_capability_probe, true), // supports booleans and "false"/"true" strings
+	execution_mode: config.tea_execution_mode || 'auto', // "auto" | "subagent" | "agent-team" | "sequential"
+	capability_probe: parseBooleanFlag(config.tea_capability_probe, true), // supports booleans and "false"/"true" strings
   },
   timestamp: new Date().toISOString().replace(/[:.]/g, '-'),
 };
@@ -69,10 +69,10 @@ const normalizeUserExecutionMode = (mode) => {
   if (normalized === 'auto') return 'auto';
   if (normalized === 'sequential') return 'sequential';
   if (normalized === 'subagent' || normalized === 'sub agent' || normalized === 'subagents' || normalized === 'sub agents') {
-    return 'subagent';
+	return 'subagent';
   }
   if (normalized === 'agent team' || normalized === 'agent teams' || normalized === 'agentteam') {
-    return 'agent-team';
+	return 'agent-team';
   }
 
   return null;
@@ -81,7 +81,7 @@ const normalizeUserExecutionMode = (mode) => {
 const normalizeConfigExecutionMode = (mode) => {
   if (mode === 'subagent') return 'subagent';
   if (mode === 'auto' || mode === 'sequential' || mode === 'subagent' || mode === 'agent-team') {
-    return mode;
+	return mode;
   }
   return null;
 };
@@ -179,8 +179,8 @@ const normalizeResolvedToken = (value) => {
 };
 const firstResolvedToken = (...values) => {
   for (const value of values) {
-    const normalized = normalizeResolvedToken(value);
-    if (normalized) return normalized;
+	const normalized = normalizeResolvedToken(value);
+	if (normalized) return normalized;
   }
   return null;
 };
@@ -190,19 +190,19 @@ const oracleResolutionMode =
 const resolvedCoverageBasis =
   firstResolvedToken(runtime.getResolvedCoverageBasis?.(), progressFrontmatter.coverageBasis) ||
   {
-    formal_requirements: 'acceptance_criteria',
-    spec_artifact: 'openapi_endpoints',
-    external_pointer: 'acceptance_criteria',
-    synthetic_source: 'user_journeys',
+	formal_requirements: 'acceptance_criteria',
+	spec_artifact: 'openapi_endpoints',
+	external_pointer: 'acceptance_criteria',
+	synthetic_source: 'user_journeys',
   }[oracleResolutionMode] ||
   'acceptance_criteria';
 const resolvedOracleConfidence =
   firstResolvedToken(runtime.getResolvedOracleConfidence?.(), progressFrontmatter.oracleConfidence) ||
   {
-    formal_requirements: 'high',
-    spec_artifact: 'high',
-    external_pointer: 'medium',
-    synthetic_source: 'medium',
+	formal_requirements: 'high',
+	spec_artifact: 'high',
+	external_pointer: 'medium',
+	synthetic_source: 'medium',
   }[oracleResolutionMode] ||
   'medium';
 const oracleSources = runtime.getOracleSources?.() || progressFrontmatter.oracleSources || [];
@@ -213,67 +213,67 @@ const recommendations = [];
 // Critical gaps (P0)
 if (criticalGaps.length > 0) {
   recommendations.push({
-    priority: 'URGENT',
-    action: `Run /bmad:tea:atdd for ${criticalGaps.length} P0 requirements`,
-    requirements: criticalGaps.map((r) => r.id),
+	priority: 'URGENT',
+	action: `Run /bmad:tea:atdd for ${criticalGaps.length} P0 requirements`,
+	requirements: criticalGaps.map((r) => r.id),
   });
 }
 
 // High priority gaps (P1)
 if (highGaps.length > 0) {
   recommendations.push({
-    priority: 'HIGH',
-    action: `Run /bmad:tea:automate to expand coverage for ${highGaps.length} P1 requirements`,
-    requirements: highGaps.map((r) => r.id),
+	priority: 'HIGH',
+	action: `Run /bmad:tea:automate to expand coverage for ${highGaps.length} P1 requirements`,
+	requirements: highGaps.map((r) => r.id),
   });
 }
 
 // Partial coverage
 if (partialCoverage.length > 0) {
   recommendations.push({
-    priority: 'MEDIUM',
-    action: `Complete coverage for ${partialCoverage.length} partially covered requirements`,
-    requirements: partialCoverage.map((r) => r.id),
+	priority: 'MEDIUM',
+	action: `Complete coverage for ${partialCoverage.length} partially covered requirements`,
+	requirements: partialCoverage.map((r) => r.id),
   });
 }
 
 if (endpointCoverageGaps.length > 0) {
   recommendations.push({
-    priority: 'HIGH',
-    action: `Add API tests for ${endpointCoverageGaps.length} uncovered endpoint(s)`,
-    requirements: endpointCoverageGaps.map((r) => r.id || r.endpoint || 'unknown'),
+	priority: 'HIGH',
+	action: `Add API tests for ${endpointCoverageGaps.length} uncovered endpoint(s)`,
+	requirements: endpointCoverageGaps.map((r) => r.id || r.endpoint || 'unknown'),
   });
 }
 
 if (authCoverageGaps.length > 0) {
   recommendations.push({
-    priority: 'HIGH',
-    action: `Add negative-path auth/authz tests for ${authCoverageGaps.length} requirement(s)`,
-    requirements: authCoverageGaps.map((r) => r.id || 'unknown'),
+	priority: 'HIGH',
+	action: `Add negative-path auth/authz tests for ${authCoverageGaps.length} requirement(s)`,
+	requirements: authCoverageGaps.map((r) => r.id || 'unknown'),
   });
 }
 
 if (errorPathGaps.length > 0) {
   recommendations.push({
-    priority: 'MEDIUM',
-    action: `Add error/edge scenario tests for ${errorPathGaps.length} happy-path-only criterion/criteria`,
-    requirements: errorPathGaps.map((r) => r.id || 'unknown'),
+	priority: 'MEDIUM',
+	action: `Add error/edge scenario tests for ${errorPathGaps.length} happy-path-only criterion/criteria`,
+	requirements: errorPathGaps.map((r) => r.id || 'unknown'),
   });
 }
 
 if (uiJourneyGaps.length > 0) {
   recommendations.push({
-    priority: 'HIGH',
-    action: `Add E2E or component coverage for ${uiJourneyGaps.length} inferred UI journey(s)`,
-    requirements: uiJourneyGaps.map((r) => r.id || r.route || r.journey || 'unknown'),
+	priority: 'HIGH',
+	action: `Add E2E or component coverage for ${uiJourneyGaps.length} inferred UI journey(s)`,
+	requirements: uiJourneyGaps.map((r) => r.id || r.route || r.journey || 'unknown'),
   });
 }
 
 if (uiStateGaps.length > 0) {
   recommendations.push({
-    priority: 'MEDIUM',
-    action: `Add loading/empty/error/permission state coverage for ${uiStateGaps.length} UI journey(s)`,
-    requirements: uiStateGaps.map((r) => r.id || r.route || r.journey || 'unknown'),
+	priority: 'MEDIUM',
+	action: `Add loading/empty/error/permission state coverage for ${uiStateGaps.length} UI journey(s)`,
+	requirements: uiStateGaps.map((r) => r.id || r.route || r.journey || 'unknown'),
   });
 }
 
@@ -286,9 +286,9 @@ recommendations.push({
 
 if (oracleResolutionMode === 'synthetic_source') {
   recommendations.push({
-    priority: 'MEDIUM',
-    action: 'Promote inferred journeys into formal acceptance criteria when the team confirms they reflect intended behavior',
-    requirements: traceabilityMatrix.map((r) => r.id),
+	priority: 'MEDIUM',
+	action: 'Promote inferred journeys into formal acceptance criteria when the team confirms they reflect intended behavior',
+	requirements: traceabilityMatrix.map((r) => r.id),
   });
 }
 ```
@@ -339,8 +339,8 @@ const byLevel = {
 
 const normalizeTestStatus = (test) => {
   const explicitStatus = String(test.status || '')
-    .trim()
-    .toLowerCase();
+	.trim()
+	.toLowerCase();
   if (['skipped', 'pending', 'fixme'].includes(explicitStatus)) return explicitStatus;
   if (test.fixme === true) return 'fixme';
   if (test.pending === true) return 'pending';
@@ -351,37 +351,37 @@ const normalizeTestStatus = (test) => {
 const uniqueTests = new Map();
 (traceabilityMatrix || []).forEach((req) => {
   (req.tests || []).forEach((test, index) => {
-    // Do NOT use the per-requirement `index` as a fallback — the same test can appear
-    // at different indices across requirements, producing spurious duplicate entries.
-    // Use only stable, test-intrinsic fields; omit line when unavailable.
-    const stableId =
-      test.id ||
-      [test.file, test.title || test.name, test.line].filter((value) => value !== undefined && value !== null && value !== '').join(':') ||
-      null; // unresolvable — skip rather than manufacture a key
+	// Do NOT use the per-requirement `index` as a fallback — the same test can appear
+	// at different indices across requirements, producing spurious duplicate entries.
+	// Use only stable, test-intrinsic fields; omit line when unavailable.
+	const stableId =
+	  test.id ||
+	  [test.file, test.title || test.name, test.line].filter((value) => value !== undefined && value !== null && value !== '').join(':') ||
+	  null; // unresolvable — skip rather than manufacture a key
 
-    if (stableId === null || uniqueTests.has(stableId)) return;
-    const status = normalizeTestStatus(test);
-    uniqueTests.set(stableId, {
-      id: stableId,
-      file: test.file || '',
-      line: test.line ?? null,
-      title: test.title || test.name || stableId,
-      level: String(test.level || '')
-        .trim()
-        .toLowerCase(),
-      status: status,
-      skipped: status === 'skipped',
-      fixme: status === 'fixme',
-      pending: status === 'pending',
-      blocker_reason: test.skip_reason || test.blocker_reason || test.fixme_reason || test.pending_reason || '',
-    });
+	if (stableId === null || uniqueTests.has(stableId)) return;
+	const status = normalizeTestStatus(test);
+	uniqueTests.set(stableId, {
+	  id: stableId,
+	  file: test.file || '',
+	  line: test.line ?? null,
+	  title: test.title || test.name || stableId,
+	  level: String(test.level || '')
+		.trim()
+		.toLowerCase(),
+	  status: status,
+	  skipped: status === 'skipped',
+	  fixme: status === 'fixme',
+	  pending: status === 'pending',
+	  blocker_reason: test.skip_reason || test.blocker_reason || test.fixme_reason || test.pending_reason || '',
+	});
   });
 });
 
 [...uniqueTests.values()].forEach((test) => {
   const bucket = byLevel[test.level] ? test.level : 'other';
   if (bucket === 'other' && test.level) {
-    console.warn(`[trace] unknown test level "${test.level}" for test "${test.id}" — counted in "other"`);
+	console.warn(`[trace] unknown test level "${test.level}" for test "${test.id}" — counted in "other"`);
   }
   byLevel[bucket].tests += 1;
 });
@@ -389,38 +389,38 @@ const uniqueTests = new Map();
 (traceabilityMatrix || []).forEach((req) => {
   if (!coverageEligibleStatuses.has(req.coverage)) return;
   const requirementLevels = new Set(
-    (req.tests || []).map((test) => {
-      const level = String(test.level || '')
-        .trim()
-        .toLowerCase();
-      return byLevel[level] ? level : 'other';
-    }),
+	(req.tests || []).map((test) => {
+	  const level = String(test.level || '')
+		.trim()
+		.toLowerCase();
+	  return byLevel[level] ? level : 'other';
+	}),
   );
   requirementLevels.forEach((level) => {
-    byLevel[level].criteria_covered += 1;
+	byLevel[level].criteria_covered += 1;
   });
 });
 
 const deduplicatedTests = [...uniqueTests.values()];
 const deduplicatedTestInventory = {
   summary: {
-    files: [...new Set(deduplicatedTests.map((test) => test.file).filter(Boolean))].length,
-    cases: deduplicatedTests.length,
-    skipped_cases: deduplicatedTests.filter((test) => test.skipped).length,
-    fixme_cases: deduplicatedTests.filter((test) => test.fixme).length,
-    pending_cases: deduplicatedTests.filter((test) => test.pending).length,
-    by_level: byLevel,
+	files: [...new Set(deduplicatedTests.map((test) => test.file).filter(Boolean))].length,
+	cases: deduplicatedTests.length,
+	skipped_cases: deduplicatedTests.filter((test) => test.skipped).length,
+	fixme_cases: deduplicatedTests.filter((test) => test.fixme).length,
+	pending_cases: deduplicatedTests.filter((test) => test.pending).length,
+	by_level: byLevel,
   },
   tests: deduplicatedTests,
   blockers: deduplicatedTests
-    .filter((test) => ['skipped', 'pending', 'fixme'].includes(test.status))
-    .map((test) => ({
-      id: test.id,
-      severity: test.status === 'skipped' ? 'high' : 'medium',
-      reason: test.blocker_reason || `Test marked ${test.status} during trace collection`,
-      test_file: test.file,
-      test_title: test.title,
-    })),
+	.filter((test) => ['skipped', 'pending', 'fixme'].includes(test.status))
+	.map((test) => ({
+	  id: test.id,
+	  severity: test.status === 'skipped' ? 'high' : 'medium',
+	  reason: test.blocker_reason || `Test marked ${test.status} during trace collection`,
+	  test_file: test.file,
+	  test_title: test.title,
+	})),
 };
 
 const extractedTargetId = runtime.getTraceTargetId?.() || null;
@@ -448,46 +448,46 @@ const coverageMatrix = {
   coverage_basis: resolvedCoverageBasis,
   summary_confidence: resolvedOracleConfidence,
   oracle: {
-    resolution_mode: oracleResolutionMode,
-    confidence: resolvedOracleConfidence,
-    sources: oracleSources,
-    external_pointer_status: externalPointerStatus,
-    synthetic: oracleResolutionMode === 'synthetic_source',
+	resolution_mode: oracleResolutionMode,
+	confidence: resolvedOracleConfidence,
+	sources: oracleSources,
+	external_pointer_status: externalPointerStatus,
+	synthetic: oracleResolutionMode === 'synthetic_source',
   },
 
   requirements: traceabilityMatrix, // Full matrix from Step 3
 
   coverage_statistics: {
-    total_requirements: totalRequirements,
-    fully_covered: fullyCovered,
-    partially_covered: partialCoverage.length,
-    uncovered: uncoveredRequirements.length,
-    overall_coverage_percentage: coveragePercentage,
+	total_requirements: totalRequirements,
+	fully_covered: fullyCovered,
+	partially_covered: partialCoverage.length,
+	uncovered: uncoveredRequirements.length,
+	overall_coverage_percentage: coveragePercentage,
 
-    priority_breakdown: {
-      P0: { total: p0Total, covered: p0Covered, percentage: p0CoveragePercentage },
-      P1: { total: p1Total, covered: p1Covered, percentage: p1CoveragePercentage },
-      P2: { total: p2Total, covered: p2Covered, percentage: p2CoveragePercentage },
-      P3: { total: p3Total, covered: p3Covered, percentage: p3CoveragePercentage },
-    },
+	priority_breakdown: {
+	  P0: { total: p0Total, covered: p0Covered, percentage: p0CoveragePercentage },
+	  P1: { total: p1Total, covered: p1Covered, percentage: p1CoveragePercentage },
+	  P2: { total: p2Total, covered: p2Covered, percentage: p2CoveragePercentage },
+	  P3: { total: p3Total, covered: p3Covered, percentage: p3CoveragePercentage },
+	},
   },
 
   gap_analysis: {
-    critical_gaps: criticalGaps,
-    high_gaps: highGaps,
-    medium_gaps: mediumGaps,
-    low_gaps: lowGaps,
-    partial_coverage_items: partialCoverage,
-    unit_only_items: unitOnlyCoverage,
+	critical_gaps: criticalGaps,
+	high_gaps: highGaps,
+	medium_gaps: mediumGaps,
+	low_gaps: lowGaps,
+	partial_coverage_items: partialCoverage,
+	unit_only_items: unitOnlyCoverage,
   },
 
   coverage_heuristics: {
-    endpoint_gaps: endpointCoverageGaps,
-    auth_negative_path_gaps: authCoverageGaps,
-    happy_path_only_gaps: errorPathGaps,
-    ui_journey_gaps: uiJourneyGaps,
-    ui_state_gaps: uiStateGaps,
-    counts: heuristicGapCounts,
+	endpoint_gaps: endpointCoverageGaps,
+	auth_negative_path_gaps: authCoverageGaps,
+	happy_path_only_gaps: errorPathGaps,
+	ui_journey_gaps: uiJourneyGaps,
+	ui_state_gaps: uiStateGaps,
+	counts: heuristicGapCounts,
   },
 
   test_inventory: deduplicatedTestInventory,

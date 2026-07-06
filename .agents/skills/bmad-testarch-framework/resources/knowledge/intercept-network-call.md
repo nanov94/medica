@@ -35,7 +35,7 @@ import { test } from '@seontechnologies/playwright-utils/intercept-network-call/
 test('should spy on users API', async ({ page, interceptNetworkCall }) => {
   // Setup interception BEFORE navigation
   const usersCall = interceptNetworkCall({
-    url: '**/api/users', // Glob pattern
+	url: '**/api/users', // Glob pattern
   });
 
   await page.goto('/dashboard');
@@ -65,16 +65,16 @@ test('should spy on users API', async ({ page, interceptNetworkCall }) => {
 ```typescript
 test('should stub users API', async ({ page, interceptNetworkCall }) => {
   const mockUsers = [
-    { id: 1, name: 'Test User 1' },
-    { id: 2, name: 'Test User 2' },
+	{ id: 1, name: 'Test User 1' },
+	{ id: 2, name: 'Test User 2' },
   ];
 
   const usersCall = interceptNetworkCall({
-    url: '**/api/users',
-    fulfillResponse: {
-      status: 200,
-      body: mockUsers,
-    },
+	url: '**/api/users',
+	fulfillResponse: {
+	  status: 200,
+	  body: mockUsers,
+	},
   });
 
   await page.goto('/dashboard');
@@ -102,25 +102,25 @@ test('should stub users API', async ({ page, interceptNetworkCall }) => {
 ```typescript
 test('conditional mocking', async ({ page, interceptNetworkCall }) => {
   await interceptNetworkCall({
-    url: '**/api/data',
-    handler: async (route, request) => {
-      if (request.method() === 'POST') {
-        // Mock POST success
-        await route.fulfill({
-          status: 201,
-          body: JSON.stringify({ id: 'new-id', success: true }),
-        });
-      } else if (request.method() === 'GET') {
-        // Mock GET with data
-        await route.fulfill({
-          status: 200,
-          body: JSON.stringify([{ id: 1, name: 'Item' }]),
-        });
-      } else {
-        // Let other methods through
-        await route.continue();
-      }
-    },
+	url: '**/api/data',
+	handler: async (route, request) => {
+	  if (request.method() === 'POST') {
+		// Mock POST success
+		await route.fulfill({
+		  status: 201,
+		  body: JSON.stringify({ id: 'new-id', success: true }),
+		});
+	  } else if (request.method() === 'GET') {
+		// Mock GET with data
+		await route.fulfill({
+		  status: 200,
+		  body: JSON.stringify([{ id: 1, name: 'Item' }]),
+		});
+	  } else {
+		// Let other methods through
+		await route.continue();
+	  }
+	},
   });
 
   await page.goto('/data-page');
@@ -144,11 +144,11 @@ test('conditional mocking', async ({ page, interceptNetworkCall }) => {
 test('should handle API errors gracefully', async ({ page, interceptNetworkCall }) => {
   // Simulate 500 error
   const errorCall = interceptNetworkCall({
-    url: '**/api/users',
-    fulfillResponse: {
-      status: 500,
-      body: { error: 'Internal Server Error' },
-    },
+	url: '**/api/users',
+	fulfillResponse: {
+	  status: 500,
+	  body: { error: 'Internal Server Error' },
+	},
   });
 
   await page.goto('/dashboard');
@@ -162,11 +162,11 @@ test('should handle API errors gracefully', async ({ page, interceptNetworkCall 
 // Simulate network timeout
 test('should handle timeout', async ({ page, interceptNetworkCall }) => {
   await interceptNetworkCall({
-    url: '**/api/slow',
-    handler: async (route) => {
-      // Never respond - simulates timeout
-      await new Promise(() => {});
-    },
+	url: '**/api/slow',
+	handler: async (route) => {
+	  // Never respond - simulates timeout
+	  await new Promise(() => {});
+	},
   });
 
   await page.goto('/slow-page');
@@ -260,8 +260,8 @@ expect(secondResponse.status).toBe(200);
 // Handling an unknown number of requests
 const getDataRequestInterceptor = () =>
   interceptNetworkCall({
-    url: '/api/data',
-    timeout: 1000, // Short timeout to detect when no more requests are coming
+	url: '/api/data',
+	timeout: 1000, // Short timeout to detect when no more requests are coming
   });
 
 let currentInterceptor = getDataRequestInterceptor();
@@ -271,12 +271,12 @@ await page.click('#load-multiple-data-button');
 
 while (true) {
   try {
-    const response = await currentInterceptor;
-    allResponses.push(response);
-    currentInterceptor = getDataRequestInterceptor();
+	const response = await currentInterceptor;
+	allResponses.push(response);
+	currentInterceptor = getDataRequestInterceptor();
   } catch (error) {
-    // No more requests (timeout)
-    break;
+	// No more requests (timeout)
+	break;
   }
 }
 
@@ -303,9 +303,9 @@ try {
   console.log('Data loaded successfully:', responseJson);
 } catch (error) {
   if (error.message.includes('timeout')) {
-    console.log('Request timed out as expected');
+	console.log('Request timed out as expected');
   } else {
-    throw error;
+	throw error;
   }
 }
 ```

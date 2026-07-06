@@ -57,9 +57,9 @@ A folder with multiple files for a more involved capability, such as a mini-work
 ```
 capabilities/
 └── {example-complex}/
-    ├── {example-complex}.md     # Main guidance
-    ├── structure.md             # Reference material
-    └── examples.md              # Examples for tone/format
+	├── {example-complex}.md     # Main guidance
+	├── structure.md             # Reference material
+	└── examples.md              # Examples for tone/format
 ```
 
 ### External Skill Reference

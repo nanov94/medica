@@ -51,13 +51,13 @@ Note: This workflow does not generate tests. If gaps exist, run `*atdd` or `*aut
 - **Coverage:** {COVERAGE_STATUS} {STATUS_ICON}
 - **Tests:**
   - `{TEST_ID}` - {TEST_FILE}:{LINE}
-    - **Given:** {GIVEN}
-    - **When:** {WHEN}
-    - **Then:** {THEN}
+	- **Given:** {GIVEN}
+	- **When:** {WHEN}
+	- **Then:** {THEN}
   - `{TEST_ID_2}` - {TEST_FILE_2}:{LINE}
-    - **Given:** {GIVEN_2}
-    - **When:** {WHEN_2}
-    - **Then:** {THEN_2}
+	- **Given:** {GIVEN_2}
+	- **When:** {WHEN_2}
+	- **Then:** {THEN_2}
 
 - **Gaps:** (if PARTIAL or UNIT-ONLY or INTEGRATION-ONLY)
   - Missing: {MISSING_SCENARIO_1}
@@ -72,13 +72,13 @@ Note: This workflow does not generate tests. If gaps exist, run `*atdd` or `*aut
 - **Coverage:** FULL ✅
 - **Tests:**
   - `1.3-E2E-001` - tests/e2e/auth.spec.ts:12
-    - **Given:** User has valid credentials
-    - **When:** User submits login form
-    - **Then:** User is redirected to dashboard
+	- **Given:** User has valid credentials
+	- **When:** User submits login form
+	- **Then:** User is redirected to dashboard
   - `1.3-UNIT-001` - tests/unit/auth-service.spec.ts:8
-    - **Given:** Valid email and password hash
-    - **When:** validateCredentials is called
-    - **Then:** Returns user object
+	- **Given:** Valid email and password hash
+	- **When:** validateCredentials is called
+	- **Then:** Returns user object
 
 ---
 
@@ -87,9 +87,9 @@ Note: This workflow does not generate tests. If gaps exist, run `*atdd` or `*aut
 - **Coverage:** PARTIAL ⚠️
 - **Tests:**
   - `1.3-E2E-003` - tests/e2e/auth.spec.ts:44
-    - **Given:** User requests password reset
-    - **When:** User clicks reset link in email
-    - **Then:** User can set new password
+	- **Given:** User requests password reset
+	- **When:** User clicks reset link in email
+	- **Then:** User can set new password
 
 - **Gaps:**
   - Missing: Email delivery validation
@@ -528,8 +528,8 @@ Top blockers requiring immediate attention:
 1. **Deploy with Enhanced Monitoring**
    - Deploy to staging with extended validation period
    - Enable enhanced logging/monitoring for known risk areas:
-     - {risk_area_1}
-     - {risk_area_2}
+	 - {risk_area_1}
+	 - {risk_area_2}
    - Set aggressive alerts for potential issues
    - Deploy to production with caution
 
@@ -613,61 +613,61 @@ Top blockers requiring immediate attention:
 traceability_and_gate:
   # Phase 1: Traceability
   traceability:
-    story_id: "{STORY_ID}"
-    date: "{DATE}"
-    coverage:
-      overall: {OVERALL_PCT}%
-      p0: {P0_PCT}%
-      p1: {P1_PCT}%
-      p2: {P2_PCT}%
-      p3: {P3_PCT}%
-    gaps:
-      critical: {CRITICAL_COUNT}
-      high: {HIGH_COUNT}
-      medium: {MEDIUM_COUNT}
-      low: {LOW_COUNT}
-    quality:
-      passing_tests: {PASSING_COUNT}
-      total_tests: {TOTAL_TESTS}
-      blocker_issues: {BLOCKER_COUNT}
-      warning_issues: {WARNING_COUNT}
-    recommendations:
-      - "{RECOMMENDATION_1}"
-      - "{RECOMMENDATION_2}"
+	story_id: "{STORY_ID}"
+	date: "{DATE}"
+	coverage:
+	  overall: {OVERALL_PCT}%
+	  p0: {P0_PCT}%
+	  p1: {P1_PCT}%
+	  p2: {P2_PCT}%
+	  p3: {P3_PCT}%
+	gaps:
+	  critical: {CRITICAL_COUNT}
+	  high: {HIGH_COUNT}
+	  medium: {MEDIUM_COUNT}
+	  low: {LOW_COUNT}
+	quality:
+	  passing_tests: {PASSING_COUNT}
+	  total_tests: {TOTAL_TESTS}
+	  blocker_issues: {BLOCKER_COUNT}
+	  warning_issues: {WARNING_COUNT}
+	recommendations:
+	  - "{RECOMMENDATION_1}"
+	  - "{RECOMMENDATION_2}"
 
   # Phase 2: Gate Decision
   gate_decision:
-    decision: "{PASS | CONCERNS | FAIL | WAIVED}"
-    gate_type: "{story | epic | release | hotfix}"
-    decision_mode: "{deterministic | manual}"
-    criteria:
-      p0_coverage: {p0_coverage}%
-      p0_pass_rate: {p0_pass_rate}%
-      p1_coverage: {p1_coverage}%
-      p1_pass_rate: {p1_pass_rate}%
-      overall_pass_rate: {overall_pass_rate}%
-      overall_coverage: {overall_coverage}%
-      security_issues: {security_issue_count}
-      critical_nfrs_fail: {critical_nfr_fail_count}
-      flaky_tests: {flaky_test_count}
-    thresholds:
-      min_p0_coverage: 100
-      min_p0_pass_rate: 100
-      min_p1_coverage: {min_p1_coverage}
-      min_p1_pass_rate: {min_p1_pass_rate}
-      min_overall_pass_rate: {min_overall_pass_rate}
-      min_coverage: {min_coverage}
-    evidence:
-      test_results: "{CI_run_id | test_report_url}"
-      traceability: "{trace_file_path}"
-      nfr_assessment: "{nfr_file_path}"
-      code_coverage: "{coverage_report_url}"
-    next_steps: "{brief_summary_of_recommendations}"
-    waiver: # Only if WAIVED
-      reason: "{business_justification}"
-      approver: "{name}, {role}"
-      expiry: "{YYYY-MM-DD}"
-      remediation_due: "{YYYY-MM-DD}"
+	decision: "{PASS | CONCERNS | FAIL | WAIVED}"
+	gate_type: "{story | epic | release | hotfix}"
+	decision_mode: "{deterministic | manual}"
+	criteria:
+	  p0_coverage: {p0_coverage}%
+	  p0_pass_rate: {p0_pass_rate}%
+	  p1_coverage: {p1_coverage}%
+	  p1_pass_rate: {p1_pass_rate}%
+	  overall_pass_rate: {overall_pass_rate}%
+	  overall_coverage: {overall_coverage}%
+	  security_issues: {security_issue_count}
+	  critical_nfrs_fail: {critical_nfr_fail_count}
+	  flaky_tests: {flaky_test_count}
+	thresholds:
+	  min_p0_coverage: 100
+	  min_p0_pass_rate: 100
+	  min_p1_coverage: {min_p1_coverage}
+	  min_p1_pass_rate: {min_p1_pass_rate}
+	  min_overall_pass_rate: {min_overall_pass_rate}
+	  min_coverage: {min_coverage}
+	evidence:
+	  test_results: "{CI_run_id | test_report_url}"
+	  traceability: "{trace_file_path}"
+	  nfr_assessment: "{nfr_file_path}"
+	  code_coverage: "{coverage_report_url}"
+	next_steps: "{brief_summary_of_recommendations}"
+	waiver: # Only if WAIVED
+	  reason: "{business_justification}"
+	  approver: "{name}, {role}"
+	  expiry: "{YYYY-MM-DD}"
+	  remediation_due: "{YYYY-MM-DD}"
 ```
 
 ---
