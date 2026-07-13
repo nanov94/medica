@@ -98,37 +98,37 @@ Unless the user explicitly asked to skip it (e.g. `skills only` / `--no-tool`), 
 
    - **Renamed from bmad-auto** (`uv tool list` shows `bmad-auto`, not `bmad-loop`): uv can't rename a package in place, so `uv tool upgrade` won't move you across the rename. Record `bmad-auto --version` first (for the delta), then uninstall the old tool and install the new one fresh:
 
-     ```bash
-     uv tool uninstall bmad-auto
-     uv tool install "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git"
-     ```
+	 ```bash
+	 uv tool uninstall bmad-auto
+	 uv tool install "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git"
+	 ```
 
-     After this the machine is on `bmad-loop`; later runs follow the plain upgrade path below.
+	 After this the machine is on `bmad-loop`; later runs follow the plain upgrade path below.
 
    - **Fresh install** (no uv-managed `bmad-loop`):
 
-     ```bash
-     uv tool install "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git"
-     ```
+	 ```bash
+	 uv tool install "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git"
+	 ```
 
-     Pin a release tag for reproducibility by appending `@v<X.Y.Z>` to the Git URL.
+	 Pin a release tag for reproducibility by appending `@v<X.Y.Z>` to the Git URL.
 
    - **Upgrade** (uv already manages `bmad-loop`, per the "On Activation" decision):
 
-     1. Record the current version first so you can report the delta: `bmad-loop --version`.
-     2. Default — follow `main` (or the currently pinned tag):
+	 1. Record the current version first so you can report the delta: `bmad-loop --version`.
+	 2. Default — follow `main` (or the currently pinned tag):
 
-        ```bash
-        uv tool upgrade bmad-loop --reinstall
-        ```
+		```bash
+		uv tool upgrade bmad-loop --reinstall
+		```
 
-        The `--reinstall` is **required** for a Git source: a plain `uv tool upgrade` reuses the cached commit and won't pull new code. Then **offer to pin a release tag** for reproducibility — if the user wants a specific version, move to it with:
+		The `--reinstall` is **required** for a Git source: a plain `uv tool upgrade` reuses the cached commit and won't pull new code. Then **offer to pin a release tag** for reproducibility — if the user wants a specific version, move to it with:
 
-        ```bash
-        uv tool install --force "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git@v<X.Y.Z>"
-        ```
+		```bash
+		uv tool install --force "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git@v<X.Y.Z>"
+		```
 
-     3. Re-run `bmad-loop --version` and note the before → after for the confirmation step.
+	 3. Re-run `bmad-loop --version` and note the before → after for the confirmation step.
 
 3. **Bootstrap the project** — install the coding-CLI hooks, the bundled `bmad-loop-*` skills, the `.bmad-loop/policy.toml` template, and the gitignore entry (idempotent).
 

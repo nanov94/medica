@@ -1,7 +1,7 @@
-    # Workflow Plan: testarch-automate
+	# Workflow Plan: testarch-automate
 
-    ## Create Mode (steps-c)
-    - step-01-preflight-and-context.md
+	## Create Mode (steps-c)
+	- step-01-preflight-and-context.md
 
 - step-02-identify-targets.md
 - step-03-generate-tests.md

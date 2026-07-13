@@ -48,19 +48,19 @@ test('user can view dashboard data', async ({ page }) => {
 // Cypress equivalent
 describe('Dashboard', () => {
   it('should display users', () => {
-    // Step 1: Register interception FIRST
-    cy.intercept('GET', '**/api/users').as('getUsers');
+	// Step 1: Register interception FIRST
+	cy.intercept('GET', '**/api/users').as('getUsers');
 
-    // Step 2: THEN trigger
-    cy.visit('/dashboard');
+	// Step 2: THEN trigger
+	cy.visit('/dashboard');
 
-    // Step 3: THEN await
-    cy.wait('@getUsers').then((interception) => {
-      // Step 4: Assert on structured data
-      expect(interception.response.statusCode).to.equal(200);
-      expect(interception.response.body).to.have.length(10);
-      cy.contains(interception.response.body[0].name).should('be.visible');
-    });
+	// Step 3: THEN await
+	cy.wait('@getUsers').then((interception) => {
+	  // Step 4: Assert on structured data
+	  expect(interception.response.statusCode).to.equal(200);
+	  expect(interception.response.body).to.have.length(10);
+	  cy.contains(interception.response.body[0].name).should('be.visible');
+	});
   });
 });
 
@@ -90,10 +90,10 @@ test('flaky test example', async ({ page }) => {
 // playwright.config.ts - Enable HAR recording
 export default defineConfig({
   use: {
-    // Record HAR on first run
-    recordHar: { path: './hars/', mode: 'minimal' },
-    // Or replay HAR in tests
-    // serviceWorkers: 'block',
+	// Record HAR on first run
+	recordHar: { path: './hars/', mode: 'minimal' },
+	// Or replay HAR in tests
+	// serviceWorkers: 'block',
   },
 });
 
@@ -101,8 +101,8 @@ export default defineConfig({
 test('capture network for order flow', async ({ page, context }) => {
   // Start recording
   await context.routeFromHAR('./hars/order-flow.har', {
-    url: '**/api/**',
-    update: true, // Update HAR with new requests
+	url: '**/api/**',
+	update: true, // Update HAR with new requests
   });
 
   await page.goto('/checkout');
@@ -117,8 +117,8 @@ test('capture network for order flow', async ({ page, context }) => {
 test('replay order flow from HAR', async ({ page, context }) => {
   // Replay captured HAR
   await context.routeFromHAR('./hars/order-flow.har', {
-    url: '**/api/**',
-    update: false, // Read-only mode
+	url: '**/api/**',
+	update: false, // Read-only mode
   });
 
   // Test runs with exact recorded responses - fully deterministic
@@ -132,15 +132,15 @@ test('replay order flow from HAR', async ({ page, context }) => {
 test('mock order response based on HAR', async ({ page }) => {
   // After analyzing HAR, create focused mock
   await page.route('**/api/orders', (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({
-        orderId: '12345',
-        status: 'confirmed',
-        total: 99.99,
-      }),
-    }),
+	route.fulfill({
+	  status: 200,
+	  contentType: 'application/json',
+	  body: JSON.stringify({
+		orderId: '12345',
+		status: 'confirmed',
+		total: 99.99,
+	  }),
+	}),
   );
 
   await page.goto('/checkout');
@@ -166,11 +166,11 @@ test('mock order response based on HAR', async ({ page }) => {
 // Test happy path
 test('order succeeds with valid data', async ({ page }) => {
   await page.route('**/api/orders', (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({ orderId: '123', status: 'confirmed' }),
-    }),
+	route.fulfill({
+	  status: 200,
+	  contentType: 'application/json',
+	  body: JSON.stringify({ orderId: '123', status: 'confirmed' }),
+	}),
   );
 
   await page.goto('/checkout');
@@ -183,16 +183,16 @@ test('order fails with server error', async ({ page }) => {
   // Listen for console errors (app should log gracefully)
   const consoleErrors: string[] = [];
   page.on('console', (msg) => {
-    if (msg.type() === 'error') consoleErrors.push(msg.text());
+	if (msg.type() === 'error') consoleErrors.push(msg.text());
   });
 
   // Stub 500 error
   await page.route('**/api/orders', (route) =>
-    route.fulfill({
-      status: 500,
-      contentType: 'application/json',
-      body: JSON.stringify({ error: 'Internal Server Error' }),
-    }),
+	route.fulfill({
+	  status: 500,
+	  contentType: 'application/json',
+	  body: JSON.stringify({ error: 'Internal Server Error' }),
+	}),
   );
 
   await page.goto('/checkout');
@@ -210,8 +210,8 @@ test('order fails with server error', async ({ page }) => {
 test('order times out after 10 seconds', async ({ page }) => {
   // Stub delayed response (never resolves within timeout)
   await page.route(
-    '**/api/orders',
-    (route) => new Promise(() => {}), // Never resolves - simulates timeout
+	'**/api/orders',
+	(route) => new Promise(() => {}), // Never resolves - simulates timeout
   );
 
   await page.goto('/checkout');
@@ -224,12 +224,12 @@ test('order times out after 10 seconds', async ({ page }) => {
 // Test partial data response
 test('order handles missing optional fields', async ({ page }) => {
   await page.route('**/api/orders', (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      // Missing optional fields like 'trackingNumber', 'estimatedDelivery'
-      body: JSON.stringify({ orderId: '123', status: 'confirmed' }),
-    }),
+	route.fulfill({
+	  status: 200,
+	  contentType: 'application/json',
+	  // Missing optional fields like 'trackingNumber', 'estimatedDelivery'
+	  body: JSON.stringify({ orderId: '123', status: 'confirmed' }),
+	}),
   );
 
   await page.goto('/checkout');
@@ -243,25 +243,25 @@ test('order handles missing optional fields', async ({ page }) => {
 // Cypress equivalents
 describe('Order Edge Cases', () => {
   it('should handle 500 error', () => {
-    cy.intercept('POST', '**/api/orders', {
-      statusCode: 500,
-      body: { error: 'Internal Server Error' },
-    }).as('orderFailed');
+	cy.intercept('POST', '**/api/orders', {
+	  statusCode: 500,
+	  body: { error: 'Internal Server Error' },
+	}).as('orderFailed');
 
-    cy.visit('/checkout');
-    cy.get('[data-testid="submit-order"]').click();
-    cy.wait('@orderFailed');
-    cy.contains('Something went wrong').should('be.visible');
+	cy.visit('/checkout');
+	cy.get('[data-testid="submit-order"]').click();
+	cy.wait('@orderFailed');
+	cy.contains('Something went wrong').should('be.visible');
   });
 
   it('should handle timeout', () => {
-    cy.intercept('POST', '**/api/orders', (req) => {
-      req.reply({ delay: 20000 }); // Delay beyond app timeout
-    }).as('orderTimeout');
+	cy.intercept('POST', '**/api/orders', (req) => {
+	  req.reply({ delay: 20000 }); // Delay beyond app timeout
+	}).as('orderTimeout');
 
-    cy.visit('/checkout');
-    cy.get('[data-testid="submit-order"]').click();
-    cy.contains('Request timed out', { timeout: 15000 }).should('be.visible');
+	cy.visit('/checkout');
+	cy.get('[data-testid="submit-order"]').click();
+	cy.contains('Request timed out', { timeout: 15000 }).should('be.visible');
   });
 });
 ```
@@ -320,7 +320,7 @@ test('wait for loading indicator', async ({ page }) => {
 test('wait for custom ready event', async ({ page }) => {
   let appReady = false;
   page.on('console', (msg) => {
-    if (msg.text() === 'App ready') appReady = true;
+	if (msg.text() === 'App ready') appReady = true;
   });
 
   await page.goto('/dashboard');
@@ -341,23 +341,23 @@ test('flaky hard wait example', async ({ page }) => {
 // Cypress equivalents
 describe('Deterministic Waiting', () => {
   it('should wait for response', () => {
-    cy.intercept('GET', '**/api/users').as('getUsers');
-    cy.visit('/dashboard');
-    cy.wait('@getUsers').its('response.statusCode').should('eq', 200);
-    cy.contains('Dashboard').should('be.visible');
+	cy.intercept('GET', '**/api/users').as('getUsers');
+	cy.visit('/dashboard');
+	cy.wait('@getUsers').its('response.statusCode').should('eq', 200);
+	cy.contains('Dashboard').should('be.visible');
   });
 
   it('should wait for spinner to disappear', () => {
-    cy.visit('/dashboard');
-    cy.get('[data-testid="loading-spinner"]').should('not.exist');
-    cy.contains('Dashboard').should('be.visible');
+	cy.visit('/dashboard');
+	cy.get('[data-testid="loading-spinner"]').should('not.exist');
+	cy.contains('Dashboard').should('be.visible');
   });
 
   // ❌ BAD: Hard wait
   it('flaky hard wait', () => {
-    cy.visit('/dashboard');
-    cy.wait(3000); // NEVER DO THIS
-    cy.contains('Dashboard').should('be.visible');
+	cy.visit('/dashboard');
+	cy.wait(3000); // NEVER DO THIS
+	cy.contains('Dashboard').should('be.visible');
   });
 });
 ```
@@ -381,10 +381,10 @@ test('flaky test - navigate then mock', async ({ page }) => {
 
   // Mock registered too late - request already sent
   await page.route('**/api/users', (route) =>
-    route.fulfill({
-      status: 200,
-      body: JSON.stringify([{ id: 1, name: 'Test User' }]),
-    }),
+	route.fulfill({
+	  status: 200,
+	  body: JSON.stringify([{ id: 1, name: 'Test User' }]),
+	}),
   );
 
   // Test randomly passes/fails depending on timing
@@ -424,11 +424,11 @@ test('flaky test - hard wait', async ({ page }) => {
 test('deterministic test', async ({ page }) => {
   // Step 1: Register mock FIRST
   await page.route('**/api/users', (route) =>
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify([{ id: 1, name: 'Test User' }]),
-    }),
+	route.fulfill({
+	  status: 200,
+	  contentType: 'application/json',
+	  body: JSON.stringify([{ id: 1, name: 'Test User' }]),
+	}),
   );
 
   // Step 2: Store response promise BEFORE trigger

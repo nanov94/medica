@@ -106,14 +106,14 @@ export function generateRiskMatrix(): string {
 
   const impactLabels = ['Critical (3)', 'Degraded (2)', 'Minor (1)'];
   for (let impact = 3; impact >= 1; impact--) {
-    const row = [impactLabels[3 - impact]];
-    for (let probability = 1; probability <= 3; probability++) {
-      const score = calculateRiskScore(probability as Probability, impact as Impact);
-      const action = classifyRiskAction(score);
-      const emoji = action === 'BLOCK' ? '🔴' : action === 'MITIGATE' ? '🟠' : action === 'MONITOR' ? '🟡' : '🟢';
-      row.push(`${emoji} ${score}`);
-    }
-    matrix.push(row);
+	const row = [impactLabels[3 - impact]];
+	for (let probability = 1; probability <= 3; probability++) {
+	  const score = calculateRiskScore(probability as Probability, impact as Impact);
+	  const action = classifyRiskAction(score);
+	  const emoji = action === 'BLOCK' ? '🔴' : action === 'MITIGATE' ? '🟠' : action === 'MONITOR' ? '🟡' : '🟢';
+	  row.push(`${emoji} ${score}`);
+	}
+	matrix.push(row);
   }
 
   return matrix.map((row) => `| ${row.join(' | ')} |`).join('\n');
@@ -155,9 +155,9 @@ export type TestScenario = {
  */
 export function assessTestScenarios(scenarios: Omit<TestScenario, 'risk' | 'priority'>[]): TestScenario[] {
   return scenarios.map((scenario) => {
-    // Auto-assign priority based on risk score
-    const priority = mapRiskToPriority(scenario.risk.score);
-    return { ...scenario, priority };
+	// Auto-assign priority based on risk score
+	const priority = mapRiskToPriority(scenario.risk.score);
+	return { ...scenario, priority };
   });
 }
 
@@ -180,52 +180,52 @@ function mapRiskToPriority(score: number): 'P0' | 'P1' | 'P2' | 'P3' {
  */
 export const paymentScenarios: Array<Omit<TestScenario, 'priority'>> = [
   {
-    id: 'PAY-001',
-    title: 'Valid credit card payment completes successfully',
-    feature: 'Checkout',
-    risk: assessRisk({
-      probability: 2, // Possible (standard Stripe integration)
-      impact: 3, // Critical (revenue loss if broken)
-      reasoning: 'Core revenue flow, but Stripe is well-tested',
-    }),
-    testLevel: 'E2E',
-    owner: 'qa-team',
+	id: 'PAY-001',
+	title: 'Valid credit card payment completes successfully',
+	feature: 'Checkout',
+	risk: assessRisk({
+	  probability: 2, // Possible (standard Stripe integration)
+	  impact: 3, // Critical (revenue loss if broken)
+	  reasoning: 'Core revenue flow, but Stripe is well-tested',
+	}),
+	testLevel: 'E2E',
+	owner: 'qa-team',
   },
   {
-    id: 'PAY-002',
-    title: 'Expired credit card shows user-friendly error',
-    feature: 'Checkout',
-    risk: assessRisk({
-      probability: 3, // Likely (edge case handling often buggy)
-      impact: 2, // Degraded (users see error, but can retry)
-      reasoning: 'Error handling logic is custom and complex',
-    }),
-    testLevel: 'E2E',
-    owner: 'qa-team',
+	id: 'PAY-002',
+	title: 'Expired credit card shows user-friendly error',
+	feature: 'Checkout',
+	risk: assessRisk({
+	  probability: 3, // Likely (edge case handling often buggy)
+	  impact: 2, // Degraded (users see error, but can retry)
+	  reasoning: 'Error handling logic is custom and complex',
+	}),
+	testLevel: 'E2E',
+	owner: 'qa-team',
   },
   {
-    id: 'PAY-003',
-    title: 'Payment confirmation email formatting is correct',
-    feature: 'Email',
-    risk: assessRisk({
-      probability: 2, // Possible (template changes occasionally break)
-      impact: 1, // Minor (cosmetic issue, email still sent)
-      reasoning: 'Non-blocking, users get email regardless',
-    }),
-    testLevel: 'Unit',
-    owner: 'dev-team',
+	id: 'PAY-003',
+	title: 'Payment confirmation email formatting is correct',
+	feature: 'Email',
+	risk: assessRisk({
+	  probability: 2, // Possible (template changes occasionally break)
+	  impact: 1, // Minor (cosmetic issue, email still sent)
+	  reasoning: 'Non-blocking, users get email regardless',
+	}),
+	testLevel: 'Unit',
+	owner: 'dev-team',
   },
   {
-    id: 'PAY-004',
-    title: 'Payment fails gracefully when Stripe is down',
-    feature: 'Checkout',
-    risk: assessRisk({
-      probability: 1, // Unlikely (Stripe has 99.99% uptime)
-      impact: 3, // Critical (complete checkout failure)
-      reasoning: 'Rare but catastrophic, requires retry mechanism',
-    }),
-    testLevel: 'API',
-    owner: 'qa-team',
+	id: 'PAY-004',
+	title: 'Payment fails gracefully when Stripe is down',
+	feature: 'Checkout',
+	risk: assessRisk({
+	  probability: 1, // Unlikely (Stripe has 99.99% uptime)
+	  impact: 3, // Critical (complete checkout failure)
+	  reasoning: 'Rare but catastrophic, requires retry mechanism',
+	}),
+	testLevel: 'API',
+	owner: 'qa-team',
   },
 ];
 
@@ -234,19 +234,19 @@ export const paymentScenarios: Array<Omit<TestScenario, 'priority'>> = [
  */
 export function generateRiskReport(scenarios: TestScenario[]): string {
   const priorityCounts = scenarios.reduce(
-    (acc, s) => {
-      acc[s.priority] = (acc[s.priority] || 0) + 1;
-      return acc;
-    },
-    {} as Record<string, number>,
+	(acc, s) => {
+	  acc[s.priority] = (acc[s.priority] || 0) + 1;
+	  return acc;
+	},
+	{} as Record<string, number>,
   );
 
   const actionCounts = scenarios.reduce(
-    (acc, s) => {
-      acc[s.risk.action] = (acc[s.risk.action] || 0) + 1;
-      return acc;
-    },
-    {} as Record<string, number>,
+	(acc, s) => {
+	  acc[s.risk.action] = (acc[s.risk.action] || 0) + 1;
+	  return acc;
+	},
+	{} as Record<string, number>,
   );
 
   return `
@@ -320,114 +320,114 @@ export class RiskTracker {
    * Add new risk to tracker
    */
   addRisk(params: {
-    id: string;
-    title: string;
-    feature: string;
-    probability: Probability;
-    impact: Impact;
-    reasoning: string;
-    changedBy: string;
+	id: string;
+	title: string;
+	feature: string;
+	probability: Probability;
+	impact: Impact;
+	reasoning: string;
+	changedBy: string;
   }): TrackedRisk {
-    const { id, title, feature, probability, impact, reasoning, changedBy } = params;
+	const { id, title, feature, probability, impact, reasoning, changedBy } = params;
 
-    const assessment = assessRisk({ probability, impact, reasoning });
+	const assessment = assessRisk({ probability, impact, reasoning });
 
-    const risk: TrackedRisk = {
-      id,
-      title,
-      feature,
-      currentRisk: assessment,
-      history: [
-        {
-          timestamp: new Date(),
-          assessment,
-          changedBy,
-          reason: 'Initial assessment',
-        },
-      ],
-      mitigations: [],
-      status: 'OPEN',
-    };
+	const risk: TrackedRisk = {
+	  id,
+	  title,
+	  feature,
+	  currentRisk: assessment,
+	  history: [
+		{
+		  timestamp: new Date(),
+		  assessment,
+		  changedBy,
+		  reason: 'Initial assessment',
+		},
+	  ],
+	  mitigations: [],
+	  status: 'OPEN',
+	};
 
-    this.risks.set(id, risk);
-    return risk;
+	this.risks.set(id, risk);
+	return risk;
   }
 
   /**
    * Reassess risk (probability or impact changed)
    */
   reassessRisk(params: {
-    id: string;
-    probability?: Probability;
-    impact?: Impact;
-    reasoning: string;
-    changedBy: string;
+	id: string;
+	probability?: Probability;
+	impact?: Impact;
+	reasoning: string;
+	changedBy: string;
   }): TrackedRisk | null {
-    const { id, probability, impact, reasoning, changedBy } = params;
-    const risk = this.risks.get(id);
-    if (!risk) return null;
+	const { id, probability, impact, reasoning, changedBy } = params;
+	const risk = this.risks.get(id);
+	if (!risk) return null;
 
-    // Use existing values if not provided
-    const newProbability = probability ?? risk.currentRisk.probability;
-    const newImpact = impact ?? risk.currentRisk.impact;
+	// Use existing values if not provided
+	const newProbability = probability ?? risk.currentRisk.probability;
+	const newImpact = impact ?? risk.currentRisk.impact;
 
-    const newAssessment = assessRisk({
-      probability: newProbability,
-      impact: newImpact,
-      reasoning,
-    });
+	const newAssessment = assessRisk({
+	  probability: newProbability,
+	  impact: newImpact,
+	  reasoning,
+	});
 
-    risk.currentRisk = newAssessment;
-    risk.history.push({
-      timestamp: new Date(),
-      assessment: newAssessment,
-      changedBy,
-      reason: reasoning,
-    });
+	risk.currentRisk = newAssessment;
+	risk.history.push({
+	  timestamp: new Date(),
+	  assessment: newAssessment,
+	  changedBy,
+	  reason: reasoning,
+	});
 
-    this.risks.set(id, risk);
-    return risk;
+	this.risks.set(id, risk);
+	return risk;
   }
 
   /**
    * Mark risk as mitigated (probability reduced)
    */
   mitigateRisk(params: { id: string; newProbability: Probability; mitigation: string; changedBy: string }): TrackedRisk | null {
-    const { id, newProbability, mitigation, changedBy } = params;
-    const risk = this.reassessRisk({
-      id,
-      probability: newProbability,
-      reasoning: `Mitigation implemented: ${mitigation}`,
-      changedBy,
-    });
+	const { id, newProbability, mitigation, changedBy } = params;
+	const risk = this.reassessRisk({
+	  id,
+	  probability: newProbability,
+	  reasoning: `Mitigation implemented: ${mitigation}`,
+	  changedBy,
+	});
 
-    if (risk) {
-      risk.mitigations.push(mitigation);
-      if (risk.currentRisk.action === 'DOCUMENT' || risk.currentRisk.action === 'MONITOR') {
-        risk.status = 'MITIGATED';
-      }
-    }
+	if (risk) {
+	  risk.mitigations.push(mitigation);
+	  if (risk.currentRisk.action === 'DOCUMENT' || risk.currentRisk.action === 'MONITOR') {
+		risk.status = 'MITIGATED';
+	  }
+	}
 
-    return risk;
+	return risk;
   }
 
   /**
    * Get risks requiring action (MITIGATE or BLOCK)
    */
   getRisksRequiringAction(): TrackedRisk[] {
-    return Array.from(this.risks.values()).filter(
-      (r) => r.status === 'OPEN' && (r.currentRisk.action === 'MITIGATE' || r.currentRisk.action === 'BLOCK'),
-    );
+	return Array.from(this.risks.values()).filter(
+	  (r) => r.status === 'OPEN' && (r.currentRisk.action === 'MITIGATE' || r.currentRisk.action === 'BLOCK'),
+	);
   }
 
   /**
    * Generate risk trend report (show changes over time)
    */
   generateTrendReport(riskId: string): string | null {
-    const risk = this.risks.get(riskId);
-    if (!risk) return null;
+	const risk = this.risks.get(riskId);
+	if (!risk) return null;
 
-    return `
+	return `
 # Risk Trend Report: ${risk.id}
 
 **Title**: ${risk.title}
@@ -498,11 +498,11 @@ export function evaluateGateFromRisks(risks: TrackedRisk[]): GateResult {
   let decision: GateDecision;
 
   if (blockers.length > 0) {
-    decision = 'FAIL';
+	decision = 'FAIL';
   } else if (concerns.length > 0) {
-    decision = 'CONCERNS';
+	decision = 'CONCERNS';
   } else {
-    decision = 'PASS';
+	decision = 'PASS';
   }
 
   const summary = generateGateSummary({ decision, blockers, concerns, monitored, documented });
@@ -519,40 +519,40 @@ function generateGateSummary(result: Omit<GateResult, 'summary'>): string {
   const lines: string[] = [`## Gate Decision: ${decision}`];
 
   if (decision === 'FAIL') {
-    lines.push(`\n**Blockers** (${blockers.length}): Automatic FAIL until resolved or waived`);
-    blockers.forEach((r) => {
-      lines.push(`- **${r.id}**: ${r.title} (Score: ${r.currentRisk.score})`);
-      lines.push(`  - Probability: ${r.currentRisk.probability}, Impact: ${r.currentRisk.impact}`);
-      lines.push(`  - Reasoning: ${r.currentRisk.reasoning}`);
-    });
+	lines.push(`\n**Blockers** (${blockers.length}): Automatic FAIL until resolved or waived`);
+	blockers.forEach((r) => {
+	  lines.push(`- **${r.id}**: ${r.title} (Score: ${r.currentRisk.score})`);
+	  lines.push(`  - Probability: ${r.currentRisk.probability}, Impact: ${r.currentRisk.impact}`);
+	  lines.push(`  - Reasoning: ${r.currentRisk.reasoning}`);
+	});
   }
 
   if (concerns.length > 0) {
-    lines.push(`\n**Concerns** (${concerns.length}): Address before release`);
-    concerns.forEach((r) => {
-      lines.push(`- **${r.id}**: ${r.title} (Score: ${r.currentRisk.score})`);
-      lines.push(`  - Mitigations: ${r.mitigations.join(', ') || 'None'}`);
-    });
+	lines.push(`\n**Concerns** (${concerns.length}): Address before release`);
+	concerns.forEach((r) => {
+	  lines.push(`- **${r.id}**: ${r.title} (Score: ${r.currentRisk.score})`);
+	  lines.push(`  - Mitigations: ${r.mitigations.join(', ') || 'None'}`);
+	});
   }
 
   if (monitored.length > 0) {
-    lines.push(`\n**Monitored** (${monitored.length}): Watch closely`);
-    monitored.forEach((r) => lines.push(`- **${r.id}**: ${r.title} (Score: ${r.currentRisk.score})`));
+	lines.push(`\n**Monitored** (${monitored.length}): Watch closely`);
+	monitored.forEach((r) => lines.push(`- **${r.id}**: ${r.title} (Score: ${r.currentRisk.score})`));
   }
 
   if (documented.length > 0) {
-    lines.push(`\n**Documented** (${documented.length}): Awareness only`);
+	lines.push(`\n**Documented** (${documented.length}): Awareness only`);
   }
 
   lines.push(`\n---\n`);
   lines.push(`**Next Steps**:`);
   if (decision === 'FAIL') {
-    lines.push(`- Resolve blockers or request formal waiver`);
+	lines.push(`- Resolve blockers or request formal waiver`);
   } else if (decision === 'CONCERNS') {
-    lines.push(`- Implement mitigations for high-risk scenarios (score 6-8)`);
-    lines.push(`- Re-run gate after mitigations`);
+	lines.push(`- Implement mitigations for high-risk scenarios (score 6-8)`);
+	lines.push(`- Re-run gate after mitigations`);
   } else {
-    lines.push(`- Proceed with release`);
+	lines.push(`- Proceed with release`);
   }
 
   return lines.join('\n');

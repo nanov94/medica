@@ -52,14 +52,14 @@ import { API_BASE_URL, REQUEST_TIMEOUT } from './constants.js';
 
 function createAxiosInstanceWithContext(context: ApiContext): AxiosInstance {
   return axios.create({
-    baseURL: context.baseUrl ?? API_BASE_URL,
-    timeout: REQUEST_TIMEOUT,
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/json',
-      Authorization: `Bearer ${context.jwtToken}`,
-      ...(context.correlationId && { 'X-Request-Id': context.correlationId }),
-    },
+	baseURL: context.baseUrl ?? API_BASE_URL,
+	timeout: REQUEST_TIMEOUT,
+	headers: {
+	  'Content-Type': 'application/json',
+	  Accept: 'application/json',
+	  Authorization: `Bearer ${context.jwtToken}`,
+	  ...(context.correlationId && { 'X-Request-Id': context.correlationId }),
+	},
   });
 }
 ```
@@ -83,9 +83,9 @@ import type { ApiContext } from '../../src/types.js';
 
 export function createTestContext(mockServerUrl: string): ApiContext {
   return {
-    jwtToken: 'test-jwt-token',
-    customerId: 1,
-    baseUrl: `${mockServerUrl}/api/v2`,
+	jwtToken: 'test-jwt-token',
+	customerId: 1,
+	baseUrl: `${mockServerUrl}/api/v2`,
   };
 }
 ```
@@ -106,13 +106,13 @@ export function createTestContext(mockServerUrl: string): ApiContext {
 ```typescript
 .executeTest(async (mockServer: V3MockServer) => {
   const response = await fetch(
-    `${mockServer.url}/api/v2/common/fields?ruleType=!&ignoreFeatureFlags=true`,
-    {
-      headers: {
-        Authorization: "Bearer test-jwt-token",
-        "Content-Type": "application/json",
-      },
-    },
+	`${mockServer.url}/api/v2/common/fields?ruleType=!&ignoreFeatureFlags=true`,
+	{
+	  headers: {
+		Authorization: "Bearer test-jwt-token",
+		"Content-Type": "application/json",
+	  },
+	},
   );
   expect(response.status).toBe(200);
   const body = (await response.json()) as Record<string, unknown>[];
@@ -127,13 +127,13 @@ export function createTestContext(mockServerUrl: string): ApiContext {
   const api = createApiClient(createTestContext(mockServer.url));
   const result = await api.getFilterFields();
   expect(result).toEqual(
-    expect.arrayContaining([
-      expect.objectContaining({
-        id: expect.any(String),
-        readable: expect.any(String),
-        filterType: expect.any(String),
-      }),
-    ]),
+	expect.arrayContaining([
+	  expect.objectContaining({
+		id: expect.any(String),
+		readable: expect.any(String),
+		filterType: expect.any(String),
+	  }),
+	]),
   );
 });
 ```
@@ -178,8 +178,8 @@ This was wrong but passed because raw fetch let you hand-craft any body. When sw
   method: "POST",
   path: "/api/v2/customers/activity/count",
   body: {
-    transactionId: "txn-123",
-    filters: { dateRange: "last_30_days" },
+	transactionId: "txn-123",
+	filters: { dateRange: "last_30_days" },
   },
 })
 ```
@@ -208,25 +208,25 @@ describe('Transaction Statistics - Count Endpoint', () => {
   // ... provider setup ...
 
   it('should return count statistics', async () => {
-    const statsRequest = { transactionId: 'txn-123', period: 'daily' };
+	const statsRequest = { transactionId: 'txn-123', period: 'daily' };
 
-    await provider
-      .given('transaction statistics exist')
-      .uponReceiving('a request for transaction count statistics')
-      .withRequest({
-        method: 'POST',
-        path: '/api/v2/transactions/statistics/count',
-        body: statsRequest,
-      })
-      .willRespondWith({
-        status: 200,
-        body: { count: 42, period: 'daily' },
-      })
-      .executeTest(async (mockServer: V3MockServer) => {
-        const context = createTestContext(mockServer.url);
-        const result = await makeApiRequestWithContext<CountStatistics>(context, '/transactions/statistics/count', 'POST', statsRequest);
-        expect(result.count).toBeDefined();
-      });
+	await provider
+	  .given('transaction statistics exist')
+	  .uponReceiving('a request for transaction count statistics')
+	  .withRequest({
+		method: 'POST',
+		path: '/api/v2/transactions/statistics/count',
+		body: statsRequest,
+	  })
+	  .willRespondWith({
+		status: 200,
+		body: { count: 42, period: 'daily' },
+	  })
+	  .executeTest(async (mockServer: V3MockServer) => {
+		const context = createTestContext(mockServer.url);
+		const result = await makeApiRequestWithContext<CountStatistics>(context, '/transactions/statistics/count', 'POST', statsRequest);
+		expect(result.count).toBeDefined();
+	  });
   });
 });
 ```
@@ -247,8 +247,8 @@ describe('Transaction Statistics - Count Endpoint', () => {
 const response = await fetch(`${mockServer.url}/api/v2/transactions`, {
   method: 'GET',
   headers: {
-    Authorization: 'Bearer test-jwt-token',
-    'Content-Type': 'application/json',
+	Authorization: 'Bearer test-jwt-token',
+	'Content-Type': 'application/json',
   },
 });
 expect(response.status).toBe(200);
@@ -261,7 +261,7 @@ expect(response.status).toBe(200);
 vi.mock('../../src/constants.js', async (importOriginal) => ({
   ...(await importOriginal()),
   get API_BASE_URL() {
-    return mockBaseUrl;
+	return mockBaseUrl;
   },
 }));
 ```

@@ -10,7 +10,7 @@ An adapter is a JSON file the scripts read. A working Claude Code adapter ships 
 {
   "name": "claude-code",
   "invocation": ["claude", "-p", "{prompt}", "--output-format", "stream-json",
-                 "--verbose", "--dangerously-skip-permissions"],
+				 "--verbose", "--dangerously-skip-permissions"],
   "auth_env": "ANTHROPIC_API_KEY",
   "transcript": { "format": "stdout-jsonl" },
   "skill_dir": ".claude/skills",

@@ -1,7 +1,7 @@
-    # Workflow Plan: testarch-nfr Evidence Audit
+	# Workflow Plan: testarch-nfr Evidence Audit
 
-    ## Create Mode (steps-c)
-    - step-01-load-context.md
+	## Create Mode (steps-c)
+	- step-01-load-context.md
 
 - step-02-define-thresholds.md
 - step-03-gather-evidence.md

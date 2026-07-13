@@ -68,42 +68,42 @@ from unittest.mock import MagicMock, patch
 from myapp.services.user_service import UserService
 
 class TestUserService:
-    """[P0] Unit tests for UserService"""
+	"""[P0] Unit tests for UserService"""
 
-    def test_create_user_with_valid_data(self, user_factory):
-        """Should create user when data is valid"""
-        user_data = user_factory.build()
-        result = UserService.create(user_data)
-        assert result.email == user_data["email"]
+	def test_create_user_with_valid_data(self, user_factory):
+		"""Should create user when data is valid"""
+		user_data = user_factory.build()
+		result = UserService.create(user_data)
+		assert result.email == user_data["email"]
 
-    def test_create_user_rejects_duplicate_email(self, user_factory):
-        """[P1] Should reject duplicate email"""
-        user_data = user_factory.build(email="existing@test.com")
-        with pytest.raises(DuplicateEmailError):
-            UserService.create(user_data)
+	def test_create_user_rejects_duplicate_email(self, user_factory):
+		"""[P1] Should reject duplicate email"""
+		user_data = user_factory.build(email="existing@test.com")
+		with pytest.raises(DuplicateEmailError):
+			UserService.create(user_data)
 ```
 
 **Go (go test) example:**
 
 ```go
 func TestUserService_Create(t *testing.T) {
-    tests := []struct {
-        name    string
-        input   CreateUserInput
-        wantErr bool
-    }{
-        {"valid user", validInput(), false},
-        {"duplicate email", duplicateInput(), true},
-    }
-    for _, tt := range tests {
-        t.Run(tt.name, func(t *testing.T) {
-            svc := NewUserService(mockRepo)
-            _, err := svc.Create(tt.input)
-            if (err != nil) != tt.wantErr {
-                t.Errorf("Create() error = %v, wantErr %v", err, tt.wantErr)
-            }
-        })
-    }
+	tests := []struct {
+		name    string
+		input   CreateUserInput
+		wantErr bool
+	}{
+		{"valid user", validInput(), false},
+		{"duplicate email", duplicateInput(), true},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			svc := NewUserService(mockRepo)
+			_, err := svc.Create(tt.input)
+			if (err != nil) != tt.wantErr {
+				t.Errorf("Create() error = %v, wantErr %v", err, tt.wantErr)
+			}
+		})
+	}
 }
 ```
 
@@ -154,33 +154,33 @@ Write JSON to temp file: `/tmp/tea-automate-backend-tests-{{timestamp}}.json`
 {
   "subagentType": "backend",
   "testsGenerated": [
-    {
-      "file": "tests/unit/test_user_service.py",
-      "content": "[full test file content]",
-      "description": "Unit tests for UserService",
-      "priority_coverage": {
-        "P0": 3,
-        "P1": 2,
-        "P2": 1,
-        "P3": 0
-      }
-    },
-    {
-      "file": "tests/integration/test_user_repository.py",
-      "content": "[full test file content]",
-      "description": "Integration tests for user database operations",
-      "priority_coverage": {
-        "P0": 1,
-        "P1": 2,
-        "P2": 1,
-        "P3": 0
-      }
-    }
+	{
+	  "file": "tests/unit/test_user_service.py",
+	  "content": "[full test file content]",
+	  "description": "Unit tests for UserService",
+	  "priority_coverage": {
+		"P0": 3,
+		"P1": 2,
+		"P2": 1,
+		"P3": 0
+	  }
+	},
+	{
+	  "file": "tests/integration/test_user_repository.py",
+	  "content": "[full test file content]",
+	  "description": "Integration tests for user database operations",
+	  "priority_coverage": {
+		"P0": 1,
+		"P1": 2,
+		"P2": 1,
+		"P3": 0
+	  }
+	}
   ],
   "coverageSummary": {
-    "totalTests": 15,
-    "testLevels": ["unit", "integration", "contract"],
-    "fixtureNeeds": ["databaseFixture", "userFactory", "mockHttpClient"]
+	"totalTests": 15,
+	"testLevels": ["unit", "integration", "contract"],
+	"fixtureNeeds": ["databaseFixture", "userFactory", "mockHttpClient"]
   },
   "status": "complete",
   "success": true,
@@ -197,16 +197,16 @@ Write JSON to temp file: `/tmp/tea-automate-backend-tests-{{timestamp}}.json`
   "subagentType": "backend",
   "testsGenerated": [],
   "coverageSummary": {
-    "totalTests": 0,
-    "testLevels": [],
-    "fixtureNeeds": []
+	"totalTests": 0,
+	"testLevels": [],
+	"fixtureNeeds": []
   },
   "status": "partial",
   "success": false,
   "subagent": "backend-tests",
   "error": "Error message describing what went wrong",
   "partial_output": {
-    /* any tests generated before error */
+	/* any tests generated before error */
   }
 }
 ```

@@ -22,8 +22,8 @@ const webhookProviderFixture = base.extend<{
   webhookProvider: WireMockWebhookProvider;
 }>({
   webhookProvider: async ({ request }, use) => {
-    const provider = new WireMockWebhookProvider(API_URL, request);
-    await use(provider);
+	const provider = new WireMockWebhookProvider(API_URL, request);
+	await use(provider);
   },
 });
 
@@ -53,7 +53,7 @@ const webhookProviderFixture = base.extend<{
   webhookProvider: MockServerWebhookProvider;
 }>({
   webhookProvider: async ({ request }, use) => {
-    await use(new MockServerWebhookProvider(API_URL, request));
+	await use(new MockServerWebhookProvider(API_URL, request));
   },
 });
 
@@ -72,7 +72,7 @@ const webhookProviderFixture = base.extend<{
   webhookProvider: MockoonWebhookProvider;
 }>({
   webhookProvider: async ({ request }, use) => {
-    await use(new MockoonWebhookProvider(API_URL, request));
+	await use(new MockoonWebhookProvider(API_URL, request));
   },
 });
 

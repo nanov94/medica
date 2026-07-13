@@ -125,10 +125,10 @@ export const createOrderItem = (overrides: Partial<OrderItem> = {}): OrderItem =
   const quantity = overrides.quantity || faker.number.int({ min: 1, max: 5 });
 
   return {
-    product,
-    quantity,
-    price: product.price * quantity,
-    ...overrides,
+	product,
+	quantity,
+	price: product.price * quantity,
+	...overrides,
   };
 };
 
@@ -137,13 +137,13 @@ export const createOrder = (overrides: Partial<Order> = {}): Order => {
   const total = items.reduce((sum, item) => sum + item.price, 0);
 
   return {
-    id: faker.string.uuid(),
-    user: overrides.user || createUser(),
-    items,
-    total,
-    status: 'pending',
-    createdAt: new Date(),
-    ...overrides,
+	id: faker.string.uuid(),
+	user: overrides.user || createUser(),
+	items,
+	total,
+	status: 'pending',
+	createdAt: new Date(),
+	...overrides,
   };
 };
 
@@ -155,11 +155,11 @@ test('user can view order details', async ({ page, apiRequest }) => {
 
   // Explicit relationships
   const order = createOrder({
-    user,
-    items: [
-      createOrderItem({ product: product1, quantity: 2 }), // $20
-      createOrderItem({ product: product2, quantity: 1 }), // $15
-    ],
+	user,
+	items: [
+	  createOrderItem({ product: product1, quantity: 2 }), // $20
+	  createOrderItem({ product: product2, quantity: 1 }), // $15
+	],
   });
 
   // Seed via API
@@ -199,11 +199,11 @@ export async function seedUser(request: APIRequestContext, overrides: Partial<Us
   const user = createUser(overrides);
 
   const response = await request.post('/api/users', {
-    data: user,
+	data: user,
   });
 
   if (!response.ok()) {
-    throw new Error(`Failed to seed user: ${response.status()}`);
+	throw new Error(`Failed to seed user: ${response.status()}`);
   }
 
   return user;
@@ -213,11 +213,11 @@ export async function seedProduct(request: APIRequestContext, overrides: Partial
   const product = createProduct(overrides);
 
   const response = await request.post('/api/products', {
-    data: product,
+	data: product,
   });
 
   if (!response.ok()) {
-    throw new Error(`Failed to seed product: ${response.status()}`);
+	throw new Error(`Failed to seed product: ${response.status()}`);
   }
 
   return product;
@@ -235,8 +235,8 @@ async function globalSetup(config: FullConfig) {
 
   // Seed admin user for all tests
   const admin = await seedUser(context.request, {
-    email: 'admin@example.com',
-    role: 'admin',
+	email: 'admin@example.com',
+	role: 'admin',
   });
 
   // Save auth state for reuse
@@ -252,7 +252,7 @@ export default globalSetup;
 export const seedDatabase = async (entity: string, data: unknown) => {
   // Direct database insert or API call
   if (entity === 'users') {
-    await db.users.create(data);
+	await db.users.create(data);
   }
   return null;
 };
@@ -291,8 +291,8 @@ test('user can login', async ({ page }) => {
 // fixtures/users.json
 {
   "users": [
-    { "id": 1, "email": "user1@test.com", "name": "User 1" },
-    { "id": 2, "email": "user2@test.com", "name": "User 2" }
+	{ "id": 1, "email": "user1@test.com", "name": "User 1" },
+	{ "id": 2, "email": "user2@test.com", "name": "User 2" }
   ]
 }
 
@@ -392,18 +392,18 @@ export const createAccount = (overrides: Partial<Account> = {}): Account => ({
 
 export const createProAccount = (overrides: Partial<Account> = {}): Account =>
   createAccount({
-    plan: 'pro',
-    features: ['advanced-analytics', 'priority-support'],
-    maxUsers: 10,
-    ...overrides,
+	plan: 'pro',
+	features: ['advanced-analytics', 'priority-support'],
+	maxUsers: 10,
+	...overrides,
   });
 
 export const createEnterpriseAccount = (overrides: Partial<Account> = {}): Account =>
   createAccount({
-    plan: 'enterprise',
-    features: ['advanced-analytics', 'priority-support', 'sso', 'audit-logs'],
-    maxUsers: 100,
-    ...overrides,
+	plan: 'enterprise',
+	features: ['advanced-analytics', 'priority-support', 'sso', 'audit-logs'],
+	maxUsers: 100,
+	...overrides,
   });
 
 // Usage in tests:
@@ -456,7 +456,7 @@ const createdUsers: string[] = [];
 afterEach(async ({ apiRequest }) => {
   // Clean up all users created during test
   for (const userId of createdUsers) {
-    await apiRequest({ method: 'DELETE', url: `/api/users/${userId}` });
+	await apiRequest({ method: 'DELETE', url: `/api/users/${userId}` });
   }
   createdUsers.length = 0;
 });
@@ -481,9 +481,9 @@ export const createUserWithFlags = (
 ): User & { flags: Record<string, boolean> } => ({
   ...createUser(overrides),
   flags: {
-    'new-dashboard': false,
-    'beta-features': false,
-    ...flags,
+	'new-dashboard': false,
+	'beta-features': false,
+	...flags,
   },
 });
 
@@ -491,8 +491,8 @@ export const createUserWithFlags = (
 const user = createUserWithFlags(
   { email: 'test@example.com' },
   {
-    'new-dashboard': true,
-    'beta-features': true,
+	'new-dashboard': true,
+	'beta-features': true,
   },
 );
 ```

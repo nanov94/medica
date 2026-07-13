@@ -66,9 +66,9 @@ import { apiRequest } from '@seontechnologies/playwright-utils';
 
 test('direct usage', async ({ request }) => {
   const { status, body } = await apiRequest({
-    request, // Must pass request context
-    method: 'GET',
-    path: '/api/users',
+	request, // Must pass request context
+	method: 'GET',
+	path: '/api/users',
   });
 });
 
@@ -77,9 +77,9 @@ import { test } from '@seontechnologies/playwright-utils/fixtures';
 
 test('fixture usage', async ({ apiRequest }) => {
   const { status, body } = await apiRequest({
-    // No need to pass request context
-    method: 'GET',
-    path: '/api/users',
+	// No need to pass request context
+	method: 'GET',
+	path: '/api/users',
   });
 });
 ```
@@ -141,14 +141,14 @@ test('all utilities available', async ({ apiRequest, authToken, recurse, log }) 
   await log.step('Making authenticated API request');
 
   const { body } = await apiRequest({
-    method: 'GET',
-    path: '/api/protected',
-    headers: { Authorization: `Bearer ${authToken}` },
+	method: 'GET',
+	path: '/api/protected',
+	headers: { Authorization: `Bearer ${authToken}` },
   });
 
   await recurse(
-    () => apiRequest({ method: 'GET', path: `/status/${body.id}` }),
-    (res) => res.body.ready === true,
+	() => apiRequest({ method: 'GET', path: `/status/${body.id}` }),
+	(res) => res.body.ready === true,
   );
 });
 ```
@@ -183,8 +183,8 @@ import { test } from '@seontechnologies/playwright-utils/api-request/fixtures';
 
 test('API test', async ({ apiRequest }) => {
   const { status, body } = await apiRequest({
-    method: 'GET',
-    path: '/api/users',
+	method: 'GET',
+	path: '/api/users',
   });
 
   expect(status).toBe(200);
@@ -198,7 +198,7 @@ import { test } from '@seontechnologies/playwright-utils/fixtures';
 
 test('UI with network control', async ({ page, interceptNetworkCall }) => {
   const usersCall = interceptNetworkCall({
-    url: '**/api/users',
+	url: '**/api/users',
   });
 
   await page.goto('/dashboard');

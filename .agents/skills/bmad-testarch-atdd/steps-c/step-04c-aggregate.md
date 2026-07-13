@@ -79,17 +79,17 @@ const e2eTestsOutput = JSON.parse(fs.readFileSync(e2eTestsPath, 'utf8'));
 apiTestsOutput.tests.forEach((test) => {
   // Verify test.skip() is present
   if (!test.content.includes('test.skip(')) {
-    throw new Error(`ATDD ERROR: ${test.file} missing test.skip() - tests MUST be skipped in red phase!`);
+	throw new Error(`ATDD ERROR: ${test.file} missing test.skip() - tests MUST be skipped in red phase!`);
   }
 
   // Verify not placeholder assertions
   if (test.content.includes('expect(true).toBe(true)')) {
-    throw new Error(`ATDD ERROR: ${test.file} has placeholder assertions - must assert EXPECTED behavior!`);
+	throw new Error(`ATDD ERROR: ${test.file} has placeholder assertions - must assert EXPECTED behavior!`);
   }
 
   // Verify expected_to_fail flag
   if (!test.expected_to_fail) {
-    throw new Error(`ATDD ERROR: ${test.file} not marked as expected_to_fail!`);
+	throw new Error(`ATDD ERROR: ${test.file} not marked as expected_to_fail!`);
   }
 });
 ```
@@ -100,15 +100,15 @@ apiTestsOutput.tests.forEach((test) => {
 e2eTestsOutput.tests.forEach((test) => {
   // Same validation as API tests
   if (!test.content.includes('test.skip(')) {
-    throw new Error(`ATDD ERROR: ${test.file} missing test.skip() - tests MUST be skipped in red phase!`);
+	throw new Error(`ATDD ERROR: ${test.file} missing test.skip() - tests MUST be skipped in red phase!`);
   }
 
   if (test.content.includes('expect(true).toBe(true)')) {
-    throw new Error(`ATDD ERROR: ${test.file} has placeholder assertions!`);
+	throw new Error(`ATDD ERROR: ${test.file} has placeholder assertions!`);
   }
 
   if (!test.expected_to_fail) {
-    throw new Error(`ATDD ERROR: ${test.file} not marked as expected_to_fail!`);
+	throw new Error(`ATDD ERROR: ${test.file} not marked as expected_to_fail!`);
   }
 });
 ```
@@ -245,18 +245,18 @@ fs.writeFileSync(`{test_artifacts}/atdd-checklist-{story_key}.md`, checklistCont
 const resolvedMode = subagentContext?.execution?.resolvedMode; // Provided by Step 4's orchestration context
 const subagentExecutionLabel =
   resolvedMode === 'sequential'
-    ? 'SEQUENTIAL (API → E2E)'
-    : resolvedMode === 'agent-team'
-      ? 'AGENT-TEAM (API + E2E)'
-      : resolvedMode === 'subagent'
-        ? 'SUBAGENT (API + E2E)'
-        : 'PARALLEL (API + E2E)';
+	? 'SEQUENTIAL (API → E2E)'
+	: resolvedMode === 'agent-team'
+	  ? 'AGENT-TEAM (API + E2E)'
+	  : resolvedMode === 'subagent'
+		? 'SUBAGENT (API + E2E)'
+		: 'PARALLEL (API + E2E)';
 const performanceGainLabel =
   resolvedMode === 'sequential'
-    ? 'baseline (no parallel speedup)'
-    : resolvedMode === 'agent-team' || resolvedMode === 'subagent'
-      ? '~50% faster than sequential'
-      : 'mode-dependent';
+	? 'baseline (no parallel speedup)'
+	: resolvedMode === 'agent-team' || resolvedMode === 'subagent'
+	  ? '~50% faster than sequential'
+	  : 'mode-dependent';
 
 const summary = {
   tdd_phase: 'RED',
@@ -267,8 +267,8 @@ const summary = {
   expected_to_fail: true,
   fixtures_created: uniqueFixtures.length,
   acceptance_criteria_covered: [
-    ...apiTestsOutput.tests.flatMap((t) => t.acceptance_criteria_covered),
-    ...e2eTestsOutput.tests.flatMap((t) => t.acceptance_criteria_covered),
+	...apiTestsOutput.tests.flatMap((t) => t.acceptance_criteria_covered),
+	...e2eTestsOutput.tests.flatMap((t) => t.acceptance_criteria_covered),
   ],
   knowledge_fragments_used: [...apiTestsOutput.knowledge_fragments_used, ...e2eTestsOutput.knowledge_fragments_used],
   subagent_execution: subagentExecutionLabel,

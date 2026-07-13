@@ -87,52 +87,52 @@ This will read EVERY file in this area. Proceed? [y/n]
   <critical>You must read every line of every file in scope and capture a plain-language explanation (what the file does, side effects, why it matters) that future developer agents can act on. No shortcuts.</critical>
 
   <check if="target_type == folder">
-    <action>Get complete recursive file list from {{target_path}}</action>
-    <action>Filter out: node_modules/, .git/, dist/, build/, coverage/, *.min.js, *.map</action>
-    <action>For EVERY remaining file in folder:
-      - Read complete file contents (all lines)
-      - Extract all exports (functions, classes, types, interfaces, constants)
-      - Extract all imports (dependencies)
-      - Identify purpose from comments and code structure
-      - Write 1-2 sentences (minimum) in natural language describing behaviour, side effects, assumptions, and anything a developer must know before modifying the file
-      - Extract function signatures with parameter types and return types
-      - Note any TODOs, FIXMEs, or comments
-      - Identify patterns (hooks, components, services, controllers, etc.)
-      - Capture per-file contributor guidance: `contributor_note`, `risks`, `verification_steps`, `suggested_tests`
-      - Store in file_inventory
-    </action>
+	<action>Get complete recursive file list from {{target_path}}</action>
+	<action>Filter out: node_modules/, .git/, dist/, build/, coverage/, *.min.js, *.map</action>
+	<action>For EVERY remaining file in folder:
+	  - Read complete file contents (all lines)
+	  - Extract all exports (functions, classes, types, interfaces, constants)
+	  - Extract all imports (dependencies)
+	  - Identify purpose from comments and code structure
+	  - Write 1-2 sentences (minimum) in natural language describing behaviour, side effects, assumptions, and anything a developer must know before modifying the file
+	  - Extract function signatures with parameter types and return types
+	  - Note any TODOs, FIXMEs, or comments
+	  - Identify patterns (hooks, components, services, controllers, etc.)
+	  - Capture per-file contributor guidance: `contributor_note`, `risks`, `verification_steps`, `suggested_tests`
+	  - Store in file_inventory
+	</action>
   </check>
 
   <check if="target_type == file">
-    <action>Read complete file at {{target_path}}</action>
-    <action>Extract all information as above</action>
-    <action>Read all files it imports (follow import chain 1 level deep)</action>
-    <action>Find all files that import this file (dependents via grep)</action>
-    <action>Store all in file_inventory</action>
+	<action>Read complete file at {{target_path}}</action>
+	<action>Extract all information as above</action>
+	<action>Read all files it imports (follow import chain 1 level deep)</action>
+	<action>Find all files that import this file (dependents via grep)</action>
+	<action>Store all in file_inventory</action>
   </check>
 
   <check if="target_type == api_group">
-    <action>Identify all route/controller files in API group</action>
-    <action>Read all route handlers completely</action>
-    <action>Read associated middleware, controllers, services</action>
-    <action>Read data models and schemas used</action>
-    <action>Extract complete request/response schemas</action>
-    <action>Document authentication and authorization requirements</action>
-    <action>Store all in file_inventory</action>
+	<action>Identify all route/controller files in API group</action>
+	<action>Read all route handlers completely</action>
+	<action>Read associated middleware, controllers, services</action>
+	<action>Read data models and schemas used</action>
+	<action>Extract complete request/response schemas</action>
+	<action>Document authentication and authorization requirements</action>
+	<action>Store all in file_inventory</action>
   </check>
 
   <check if="target_type == feature">
-    <action>Search codebase for all files related to feature name</action>
-    <action>Include: UI components, API endpoints, models, services, tests</action>
-    <action>Read each file completely</action>
-    <action>Store all in file_inventory</action>
+	<action>Search codebase for all files related to feature name</action>
+	<action>Include: UI components, API endpoints, models, services, tests</action>
+	<action>Read each file completely</action>
+	<action>Store all in file_inventory</action>
   </check>
 
   <check if="target_type == component_group">
-    <action>Get all component files in group</action>
-    <action>Read each component completely</action>
-    <action>Extract: Props interfaces, hooks used, child components, state management</action>
-    <action>Store all in file_inventory</action>
+	<action>Get all component files in group</action>
+	<action>Read each component completely</action>
+	<action>Extract: Props interfaces, hooks used, child components, state management</action>
+	<action>Store all in file_inventory</action>
   </check>
 
 <action>For each file in file\*inventory, document: - **File Path:** Full path - **Purpose:** What this file does (1-2 sentences) - **Lines of Code:** Total LOC - **Exports:** Complete list with signatures
@@ -141,18 +141,18 @@ This will read EVERY file in this area. Proceed? [y/n]
   - Classes: `ClassName` - Description with key methods
   - Types/Interfaces: `TypeName` - Description
   - Constants: `CONSTANT_NAME: Type` - Description - **Imports/Dependencies:** What it uses and why - **Used By:** Files that import this (dependents) - **Key Implementation Details:** Important logic, algorithms, patterns - **State Management:** If applicable (Redux, Context, local state) - **Side Effects:** API calls, database queries, file I/O, external services - **Error Handling:** Try/catch blocks, error boundaries, validation - **Testing:** Associated test files and coverage - **Comments/TODOs:** Any inline documentation or planned work
-    </action>
+	</action>
 
 <template-output>comprehensive_file_inventory</template-output>
 </step>
 
 <step n="13c" goal="Analyze relationships and data flow">
   <action>Build dependency graph for scanned area:
-    - Create graph with files as nodes
-    - Add edges for import relationships
-    - Identify circular dependencies if any
-    - Find entry points (files not imported by others in scope)
-    - Find leaf nodes (files that don't import others in scope)
+	- Create graph with files as nodes
+	- Add edges for import relationships
+	- Identify circular dependencies if any
+	- Find entry points (files not imported by others in scope)
+	- Find leaf nodes (files that don't import others in scope)
   </action>
 
 <action>Trace data flow through the system: - Follow function calls and data transformations - Track API calls and their responses - Document state updates and propagation - Map database queries and mutations
@@ -168,11 +168,11 @@ This will read EVERY file in this area. Proceed? [y/n]
 
 <step n="13d" goal="Find related code and similar patterns">
   <action>Search codebase OUTSIDE scanned area for:
-    - Similar file/folder naming patterns
-    - Similar function signatures
-    - Similar component structures
-    - Similar API patterns
-    - Reusable utilities that could be used
+	- Similar file/folder naming patterns
+	- Similar function signatures
+	- Similar component structures
+	- Similar API patterns
+	- Reusable utilities that could be used
   </action>
 
 <action>Identify code reuse opportunities: - Shared utilities available - Design patterns used elsewhere - Component libraries available - Helper functions that could apply
@@ -188,9 +188,9 @@ This will read EVERY file in this area. Proceed? [y/n]
 <step n="13e" goal="Generate comprehensive deep-dive documentation">
   <action>Create documentation filename: deep-dive-{{sanitized_target_name}}.md</action>
   <action>Aggregate contributor insights across files:
-    - Combine unique risk/gotcha notes into {{risks_notes}}
-    - Combine verification steps developers should run before changes into {{verification_steps}}
-    - Combine recommended test commands into {{suggested_tests}}
+	- Combine unique risk/gotcha notes into {{risks_notes}}
+	- Combine verification steps developers should run before changes into {{verification_steps}}
+	- Combine recommended test commands into {{suggested_tests}}
   </action>
 
 <action>Load complete deep-dive template from: ../templates/deep-dive-template.md</action>
@@ -210,13 +210,13 @@ This will read EVERY file in this area. Proceed? [y/n]
 <action>Check if "Deep-Dive Documentation" section exists</action>
 
   <check if="section does not exist">
-    <action>Add new section after "Generated Documentation":
+	<action>Add new section after "Generated Documentation":
 
 ## Deep-Dive Documentation
 
 Detailed exhaustive analysis of specific areas:
 
-    </action>
+	</action>
 
   </check>
 
@@ -270,12 +270,12 @@ Your choice [1/2]:
 </ask>
 
   <action if="user selects 1">
-    <action>Clear current deep_dive_target</action>
-    <action>Go to Step 13a (select new area)</action>
+	<action>Clear current deep_dive_target</action>
+	<action>Go to Step 13a (select new area)</action>
   </action>
 
   <action if="user selects 2">
-    <action>Display final message:
+	<action>Display final message:
 
 All deep-dive documentation complete!
 

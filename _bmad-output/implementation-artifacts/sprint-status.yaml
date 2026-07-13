@@ -41,15 +41,15 @@
 # - Retrospective appends its action items to action_items; sprint-status surfaces open ones
 
 generated: 2026-07-04 20:20
-last_updated: 2026-07-04 20:20
+last_updated: 2026-07-04 20:54
 project: medica
 project_key: NOKEY
 tracking_system: file-system
 story_location: _bmad-output/implementation-artifacts
 
 development_status:
-  epic-0: backlog
-  0-1-bootstrap-monorepo-and-service-skeletons: backlog
+  epic-0: in-progress
+  0-1-bootstrap-monorepo-and-service-skeletons: done
   epic-0-retrospective: optional
 
   epic-1: backlog

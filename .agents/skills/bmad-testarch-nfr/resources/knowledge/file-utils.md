@@ -48,9 +48,9 @@ const DOWNLOAD_DIR = path.join(__dirname, '../downloads');
 
 test('should download and validate CSV', async ({ page }) => {
   const downloadPath = await handleDownload({
-    page,
-    downloadDir: DOWNLOAD_DIR,
-    trigger: () => page.getByTestId('download-button-text/csv').click(),
+	page,
+	downloadDir: DOWNLOAD_DIR,
+	trigger: () => page.getByTestId('download-button-text/csv').click(),
   });
 
   const csvResult = await readCSV({ filePath: downloadPath });
@@ -59,9 +59,9 @@ test('should download and validate CSV', async ({ page }) => {
   const { data, headers } = csvResult.content;
   expect(headers).toEqual(['ID', 'Name', 'Email']);
   expect(data[0]).toMatchObject({
-    ID: expect.any(String),
-    Name: expect.any(String),
-    Email: expect.any(String),
+	ID: expect.any(String),
+	Name: expect.any(String),
+	Email: expect.any(String),
   });
 });
 ```
@@ -84,9 +84,9 @@ import { readXLSX } from '@seontechnologies/playwright-utils/file-utils';
 
 test('should read multi-sheet XLSX', async () => {
   const downloadPath = await handleDownload({
-    page,
-    downloadDir: DOWNLOAD_DIR,
-    trigger: () => page.click('[data-testid="export-xlsx"]'),
+	page,
+	downloadDir: DOWNLOAD_DIR,
+	trigger: () => page.click('[data-testid="export-xlsx"]'),
   });
 
   const xlsxResult = await readXLSX({ filePath: downloadPath });
@@ -125,9 +125,9 @@ import { readPDF } from '@seontechnologies/playwright-utils/file-utils';
 
 test('should validate PDF report', async () => {
   const downloadPath = await handleDownload({
-    page,
-    downloadDir: DOWNLOAD_DIR,
-    trigger: () => page.getByTestId('download-button-Text-based PDF Document').click(),
+	page,
+	downloadDir: DOWNLOAD_DIR,
+	trigger: () => page.getByTestId('download-button-Text-based PDF Document').click(),
   });
 
   const pdfResult = await readPDF({ filePath: downloadPath });
@@ -179,9 +179,9 @@ import { readZIP } from '@seontechnologies/playwright-utils/file-utils';
 
 test('should validate ZIP archive', async () => {
   const downloadPath = await handleDownload({
-    page,
-    downloadDir: DOWNLOAD_DIR,
-    trigger: () => page.click('[data-testid="download-backup"]'),
+	page,
+	downloadDir: DOWNLOAD_DIR,
+	trigger: () => page.click('[data-testid="download-backup"]'),
   });
 
   const zipResult = await readZIP({ filePath: downloadPath });
@@ -193,8 +193,8 @@ test('should validate ZIP archive', async () => {
   // Extract specific file
   const targetFile = 'Case_53125_10-19-22_AM/Case_53125_10-19-22_AM_case_data.csv';
   const zipWithExtraction = await readZIP({
-    filePath: downloadPath,
-    fileToExtract: targetFile,
+	filePath: downloadPath,
+	fileToExtract: targetFile,
   });
 
   // Access extracted file buffer
@@ -221,17 +221,17 @@ test('should validate ZIP archive', async () => {
 ```typescript
 test('should download via API', async ({ page, request }) => {
   const downloadPath = await handleDownload({
-    page, // Still need page for download events
-    downloadDir: DOWNLOAD_DIR,
-    trigger: async () => {
-      const response = await request.get('/api/export/csv', {
-        headers: { Authorization: 'Bearer token' },
-      });
+	page, // Still need page for download events
+	downloadDir: DOWNLOAD_DIR,
+	trigger: async () => {
+	  const response = await request.get('/api/export/csv', {
+		headers: { Authorization: 'Bearer token' },
+	  });
 
-      if (!response.ok()) {
-        throw new Error(`Export failed: ${response.status()}`);
-      }
-    },
+	  if (!response.ok()) {
+		throw new Error(`Export failed: ${response.status()}`);
+	  }
+	},
   });
 
   const { content } = await readCSV({ filePath: downloadPath });
@@ -314,8 +314,8 @@ expect(headers).toContain('age');
 ```typescript
 {
   content: {
-    data: Array<Array<string | number>>,  // Parsed rows (excludes header row if parseHeaders: true)
-    headers: string[] | null              // Column headers (null if parseHeaders: false)
+	data: Array<Array<string | number>>,  // Parsed rows (excludes header row if parseHeaders: true)
+	headers: string[] | null              // Column headers (null if parseHeaders: false)
   }
 }
 ```
@@ -325,11 +325,11 @@ expect(headers).toContain('age');
 ```typescript
 {
   content: {
-    worksheets: Array<{
-      name: string; // Sheet name
-      rows: Array<Array<any>>; // All rows including headers
-      headers?: string[]; // First row as headers (if present)
-    }>;
+	worksheets: Array<{
+	  name: string; // Sheet name
+	  rows: Array<Array<any>>; // All rows including headers
+	  headers?: string[]; // First row as headers (if present)
+	}>;
   }
 }
 ```
@@ -352,12 +352,12 @@ expect(headers).toContain('age');
 ```typescript
 {
   content: {
-    entries: Array<{
-      name: string,                       // File/directory path within ZIP
-      size: number,                       // Uncompressed size in bytes
-      isDirectory: boolean                // True for directories
-    }>,
-    extractedFiles: Record<string, Buffer | string>  // Extracted file contents by path
+	entries: Array<{
+	  name: string,                       // File/directory path within ZIP
+	  size: number,                       // Uncompressed size in bytes
+	  isDirectory: boolean                // True for directories
+	}>,
+	extractedFiles: Record<string, Buffer | string>  // Extracted file contents by path
   }
 }
 ```
@@ -389,15 +389,15 @@ await download.saveAs(filePath);
 
 await expect
   .poll(
-    async () => {
-      try {
-        await fs.access(filePath);
-        return true;
-      } catch {
-        return false;
-      }
-    },
-    { timeout: 5000, intervals: [100, 200, 500] },
+	async () => {
+	  try {
+		await fs.access(filePath);
+		return true;
+	  } catch {
+		return false;
+	  }
+	},
+	{ timeout: 5000, intervals: [100, 200, 500] },
   )
   .toBe(true);
 

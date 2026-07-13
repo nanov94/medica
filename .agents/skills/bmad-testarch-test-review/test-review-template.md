@@ -80,7 +80,7 @@ Bonus Points:
   Network-First:         +{0|5}
   Perfect Isolation:     +{0|5}
   All Test IDs:          +{0|5}
-                         --------
+						 --------
 Total Bonus:             +{bonus_total}
 
 Final Score:             {final_score}/100

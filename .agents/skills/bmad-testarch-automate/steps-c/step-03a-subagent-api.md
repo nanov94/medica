@@ -68,22 +68,22 @@ import { test, expect } from '@playwright/test';
 
 test.describe('[Feature] API Tests', () => {
   test('[P0] should handle successful [operation]', async ({ request }) => {
-    // Use apiRequest helper if Playwright Utils enabled
-    // Otherwise use standard request fixture
-    const response = await request.post('/api/endpoint', {
-      data: {
-        /* test data */
-      },
-    });
+	// Use apiRequest helper if Playwright Utils enabled
+	// Otherwise use standard request fixture
+	const response = await request.post('/api/endpoint', {
+	  data: {
+		/* test data */
+	  },
+	});
 
-    expect(response.status()).toBe(200);
-    expect(await response.json()).toMatchObject({
-      /* expected */
-    });
+	expect(response.status()).toBe(200);
+	expect(await response.json()).toMatchObject({
+	  /* expected */
+	});
   });
 
   test('[P1] should handle [error scenario]', async ({ request }) => {
-    // Test error handling
+	// Test error handling
   });
 });
 ```
@@ -190,28 +190,28 @@ Write JSON to temp file: `/tmp/tea-automate-api-tests-{{timestamp}}.json`
   "success": true,
   "subagent": "api-tests",
   "tests": [
-    {
-      "file": "tests/api/auth.spec.ts",
-      "content": "[full TypeScript test file content]",
-      "description": "API tests for authentication endpoints",
-      "priority_coverage": {
-        "P0": 3,
-        "P1": 2,
-        "P2": 1,
-        "P3": 0
-      }
-    },
-    {
-      "file": "tests/api/checkout.spec.ts",
-      "content": "[full TypeScript test file content]",
-      "description": "API tests for checkout endpoints",
-      "priority_coverage": {
-        "P0": 2,
-        "P1": 3,
-        "P2": 1,
-        "P3": 0
-      }
-    }
+	{
+	  "file": "tests/api/auth.spec.ts",
+	  "content": "[full TypeScript test file content]",
+	  "description": "API tests for authentication endpoints",
+	  "priority_coverage": {
+		"P0": 3,
+		"P1": 2,
+		"P2": 1,
+		"P3": 0
+	  }
+	},
+	{
+	  "file": "tests/api/checkout.spec.ts",
+	  "content": "[full TypeScript test file content]",
+	  "description": "API tests for checkout endpoints",
+	  "priority_coverage": {
+		"P0": 2,
+		"P1": 3,
+		"P2": 1,
+		"P3": 0
+	  }
+	}
   ],
   "fixture_needs": ["authToken", "userDataFactory", "productDataFactory"],
   "knowledge_fragments_used": ["api-request", "data-factories", "api-testing-patterns"],
@@ -230,7 +230,7 @@ Write JSON to temp file: `/tmp/tea-automate-api-tests-{{timestamp}}.json`
   "subagent": "api-tests",
   "error": "Error message describing what went wrong",
   "partial_output": {
-    /* any tests generated before error */
+	/* any tests generated before error */
   }
 }
 ```

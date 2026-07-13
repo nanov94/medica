@@ -112,13 +112,13 @@ Activation is complete. If `activation_steps_prepend` or `activation_steps_appen
   <action>Confirm change trigger and gather user description of the issue</action>
   <action>Ask: "What specific issue or change has been identified that requires navigation?"</action>
   <action>Verify access to project documents:</action>
-    - PRD (Product Requirements Document) — required
-    - Current Epics and Stories — required
-    - Architecture documentation — optional, load if available
-    - UI/UX specifications — optional, load if available
+	- PRD (Product Requirements Document) — required
+	- Current Epics and Stories — required
+	- Architecture documentation — optional, load if available
+	- UI/UX specifications — optional, load if available
   <action>Ask user for mode preference:</action>
-    - **Incremental** (recommended): Refine each edit collaboratively
-    - **Batch**: Present all changes at once for review
+	- **Incremental** (recommended): Refine each edit collaboratively
+	- **Batch**: Present all changes at once for review
   <action>Store mode selection for use throughout workflow</action>
 
 <action if="change trigger is unclear">HALT: "Cannot navigate change without clear understanding of the triggering issue. Please provide specific details about what needs to change and why."</action>
@@ -130,9 +130,9 @@ Activation is complete. If `activation_steps_prepend` or `activation_steps_appen
   <action>Read fully and follow the systematic analysis from: checklist.md</action>
   <action>Work through each checklist section interactively with the user</action>
   <action>Record status for each checklist item:</action>
-    - [x] Done - Item completed successfully
-    - [N/A] Skip - Item not applicable to this change
-    - [!] Action-needed - Item requires attention or follow-up
+	- [x] Done - Item completed successfully
+	- [N/A] Skip - Item not applicable to this change
+	- [!] Action-needed - Item requires attention or follow-up
   <action>Maintain running notes of findings and impacts discovered</action>
   <action>Present checklist progress after each major section</action>
 

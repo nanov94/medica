@@ -251,13 +251,13 @@
   - [ ] Risk category legend included
 - [ ] **Testability Concerns and Architectural Gaps** section - **ACTIONABLE**
   - [ ] **Sub-section: 🚨 ACTIONABLE CONCERNS** at TOP
-    - [ ] Blockers to Fast Feedback table (WHAT architecture must provide)
-    - [ ] Architectural Improvements Needed (WHAT must be changed)
-    - [ ] Each concern has: Owner, Timeline, Impact
+	- [ ] Blockers to Fast Feedback table (WHAT architecture must provide)
+	- [ ] Architectural Improvements Needed (WHAT must be changed)
+	- [ ] Each concern has: Owner, Timeline, Impact
   - [ ] **Sub-section: Testability Assessment Summary** at BOTTOM (FYI)
-    - [ ] What Works Well (passing items)
-    - [ ] Accepted Trade-offs (no action required)
-    - [ ] This section only included if worth mentioning; otherwise omitted
+	- [ ] What Works Well (passing items)
+	- [ ] Accepted Trade-offs (no action required)
+	- [ ] This section only included if worth mentioning; otherwise omitted
 - [ ] **Risk Mitigation Plans** for all high-priority risks (≥6)
   - [ ] Each plan has: Strategy (numbered steps), Owner, Timeline, Status, Verification
   - [ ] **Only Backend/DevOps/Arch/Security mitigations** (production code changes)

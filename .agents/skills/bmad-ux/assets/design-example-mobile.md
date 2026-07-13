@@ -18,11 +18,11 @@ colors:
   border-hairline-dark: '#2E3036'
 typography:
   title:
-    note: 'Platform native — iOS Title 1 · Android Headline Small'
+	note: 'Platform native — iOS Title 1 · Android Headline Small'
   body:
-    note: 'Platform native — iOS Body · Android Body Large'
+	note: 'Platform native — iOS Body · Android Body Large'
   meta:
-    note: 'Platform native — iOS Footnote · Android Body Small'
+	note: 'Platform native — iOS Footnote · Android Body Small'
 rounded:
   sm: 6px
   md: 12px

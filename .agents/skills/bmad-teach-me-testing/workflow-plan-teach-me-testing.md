@@ -1,13 +1,13 @@
 ---
 stepsCompleted:
   [
-    'step-01-discovery',
-    'step-02-classification',
-    'step-03-requirements',
-    'step-04-tools',
-    'step-05-plan-review',
-    'step-06-design',
-    'step-07-foundation',
+	'step-01-discovery',
+	'step-02-classification',
+	'step-03-requirements',
+	'step-04-tools',
+	'step-05-plan-review',
+	'step-06-design',
+	'step-07-foundation',
   ]
 created: 2026-01-27
 status: FOUNDATION_COMPLETE
@@ -175,13 +175,13 @@ Create an ongoing learning companion that teaches testing progressively through 
   - Session completion tracking (id, status, completed_date, score, artifacts)
   - Progress metrics (completion_percentage, next_recommended)
   - Progress file structure:
-    ```yaml
-    user: { user_name }
-    role: { qa/dev/lead/vp }
-    sessions: [{ id, status, completed_date, score, artifacts }]
-    completion_percentage: { percent }
-    next_recommended: { session-id }
-    ```
+	```yaml
+	user: { user_name }
+	role: { qa/dev/lead/vp }
+	sessions: [{ id, status, completed_date, score, artifacts }]
+	completion_percentage: { percent }
+	next_recommended: { session-id }
+	```
   - Continuation support via step-01b-continue.md with progress dashboard
 
 **External Integrations:**
@@ -231,8 +231,8 @@ Create an ongoing learning companion that teaches testing progressively through 
    - Menu: Custom branching (Pattern 4)
    - Display: [1-7] Select session | [X] Exit
    - Logic:
-     - 1-7: Routes to corresponding session step
-     - X: If all sessions complete → routes to step-05-completion; if incomplete → saves and exits
+	 - 1-7: Routes to corresponding session step
+	 - X: If all sessions complete → routes to step-05-completion; if incomplete → saves and exits
    - **This is the hub - all sessions return here**
 
 #### Phase 3: Session Execution (7 Sessions)
@@ -262,10 +262,10 @@ Create an ongoing learning companion that teaches testing progressively through 
 #### Phase 4: Completion
 
 12. **step-05-completion.md** (Final Step)
-    - Goal: Generate completion certificate, final progress update, congratulate
-    - Type: Final - no nextStepFile, marks workflow complete
-    - Menu: None (final step)
-    - Logic: Generates certificate, displays congratulations, workflow ends
+	- Goal: Generate completion certificate, final progress update, congratulate
+	- Type: Final - no nextStepFile, marks workflow complete
+	- Menu: None (final step)
+	- Logic: Generates certificate, displays congratulations, workflow ends
 
 ### Interaction Patterns
 
@@ -291,13 +291,13 @@ last_session_date: 2026-01-27
 
 sessions:
   - id: session-01-quickstart
-    status: completed
-    completed_date: 2026-01-27
-    score: 90
-    notes_artifact: '{test_artifacts}/tea-academy/{user_name}/session-01-notes.md'
+	status: completed
+	completed_date: 2026-01-27
+	score: 90
+	notes_artifact: '{test_artifacts}/tea-academy/{user_name}/session-01-notes.md'
   - id: session-02-concepts
-    status: in-progress
-    started_date: 2026-01-27
+	status: in-progress
+	started_date: 2026-01-27
   # ... sessions 03-07
 
 sessions_completed: 1
@@ -933,7 +933,7 @@ teach-me-testing/
 
 ```bash
 cp -r {external-project-root}/_bmad-output/bmb-creations/workflows/teach-me-testing \
-      {project-root}/src/workflows/testarch/
+	  {project-root}/src/workflows/testarch/
 ```
 
 **After deployment:**

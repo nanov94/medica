@@ -10,9 +10,9 @@ warnings: [] # optional: machine-readable warnings for orchestration, e.g. overs
 ---
 
 <!-- Aim for 900–1600 tokens. If larger, add `oversized` to frontmatter `warnings` and continue.
-     Never over-specify "how" — use boundaries + examples instead.
-     Cohesive cross-layer stories (DB+BE+UI) stay in ONE file.
-     IMPORTANT: Remove all HTML comments when filling this template. -->
+	 Never over-specify "how" — use boundaries + examples instead.
+	 Cohesive cross-layer stories (DB+BE+UI) stay in ONE file.
+	 IMPORTANT: Remove all HTML comments when filling this template. -->
 
 <intent-contract>
 
@@ -68,16 +68,16 @@ warnings: [] # optional: machine-readable warnings for orchestration, e.g. overs
 ## Spec Change Log
 
 <!-- Append-only. Populated by step-04 during review loops. Do not modify or delete existing entries.
-     Each entry records: what finding triggered the change, what was amended, what known-bad state
-     the amendment avoids, and any KEEP instructions (what worked well and must survive re-derivation).
-     Empty until the first bad_spec loopback. -->
+	 Each entry records: what finding triggered the change, what was amended, what known-bad state
+	 the amendment avoids, and any KEEP instructions (what worked well and must survive re-derivation).
+	 Empty until the first bad_spec loopback. -->
 
 ## Review Triage Log
 
 <!-- Append-only. Populated by step-04 on EVERY review pass, including loopbacks and blocked exits.
-     Each entry records triage decision counts for intent_gap, bad_spec, patch, defer, and reject,
-     with per-category severity breakdowns using low/medium/high, plus the findings addressed in
-     that pass. Empty until the first review pass. -->
+	 Each entry records triage decision counts for intent_gap, bad_spec, patch, defer, and reject,
+	 with per-category severity breakdowns using low/medium/high, plus the findings addressed in
+	 that pass. Empty until the first review pass. -->
 
 ## Design Notes
 

@@ -14,16 +14,16 @@
 </script>
 <style>
   :root {
-    --bg:#f6f7fb; --surface:#fff; --ink:#1c1e2b; --muted:#6b7080;
-    --accent:#5b4bdc; --accent-ink:#5b4bdc; --warn:#c0561f;
-    --line:#e6e8f0; --control:#eef0f7; --control2:#f1f2f8; --raised:#fff;
-    --cnt:#b9bdce; --foot:#aeb2c4; --shadow:rgba(20,20,50,.06);
+	--bg:#f6f7fb; --surface:#fff; --ink:#1c1e2b; --muted:#6b7080;
+	--accent:#5b4bdc; --accent-ink:#5b4bdc; --warn:#c0561f;
+	--line:#e6e8f0; --control:#eef0f7; --control2:#f1f2f8; --raised:#fff;
+	--cnt:#b9bdce; --foot:#aeb2c4; --shadow:rgba(20,20,50,.06);
   }
   :root[data-theme="dark"] {
-    --bg:#0f1117; --surface:#171a23; --ink:#e7e9f2; --muted:#9aa0b4;
-    --accent:#6d5cf0; --accent-ink:#a99bff; --warn:#e08a4a;
-    --line:#2a2f3e; --control:#222634; --control2:#1d212d; --raised:#2c3242;
-    --cnt:#5a6076; --foot:#5a6076; --shadow:rgba(0,0,0,.45);
+	--bg:#0f1117; --surface:#171a23; --ink:#e7e9f2; --muted:#9aa0b4;
+	--accent:#6d5cf0; --accent-ink:#a99bff; --warn:#e08a4a;
+	--line:#2a2f3e; --control:#222634; --control2:#1d212d; --raised:#2c3242;
+	--cnt:#5a6076; --foot:#5a6076; --shadow:rgba(0,0,0,.45);
   }
   /* lift the category hue toward white on dark surfaces so deep hues stay legible */
   :root[data-theme="dark"] section > h2 { color:color-mix(in srgb, var(--c) 62%, #fff); }
@@ -95,36 +95,36 @@
 <header>
   <div class="hwrap">
   <div class="titlerow">
-    <h1>BMad Method Brainstorming Selection</h1>
-    <button id="theme" class="themebtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+	<h1>BMad Method Brainstorming Selection</h1>
+	<button id="theme" class="themebtn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
   </div>
   <p class="sub">Compose your session, hit <strong>Copy prompt</strong>, and paste it back into the chat to begin. 108 techniques across 13 categories.</p>
 
   <div class="composer">
-    <div class="grp">
-      <span class="glabel">Facilitation</span>
-      <div class="modes" id="modes">
-        <button type="button" class="mode on" data-mode="Facilitator">Facilitator</button>
-        <button type="button" class="mode" data-mode="Creative Partner">Creative Partner</button>
-        <button type="button" class="mode" data-mode="Ideate for me">Ideate for me</button>
-      </div>
-      <span class="modehint" id="modehint"></span>
-    </div>
-    <div class="grp">
-      <span class="glabel">Techniques</span>
-      <span class="pill">Picked <b id="pickN">0</b></span>
-      <span class="step">Random <button type="button" data-step="rand" data-d="-1">&minus;</button><b id="randN">0</b><button type="button" data-step="rand" data-d="1">+</button></span>
-      <span class="step">Invent <button type="button" data-step="inv" data-d="-1">&minus;</button><b id="invN">0</b><button type="button" data-step="inv" data-d="1">+</button></span>
-      <span class="step">AI picks <button type="button" data-step="ai" data-d="-1">&minus;</button><b id="aiN">0</b><button type="button" data-step="ai" data-d="1">+</button></span>
-      <span class="total" id="total">Total 0 &middot; 3&ndash;4 is the sweet spot</span>
-      <button id="copy" type="button">Copy prompt</button>
-    </div>
+	<div class="grp">
+	  <span class="glabel">Facilitation</span>
+	  <div class="modes" id="modes">
+		<button type="button" class="mode on" data-mode="Facilitator">Facilitator</button>
+		<button type="button" class="mode" data-mode="Creative Partner">Creative Partner</button>
+		<button type="button" class="mode" data-mode="Ideate for me">Ideate for me</button>
+	  </div>
+	  <span class="modehint" id="modehint"></span>
+	</div>
+	<div class="grp">
+	  <span class="glabel">Techniques</span>
+	  <span class="pill">Picked <b id="pickN">0</b></span>
+	  <span class="step">Random <button type="button" data-step="rand" data-d="-1">&minus;</button><b id="randN">0</b><button type="button" data-step="rand" data-d="1">+</button></span>
+	  <span class="step">Invent <button type="button" data-step="inv" data-d="-1">&minus;</button><b id="invN">0</b><button type="button" data-step="inv" data-d="1">+</button></span>
+	  <span class="step">AI picks <button type="button" data-step="ai" data-d="-1">&minus;</button><b id="aiN">0</b><button type="button" data-step="ai" data-d="1">+</button></span>
+	  <span class="total" id="total">Total 0 &middot; 3&ndash;4 is the sweet spot</span>
+	  <button id="copy" type="button">Copy prompt</button>
+	</div>
   </div>
 
   <div class="bar"><span class="glabel">Great for</span><div class="goals" id="goals"><button type="button" class="goal" data-goal="feature">Build a feature</button><button type="button" class="goal" data-goal="novel">Novel concept</button><button type="button" class="goal" data-goal="strategy">Strategy</button><button type="button" class="goal" data-goal="planning">Planning</button><button type="button" class="goal" data-goal="diagnosis">Diagnose</button><button type="button" class="goal" data-goal="personal">Personal / life</button><button type="button" class="goal" data-goal="unstuck">Get unstuck</button></div></div>
   <div class="bar">
-    <span class="glabel">Jump to</span>
-    <div class="chips" id="chips"><button type="button" class="chip" data-cat="Proven &amp; Professional" style="--cc:#3d4f73">Proven &amp; Professional</button><button type="button" class="chip" data-cat="Structured" style="--cc:#3b6ea5">Structured</button><button type="button" class="chip" data-cat="Deep" style="--cc:#4658c9">Deep</button><button type="button" class="chip" data-cat="Creative" style="--cc:#6d5cf0">Creative</button><button type="button" class="chip" data-cat="Biomimetic" style="--cc:#1f9d6b">Biomimetic</button><button type="button" class="chip" data-cat="Cultural" style="--cc:#c75b39">Cultural</button><button type="button" class="chip" data-cat="Speculative Future" style="--cc:#0fb5c9">Speculative Future</button><button type="button" class="chip" data-cat="Quantum" style="--cc:#2b86d9">Quantum</button><button type="button" class="chip" data-cat="Wild" style="--cc:#e2562f">Wild</button><button type="button" class="chip" data-cat="Absurdist" style="--cc:#e0529c">Absurdist</button><button type="button" class="chip" data-cat="Theatrical" style="--cc:#cf4d6f">Theatrical</button><button type="button" class="chip" data-cat="Constraint" style="--cc:#d9882b">Constraint</button><button type="button" class="chip" data-cat="Introspective Delight" style="--cc:#b15ad6">Introspective Delight</button><button type="button" class="chip" data-cat="Collaborative" style="--cc:#15a3a3">Collaborative</button></div>
+	<span class="glabel">Jump to</span>
+	<div class="chips" id="chips"><button type="button" class="chip" data-cat="Proven &amp; Professional" style="--cc:#3d4f73">Proven &amp; Professional</button><button type="button" class="chip" data-cat="Structured" style="--cc:#3b6ea5">Structured</button><button type="button" class="chip" data-cat="Deep" style="--cc:#4658c9">Deep</button><button type="button" class="chip" data-cat="Creative" style="--cc:#6d5cf0">Creative</button><button type="button" class="chip" data-cat="Biomimetic" style="--cc:#1f9d6b">Biomimetic</button><button type="button" class="chip" data-cat="Cultural" style="--cc:#c75b39">Cultural</button><button type="button" class="chip" data-cat="Speculative Future" style="--cc:#0fb5c9">Speculative Future</button><button type="button" class="chip" data-cat="Quantum" style="--cc:#2b86d9">Quantum</button><button type="button" class="chip" data-cat="Wild" style="--cc:#e2562f">Wild</button><button type="button" class="chip" data-cat="Absurdist" style="--cc:#e0529c">Absurdist</button><button type="button" class="chip" data-cat="Theatrical" style="--cc:#cf4d6f">Theatrical</button><button type="button" class="chip" data-cat="Constraint" style="--cc:#d9882b">Constraint</button><button type="button" class="chip" data-cat="Introspective Delight" style="--cc:#b15ad6">Introspective Delight</button><button type="button" class="chip" data-cat="Collaborative" style="--cc:#15a3a3">Collaborative</button></div>
   </div>
 
   <div class="banner" id="banner">&#10003; Copied! Now paste it into the chat to start your session.</div>
@@ -162,48 +162,48 @@
   var sections = all.call(document.querySelectorAll('section'));
   var state = { mode: 'Facilitator', rand: 0, inv: 0, ai: 0 };
   var MODE_HINTS = {
-    'Facilitator': 'A forcing function for your ideas — I prompt and push, but never supply them.',
-    'Creative Partner': 'We riff together — I facilitate and add ideas too, each logged as yours or mine.',
-    'Ideate for me': 'I run the whole session myself, then show you the result and offer to keep going.'
+	'Facilitator': 'A forcing function for your ideas — I prompt and push, but never supply them.',
+	'Creative Partner': 'We riff together — I facilitate and add ideas too, each logged as yours or mine.',
+	'Ideate for me': 'I run the whole session myself, then show you the result and offer to keep going.'
   };
   function setHint(){ $('modehint').textContent = MODE_HINTS[state.mode] || ''; }
 
   var themeBtn = $('theme');
   function setThemeIcon(){ themeBtn.textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? '☀' : '☾'; }
   themeBtn.addEventListener('click', function(){
-    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('bmad-theme', next); } catch(e){}
-    setThemeIcon();
+	var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+	document.documentElement.setAttribute('data-theme', next);
+	try { localStorage.setItem('bmad-theme', next); } catch(e){}
+	setThemeIcon();
   });
 
   all.call(document.querySelectorAll('.mode')).forEach(function(b){
-    b.addEventListener('click', function(){
-      all.call(document.querySelectorAll('.mode')).forEach(function(m){ m.classList.remove('on'); });
-      b.classList.add('on');
-      state.mode = b.dataset.mode;
-      setHint();
-    });
+	b.addEventListener('click', function(){
+	  all.call(document.querySelectorAll('.mode')).forEach(function(m){ m.classList.remove('on'); });
+	  b.classList.add('on');
+	  state.mode = b.dataset.mode;
+	  setHint();
+	});
   });
 
   all.call(document.querySelectorAll('[data-step]')).forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var k = btn.dataset.step, d = parseInt(btn.dataset.d, 10);
-      state[k] = Math.max(0, state[k] + d);
-      update();
-    });
+	btn.addEventListener('click', function(){
+	  var k = btn.dataset.step, d = parseInt(btn.dataset.d, 10);
+	  state[k] = Math.max(0, state[k] + d);
+	  update();
+	});
   });
 
   // Category chips are jump-nav: click one to smooth-scroll its section into view,
   // offsetting by the sticky header's height so the heading isn't hidden beneath it.
   all.call(document.querySelectorAll('.chip')).forEach(function(chip){
-    chip.addEventListener('click', function(){
-      var sec = null;
-      for (var i = 0; i < sections.length; i++){ if (sections[i].dataset.cat === chip.dataset.cat){ sec = sections[i]; break; } }
-      if (!sec){ return; }
-      var top = sec.getBoundingClientRect().top + window.pageYOffset - header.offsetHeight - 8;
-      window.scrollTo({ top: top, behavior: 'smooth' });
-    });
+	chip.addEventListener('click', function(){
+	  var sec = null;
+	  for (var i = 0; i < sections.length; i++){ if (sections[i].dataset.cat === chip.dataset.cat){ sec = sections[i]; break; } }
+	  if (!sec){ return; }
+	  var top = sec.getBoundingClientRect().top + window.pageYOffset - header.offsetHeight - 8;
+	  window.scrollTo({ top: top, behavior: 'smooth' });
+	});
   });
 
   boxes.forEach(function(b){ b.addEventListener('change', update); });
@@ -211,110 +211,110 @@
   // A `classic` technique appears twice (lead "Proven & Professional" group + its home
   // category), so de-dupe checked picks by name; the lead copy carries data-lead.
   function checkedTech(){
-    var seen = {}, out = [];
-    techBoxes.forEach(function(b){
-      if (!b.checked || seen[b.dataset.name]) { return; }
-      seen[b.dataset.name] = 1;
-      out.push(b);
-    });
-    return out;
+	var seen = {}, out = [];
+	techBoxes.forEach(function(b){
+	  if (!b.checked || seen[b.dataset.name]) { return; }
+	  seen[b.dataset.name] = 1;
+	  out.push(b);
+	});
+	return out;
   }
   function checkedInvent(){ return inventBoxes.filter(function(b){ return b.checked; }); }
 
   function update(){
-    $('pickN').textContent = checkedTech().length;
-    $('randN').textContent = state.rand;
-    $('invN').textContent = state.inv;
-    $('aiN').textContent = state.ai;
-    var total = checkedTech().length + state.rand + state.inv + checkedInvent().length + state.ai;
-    var t = $('total');
-    t.textContent = 'Total ' + total + ' · 3–4 is the sweet spot';
-    t.classList.toggle('warn', total > 5);
+	$('pickN').textContent = checkedTech().length;
+	$('randN').textContent = state.rand;
+	$('invN').textContent = state.inv;
+	$('aiN').textContent = state.ai;
+	var total = checkedTech().length + state.rand + state.inv + checkedInvent().length + state.ai;
+	var t = $('total');
+	t.textContent = 'Total ' + total + ' · 3–4 is the sweet spot';
+	t.classList.toggle('warn', total > 5);
   }
 
   // "Great for" goal filter: clicking a goal narrows visible cards to those tagged with it.
   var goalBtns = all.call(document.querySelectorAll('.goal'));
   function activeGoals(){ return goalBtns.filter(function(b){ return b.classList.contains('on'); }).map(function(b){ return b.dataset.goal; }); }
   function applyFilter(){
-    var act = activeGoals();
-    all.call(document.querySelectorAll('label.tech')).forEach(function(lab){
-      var inp = lab.querySelector('input');
-      if (inp.dataset.invent){ return; }  // invent cards aren't goal-tagged — always visible
-      var good = (inp.dataset.good || '').split('|');
-      var show = !act.length || act.some(function(g){ return good.indexOf(g) >= 0; });
-      lab.classList.toggle('hidden', !show);
-    });
+	var act = activeGoals();
+	all.call(document.querySelectorAll('label.tech')).forEach(function(lab){
+	  var inp = lab.querySelector('input');
+	  if (inp.dataset.invent){ return; }  // invent cards aren't goal-tagged — always visible
+	  var good = (inp.dataset.good || '').split('|');
+	  var show = !act.length || act.some(function(g){ return good.indexOf(g) >= 0; });
+	  lab.classList.toggle('hidden', !show);
+	});
   }
   goalBtns.forEach(function(b){ b.addEventListener('click', function(){ b.classList.toggle('on'); applyFilter(); }); });
 
   function randomPool(){
-    var picked = {};
-    checkedTech().forEach(function(b){ picked[b.dataset.name] = 1; });
-    // draw from unchecked, non-lead copies, skipping anything already picked
-    return techBoxes.filter(function(b){ return !b.checked && !b.dataset.lead && !picked[b.dataset.name]; });
+	var picked = {};
+	checkedTech().forEach(function(b){ picked[b.dataset.name] = 1; });
+	// draw from unchecked, non-lead copies, skipping anything already picked
+	return techBoxes.filter(function(b){ return !b.checked && !b.dataset.lead && !picked[b.dataset.name]; });
   }
 
   function sample(arr, n){
-    var a = arr.slice(), out = [];
-    while (out.length < n && a.length){ out.push(a.splice(Math.floor(Math.random() * a.length), 1)[0]); }
-    return out;
+	var a = arr.slice(), out = [];
+	while (out.length < n && a.length){ out.push(a.splice(Math.floor(Math.random() * a.length), 1)[0]); }
+	return out;
   }
 
   function compose(){
-    var picks = checkedTech().map(function(b){ return { n: b.dataset.name, c: b.dataset.cat, d: b.dataset.desc, r: false }; });
-    var rnd = sample(randomPool(), state.rand).map(function(b){ return { n: b.dataset.name, c: b.dataset.cat, d: b.dataset.desc, r: true }; });
-    var techs = picks.concat(rnd);
-    var L = ["Let's run my brainstorming session.", "", 'Facilitation mode: ' + state.mode + '.'];
-    if (techs.length){
-      L.push("", 'Techniques to use:');
-      techs.forEach(function(t, i){
-        L.push((i + 1) + '.' + (t.r ? ' (random pick)' : '') + ' ' + t.n + '  ·  ' + t.c);
-        L.push('   ' + t.d);
-      });
-    }
-    var extra = [];
-    if (state.inv > 0){ extra.push('invent ' + state.inv + ' brand-new technique' + (state.inv > 1 ? 's' : '') + ' on the fly'); }
-    checkedInvent().forEach(function(b){ extra.push('invent 1 new technique in the spirit of ' + b.dataset.invent); });
-    if (state.ai > 0){ extra.push('you choose ' + state.ai + ' more technique' + (state.ai > 1 ? 's' : '') + ' that fit my goal'); }
-    if (extra.length){ L.push("", 'Then: ' + extra.join('; and ') + '.'); }
-    if (!techs.length && !extra.length){
-      L.push("", state.mode === 'Ideate for me'
-        ? 'Run the whole session yourself — pick the techniques, generate the ideas, then show me the result.'
-        : 'Help me choose 3–4 techniques to start.');
-    }
-    return L.join('\n');
+	var picks = checkedTech().map(function(b){ return { n: b.dataset.name, c: b.dataset.cat, d: b.dataset.desc, r: false }; });
+	var rnd = sample(randomPool(), state.rand).map(function(b){ return { n: b.dataset.name, c: b.dataset.cat, d: b.dataset.desc, r: true }; });
+	var techs = picks.concat(rnd);
+	var L = ["Let's run my brainstorming session.", "", 'Facilitation mode: ' + state.mode + '.'];
+	if (techs.length){
+	  L.push("", 'Techniques to use:');
+	  techs.forEach(function(t, i){
+		L.push((i + 1) + '.' + (t.r ? ' (random pick)' : '') + ' ' + t.n + '  ·  ' + t.c);
+		L.push('   ' + t.d);
+	  });
+	}
+	var extra = [];
+	if (state.inv > 0){ extra.push('invent ' + state.inv + ' brand-new technique' + (state.inv > 1 ? 's' : '') + ' on the fly'); }
+	checkedInvent().forEach(function(b){ extra.push('invent 1 new technique in the spirit of ' + b.dataset.invent); });
+	if (state.ai > 0){ extra.push('you choose ' + state.ai + ' more technique' + (state.ai > 1 ? 's' : '') + ' that fit my goal'); }
+	if (extra.length){ L.push("", 'Then: ' + extra.join('; and ') + '.'); }
+	if (!techs.length && !extra.length){
+	  L.push("", state.mode === 'Ideate for me'
+		? 'Run the whole session yourself — pick the techniques, generate the ideas, then show me the result.'
+		: 'Help me choose 3–4 techniques to start.');
+	}
+	return L.join('\n');
   }
 
   function fallbackCopy(t){
-    var ta = document.createElement('textarea');
-    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.focus(); ta.select();
-    var ok = false;
-    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
-    document.body.removeChild(ta);
-    return ok;
+	var ta = document.createElement('textarea');
+	ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+	document.body.appendChild(ta); ta.focus(); ta.select();
+	var ok = false;
+	try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+	document.body.removeChild(ta);
+	return ok;
   }
 
   function flash(ok, text){
-    var b = $('banner');
-    b.classList.toggle('fail', !ok);
-    b.innerHTML = ok
-      ? '✓ Copied! Now paste it into the chat to start your session.'
-      : '⚠ Couldn’t reach the clipboard — copy the text in the box, then paste it into the chat.';
-    b.classList.add('show');
-    setTimeout(function(){ b.classList.remove('show'); }, 4500);
-    // Last resort on a hard failure: a prefilled, selectable prompt so the text is never lost.
-    if (!ok){ window.prompt('Copy this, then paste it into the chat:', text); }
+	var b = $('banner');
+	b.classList.toggle('fail', !ok);
+	b.innerHTML = ok
+	  ? '✓ Copied! Now paste it into the chat to start your session.'
+	  : '⚠ Couldn’t reach the clipboard — copy the text in the box, then paste it into the chat.';
+	b.classList.add('show');
+	setTimeout(function(){ b.classList.remove('show'); }, 4500);
+	// Last resort on a hard failure: a prefilled, selectable prompt so the text is never lost.
+	if (!ok){ window.prompt('Copy this, then paste it into the chat:', text); }
   }
 
   $('copy').addEventListener('click', function(){
-    var text = compose();
-    if (navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(
-        function(){ flash(true, text); },
-        function(){ flash(fallbackCopy(text), text); }
-      );
-    } else { flash(fallbackCopy(text), text); }
+	var text = compose();
+	if (navigator.clipboard && navigator.clipboard.writeText){
+	  navigator.clipboard.writeText(text).then(
+		function(){ flash(true, text); },
+		function(){ flash(fallbackCopy(text), text); }
+	  );
+	} else { flash(fallbackCopy(text), text); }
   });
 
   setHint();

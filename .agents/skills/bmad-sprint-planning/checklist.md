@@ -20,11 +20,11 @@ Epic Files Contains:                Sprint Status Contains:
   ✓ Story 1.1: User Auth              ✓ 1-1-user-auth: [status]
   ✓ Story 1.2: Account Mgmt           ✓ 1-2-account-mgmt: [status]
   ✓ Story 1.3: Plant Naming           ✓ 1-3-plant-naming: [status]
-                                      ✓ epic-1-retrospective: [status]
+									  ✓ epic-1-retrospective: [status]
 ✓ Epic 2                            ✓ epic-2: [status]
   ✓ Story 2.1: Personality Model      ✓ 2-1-personality-model: [status]
   ✓ Story 2.2: Chat Interface         ✓ 2-2-chat-interface: [status]
-                                      ✓ epic-2-retrospective: [status]
+									  ✓ epic-2-retrospective: [status]
 ```
 
 ### Final Check

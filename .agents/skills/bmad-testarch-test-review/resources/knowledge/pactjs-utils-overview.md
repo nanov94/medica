@@ -65,19 +65,19 @@ Is this a monorepo (consumer + provider in same repo)?
 │   - Use buildVerifierOptions with pactUrls option
 │
 └── NO → Do you have a Pact Broker / PactFlow?
-    ├── YES → Remote (CDCT) Flow
-    │   - Consumer publishes pacts to broker
-    │   - Provider verifies from broker
-    │   - Use buildVerifierOptions with broker config
-    │   - Set PACT_BROKER_BASE_URL + PACT_BROKER_TOKEN
-    │
-    └── Do you have an OpenAPI spec?
-        ├── YES → BDCT Flow (PactFlow only)
-        │   - Provider publishes OpenAPI spec to PactFlow
-        │   - PactFlow cross-validates consumer pacts against spec
-        │   - No provider verification test needed
-        │
-        └── NO → Start with Local Flow, migrate to Remote later
+	├── YES → Remote (CDCT) Flow
+	│   - Consumer publishes pacts to broker
+	│   - Provider verifies from broker
+	│   - Use buildVerifierOptions with broker config
+	│   - Set PACT_BROKER_BASE_URL + PACT_BROKER_TOKEN
+	│
+	└── Do you have an OpenAPI spec?
+		├── YES → BDCT Flow (PactFlow only)
+		│   - Provider publishes OpenAPI spec to PactFlow
+		│   - PactFlow cross-validates consumer pacts against spec
+		│   - No provider verification test needed
+		│
+		└── NO → Start with Local Flow, migrate to Remote later
 ```
 
 ## Design Philosophy
@@ -104,14 +104,14 @@ const provider = new PactV3({
 
 it('should get user by id', async () => {
   await provider
-    .given(...createProviderState({ name: 'user exists', params: { id: 1 } }))
-    .uponReceiving('a request for user 1')
-    .withRequest({ method: 'GET', path: '/users/1' })
-    .willRespondWith({ status: 200, body: { id: 1, name: 'John' } })
-    .executeTest(async (mockServer) => {
-      const res = await fetch(`${mockServer.url}/users/1`);
-      expect(res.status).toBe(200);
-    });
+	.given(...createProviderState({ name: 'user exists', params: { id: 1 } }))
+	.uponReceiving('a request for user 1')
+	.withRequest({ method: 'GET', path: '/users/1' })
+	.willRespondWith({ status: 200, body: { id: 1, name: 'John' } })
+	.executeTest(async (mockServer) => {
+	  const res = await fetch(`${mockServer.url}/users/1`);
+	  expect(res.status).toBe(200);
+	});
 });
 ```
 
@@ -126,12 +126,12 @@ const opts = buildVerifierOptions({
   port: '3001',
   includeMainAndDeployed: true,
   stateHandlers: {
-    'user exists': async (params) => {
-      await db.seed({ users: [{ id: params?.id }] });
-    },
+	'user exists': async (params) => {
+	  await db.seed({ users: [{ id: params?.id }] });
+	},
   },
   requestFilter: createRequestFilter({
-    tokenGenerator: () => 'test-token-123',
+	tokenGenerator: () => 'test-token-123',
   }),
 });
 
@@ -171,10 +171,10 @@ const opts: VerifierOptions = {
   providerVersion: process.env.GIT_SHA || 'dev',
   consumerVersionSelectors: [{ mainBranch: true }, { deployedOrReleased: true }],
   stateHandlers: {
-    /* ... */
+	/* ... */
   },
   requestFilter: (req, res, next) => {
-    /* ... */
+	/* ... */
   },
   // ... 20 more lines
 };
@@ -189,7 +189,7 @@ const opts = buildVerifierOptions({
   port: '3001',
   includeMainAndDeployed: true,
   stateHandlers: {
-    /* ... */
+	/* ... */
   },
   requestFilter: createRequestFilter({ tokenGenerator: () => 'token' }),
 });

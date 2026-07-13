@@ -34,27 +34,27 @@ Configure PactFlow webhooks to trigger provider verification in GitHub Actions v
   "events": [{ "name": "contract_requiring_verification_published" }],
   "provider": { "name": "<provider-pacticipant-name>" },
   "request": {
-    "method": "POST",
-    "url": "https://api.github.com/repos/<org>/<provider-repo>/dispatches",
-    "headers": {
-      "Accept": "application/vnd.github+json",
-      "Authorization": "Bearer ${user.githubToken}",
-      "Content-Type": "application/json",
-      "User-Agent": "PactFlow",
-      "X-GitHub-Api-Version": "2022-11-28"
-    },
-    "body": {
-      "event_type": "contract_requiring_verification_published",
-      "client_payload": {
-        "pact_url": "${pactbroker.pactUrl}",
-        "sha": "${pactbroker.providerVersionNumber}",
-        "branch": "${pactbroker.providerVersionBranch}",
-        "consumer_name": "${pactbroker.consumerName}",
-        "consumer_version_number": "${pactbroker.consumerVersionNumber}",
-        "consumer_version_tags": "${pactbroker.consumerVersionTags}",
-        "consumer_version_branch": "${pactbroker.consumerVersionBranch}"
-      }
-    }
+	"method": "POST",
+	"url": "https://api.github.com/repos/<org>/<provider-repo>/dispatches",
+	"headers": {
+	  "Accept": "application/vnd.github+json",
+	  "Authorization": "Bearer ${user.githubToken}",
+	  "Content-Type": "application/json",
+	  "User-Agent": "PactFlow",
+	  "X-GitHub-Api-Version": "2022-11-28"
+	},
+	"body": {
+	  "event_type": "contract_requiring_verification_published",
+	  "client_payload": {
+		"pact_url": "${pactbroker.pactUrl}",
+		"sha": "${pactbroker.providerVersionNumber}",
+		"branch": "${pactbroker.providerVersionBranch}",
+		"consumer_name": "${pactbroker.consumerName}",
+		"consumer_version_number": "${pactbroker.consumerVersionNumber}",
+		"consumer_version_tags": "${pactbroker.consumerVersionTags}",
+		"consumer_version_branch": "${pactbroker.consumerVersionBranch}"
+	  }
+	}
   }
 }
 ```
@@ -73,34 +73,34 @@ name: contract-test-provider
 
 on:
   repository_dispatch:
-    types: [contract_requiring_verification_published]
+	types: [contract_requiring_verification_published]
   push:
-    branches: [main]
+	branches: [main]
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
-    env:
-      PACT_BROKER_BASE_URL: ${{ secrets.PACT_BROKER_BASE_URL }}
-      PACT_BROKER_TOKEN: ${{ secrets.PACT_BROKER_TOKEN }}
-      # Pulled from webhook client_payload when triggered by PactFlow:
-      PACT_PAYLOAD_URL: ${{ github.event.client_payload.pact_url }}
-      GITHUB_SHA: ${{ github.event.client_payload.sha || github.sha }}
-      GITHUB_BRANCH: ${{ github.event.client_payload.branch || github.head_ref || github.ref_name }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          # Check out the provider version known to the broker — this is the provider SHA PactFlow wants verified.
-          ref: ${{ github.event.client_payload.sha || github.sha }}
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: npm ci
-      - name: Run provider verification
-        run: npm run test:pact:provider
-      - name: Can I deploy provider?
-        if: github.event_name == 'push'
-        run: npm run can:i:deploy:provider
+	runs-on: ubuntu-latest
+	env:
+	  PACT_BROKER_BASE_URL: ${{ secrets.PACT_BROKER_BASE_URL }}
+	  PACT_BROKER_TOKEN: ${{ secrets.PACT_BROKER_TOKEN }}
+	  # Pulled from webhook client_payload when triggered by PactFlow:
+	  PACT_PAYLOAD_URL: ${{ github.event.client_payload.pact_url }}
+	  GITHUB_SHA: ${{ github.event.client_payload.sha || github.sha }}
+	  GITHUB_BRANCH: ${{ github.event.client_payload.branch || github.head_ref || github.ref_name }}
+	steps:
+	  - uses: actions/checkout@v4
+		with:
+		  # Check out the provider version known to the broker — this is the provider SHA PactFlow wants verified.
+		  ref: ${{ github.event.client_payload.sha || github.sha }}
+	  - uses: actions/setup-node@v4
+		with:
+		  node-version: 20
+	  - run: npm ci
+	  - name: Run provider verification
+		run: npm run test:pact:provider
+	  - name: Can I deploy provider?
+		if: github.event_name == 'push'
+		run: npm run can:i:deploy:provider
 ```
 
 **Key Points**:
@@ -148,20 +148,20 @@ Pick one of these (in increasing order of investment):
 name: pact-staleness-check
 on:
   schedule:
-    - cron: '0 9 * * 1-5' # weekdays 09:00 UTC
+	- cron: '0 9 * * 1-5' # weekdays 09:00 UTC
   workflow_dispatch:
 jobs:
   check:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Fail if latest verification for <pair> is older than 24h
-        env:
-          PACT_BROKER_BASE_URL: ${{ secrets.PACT_BROKER_BASE_URL }}
-          PACT_BROKER_TOKEN: ${{ secrets.PACT_BROKER_TOKEN }}
-        run: |
-          # Query broker matrix for newest verification timestamp for consumer/provider pair.
-          # Exit 1 if > 24h old; team gets an email on the failed scheduled run.
-          ./scripts/assert-recent-verification.sh <consumer> <provider> 86400
+	runs-on: ubuntu-latest
+	steps:
+	  - name: Fail if latest verification for <pair> is older than 24h
+		env:
+		  PACT_BROKER_BASE_URL: ${{ secrets.PACT_BROKER_BASE_URL }}
+		  PACT_BROKER_TOKEN: ${{ secrets.PACT_BROKER_TOKEN }}
+		run: |
+		  # Query broker matrix for newest verification timestamp for consumer/provider pair.
+		  # Exit 1 if > 24h old; team gets an email on the failed scheduled run.
+		  ./scripts/assert-recent-verification.sh <consumer> <provider> 86400
 ```
 
 **Option B — PactFlow metrics endpoint**: Use the SmartBear MCP `get_metrics` / `get_team_metrics` tool (see `pact-mcp.md`) to surface verification freshness in a dashboard or Slack digest.

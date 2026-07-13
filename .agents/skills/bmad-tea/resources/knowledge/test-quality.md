@@ -24,15 +24,15 @@ test('user can view dashboard - FLAKY', async ({ page }) => {
 
   // Conditional flow control - test behavior varies
   if (await page.locator('[data-testid="welcome-banner"]').isVisible()) {
-    await page.click('[data-testid="dismiss-banner"]');
-    await page.waitForTimeout(500);
+	await page.click('[data-testid="dismiss-banner"]');
+	await page.waitForTimeout(500);
   }
 
   // Try-catch for flow control - hides real issues
   try {
-    await page.click('[data-testid="load-more"]');
+	await page.click('[data-testid="load-more"]');
   } catch (e) {
-    // Silently continue - test passes even if button missing
+	// Silently continue - test passes even if button missing
   }
 
   // Random data without control
@@ -67,24 +67,24 @@ test('user can view dashboard', async ({ page, apiRequest }) => {
 // Cypress equivalent
 describe('Dashboard', () => {
   it('should display user dashboard', () => {
-    const user = createUser({ email: 'test@example.com', hasSeenWelcome: true });
+	const user = createUser({ email: 'test@example.com', hasSeenWelcome: true });
 
-    // Setup via task (fast, controlled)
-    cy.task('db:seed', { users: [user] });
+	// Setup via task (fast, controlled)
+	cy.task('db:seed', { users: [user] });
 
-    // Network-first interception
-    cy.intercept('GET', '**/api/dashboard').as('getDashboard');
+	// Network-first interception
+	cy.intercept('GET', '**/api/dashboard').as('getDashboard');
 
-    cy.visit('/dashboard');
+	cy.visit('/dashboard');
 
-    // Deterministic wait for response
-    cy.wait('@getDashboard').then((interception) => {
-      const dashboard = interception.response.body;
+	// Deterministic wait for response
+	cy.wait('@getDashboard').then((interception) => {
+	  const dashboard = interception.response.body;
 
-      // Explicit assertions
-      cy.contains(`Welcome, ${user.name}`).should('be.visible');
-      cy.get('[data-cy="dashboard-items"]').should('have.length', dashboard.items.length);
-    });
+	  // Explicit assertions
+	  cy.contains(`Welcome, ${user.name}`).should('be.visible');
+	  cy.get('[data-cy="dashboard-items"]').should('have.length', dashboard.items.length);
+	});
   });
 });
 ```
@@ -130,21 +130,21 @@ type DatabaseFixture = {
 
 export const test = base.extend<DatabaseFixture>({
   seedUser: async ({}, use) => {
-    const createdUsers: string[] = [];
+	const createdUsers: string[] = [];
 
-    const seedUser = async (userData: Partial<User>) => {
-      const user = await seedDatabase('users', userData);
-      createdUsers.push(user.id); // Track for cleanup
-      return user;
-    };
+	const seedUser = async (userData: Partial<User>) => {
+	  const user = await seedDatabase('users', userData);
+	  createdUsers.push(user.id); // Track for cleanup
+	  return user;
+	};
 
-    await use(seedUser);
+	await use(seedUser);
 
-    // Auto-cleanup: Delete all users created during test
-    for (const userId of createdUsers) {
-      await deleteRecord('users', userId);
-    }
-    createdUsers.length = 0;
+	// Auto-cleanup: Delete all users created during test
+	for (const userId of createdUsers) {
+	  await deleteRecord('users', userId);
+	}
+	createdUsers.length = 0;
   },
 });
 
@@ -152,8 +152,8 @@ export const test = base.extend<DatabaseFixture>({
 test('admin can create user', async ({ page, seedUser }) => {
   // Create admin with unique data
   const admin = await seedUser({
-    email: faker.internet.email(), // Unique each run
-    role: 'admin',
+	email: faker.internet.email(), // Unique each run
+	role: 'admin',
   });
 
   await page.goto('/admin/users');
@@ -177,32 +177,32 @@ describe('Admin User Management', () => {
   const createdUserIds: string[] = [];
 
   afterEach(() => {
-    // Cleanup: Delete all users created during test
-    createdUserIds.forEach((userId) => {
-      cy.task('db:delete', { table: 'users', id: userId });
-    });
-    createdUserIds.length = 0;
+	// Cleanup: Delete all users created during test
+	createdUserIds.forEach((userId) => {
+	  cy.task('db:delete', { table: 'users', id: userId });
+	});
+	createdUserIds.length = 0;
   });
 
   it('should create user', () => {
-    const admin = createUser({ role: 'admin' });
-    const newUser = createUser(); // Unique data via faker
+	const admin = createUser({ role: 'admin' });
+	const newUser = createUser(); // Unique data via faker
 
-    cy.task('db:seed', { users: [admin] }).then((result: any) => {
-      createdUserIds.push(result.users[0].id);
-    });
+	cy.task('db:seed', { users: [admin] }).then((result: any) => {
+	  createdUserIds.push(result.users[0].id);
+	});
 
-    cy.visit('/admin/users');
-    cy.get('[data-cy="email"]').type(newUser.email);
-    cy.get('[data-cy="name"]').type(newUser.name);
-    cy.get('[data-cy="create-user"]').click();
+	cy.visit('/admin/users');
+	cy.get('[data-cy="email"]').type(newUser.email);
+	cy.get('[data-cy="name"]').type(newUser.name);
+	cy.get('[data-cy="create-user"]').click();
 
-    cy.contains('User created').should('be.visible');
+	cy.contains('User created').should('be.visible');
 
-    // Track for cleanup
-    cy.task('db:findByEmail', newUser.email).then((user: any) => {
-      createdUserIds.push(user.id);
-    });
+	// Track for cleanup
+	cy.task('db:findByEmail', newUser.email).then((user: any) => {
+	  createdUserIds.push(user.id);
+	});
   });
 });
 ```
@@ -287,40 +287,40 @@ test('create user with extraction helper', async ({ request }) => {
 // Cypress equivalent
 describe('User API', () => {
   it('should create user with explicit assertions', () => {
-    const userData = createUser({ email: 'test@example.com' });
+	const userData = createUser({ email: 'test@example.com' });
 
-    cy.request('POST', '/api/users', userData).then((response) => {
-      // All assertions visible in test
-      expect(response.status).to.equal(201);
-      expect(response.body.id).to.exist;
-      expect(response.body.email).to.equal(userData.email);
-      expect(response.body.name).to.equal(userData.name);
-      expect(response.body.role).to.equal('user');
-      expect(response.body.createdAt).to.exist;
-      expect(response.body.isActive).to.be.true;
-    });
+	cy.request('POST', '/api/users', userData).then((response) => {
+	  // All assertions visible in test
+	  expect(response.status).to.equal(201);
+	  expect(response.body.id).to.exist;
+	  expect(response.body.email).to.equal(userData.email);
+	  expect(response.body.name).to.equal(userData.name);
+	  expect(response.body.role).to.equal('user');
+	  expect(response.body.createdAt).to.exist;
+	  expect(response.body.isActive).to.be.true;
+	});
   });
 });
 
 // ✅ GOOD: Parametrized tests for soft assertions (bulk validation)
 test.describe('User creation validation', () => {
   const testCases = [
-    { field: 'email', value: 'test@example.com', expected: 'test@example.com' },
-    { field: 'name', value: 'Test User', expected: 'Test User' },
-    { field: 'role', value: 'admin', expected: 'admin' },
-    { field: 'isActive', value: true, expected: true },
+	{ field: 'email', value: 'test@example.com', expected: 'test@example.com' },
+	{ field: 'name', value: 'Test User', expected: 'Test User' },
+	{ field: 'role', value: 'admin', expected: 'admin' },
+	{ field: 'isActive', value: true, expected: true },
   ];
 
   for (const { field, value, expected } of testCases) {
-    test(`should set ${field} correctly`, async ({ request }) => {
-      const userData = createUser({ [field]: value });
+	test(`should set ${field} correctly`, async ({ request }) => {
+	  const userData = createUser({ [field]: value });
 
-      const response = await request.post('/api/users', { data: userData });
-      const user = await response.json();
+	  const response = await request.post('/api/users', { data: userData });
+	  const user = await response.json();
 
-      // Parametrized assertion - still explicit
-      expect(user[field]).toBe(expected);
-    });
+	  // Parametrized assertion - still explicit
+	  expect(user[field]).toBe(expected);
+	});
   }
 });
 ```
@@ -376,19 +376,19 @@ test('complete user journey - TOO LONG', async ({ page, request }) => {
 // playwright/support/fixtures/admin-fixture.ts
 export const test = base.extend({
   adminPage: async ({ page, request }, use) => {
-    // Shared setup: Login as admin
-    const admin = createUser({ role: 'admin' });
-    await request.post('/api/users', { data: admin });
+	// Shared setup: Login as admin
+	const admin = createUser({ role: 'admin' });
+	await request.post('/api/users', { data: admin });
 
-    await page.goto('/login');
-    await page.fill('[data-testid="email"]', admin.email);
-    await page.fill('[data-testid="password"]', 'password123');
-    await page.click('[data-testid="login"]');
-    await expect(page).toHaveURL('/dashboard');
+	await page.goto('/login');
+	await page.fill('[data-testid="email"]', admin.email);
+	await page.fill('[data-testid="password"]', 'password123');
+	await page.click('[data-testid="login"]');
+	await expect(page).toHaveURL('/dashboard');
 
-    await use(page); // Provide logged-in page
+	await use(page); // Provide logged-in page
 
-    // Cleanup handled by fixture
+	// Cleanup handled by fixture
   },
 });
 
@@ -512,36 +512,36 @@ test('user completes order - SLOW (4 min)', async ({ page }) => {
 test('user completes order', async ({ page, apiRequest }) => {
   // Step 1: API setup (parallel, 5 seconds total)
   const [user, product] = await Promise.all([
-    // Create user via API (fast)
-    apiRequest
-      .post('/api/users', {
-        data: createUser({
-          email: 'buyer@example.com',
-          emailVerified: true, // Skip verification
-        }),
-      })
-      .then((r) => r.json()),
+	// Create user via API (fast)
+	apiRequest
+	  .post('/api/users', {
+		data: createUser({
+		  email: 'buyer@example.com',
+		  emailVerified: true, // Skip verification
+		}),
+	  })
+	  .then((r) => r.json()),
 
-    // Create product via API (fast)
-    apiRequest
-      .post('/api/products', {
-        data: createProduct({
-          name: 'Widget',
-          price: 29.99,
-          stock: 10,
-        }),
-      })
-      .then((r) => r.json()),
+	// Create product via API (fast)
+	apiRequest
+	  .post('/api/products', {
+		data: createProduct({
+		  name: 'Widget',
+		  price: 29.99,
+		  stock: 10,
+		}),
+	  })
+	  .then((r) => r.json()),
   ]);
 
   // Step 2: Auth setup via storage state (instant, 0 seconds)
   await page.context().addCookies([
-    {
-      name: 'auth_token',
-      value: user.token,
-      domain: 'localhost',
-      path: '/',
-    },
+	{
+	  name: 'auth_token',
+	  value: user.token,
+	  domain: 'localhost',
+	  path: '/',
+	},
   ]);
 
   // Step 3: Network-first interception BEFORE navigation (10 seconds)
@@ -569,33 +569,33 @@ test('user completes order', async ({ page, apiRequest }) => {
 // Cypress equivalent
 describe('Order Flow', () => {
   it('should complete purchase quickly', () => {
-    // Step 1: API setup (parallel, fast)
-    const user = createUser({ emailVerified: true });
-    const product = createProduct({ name: 'Widget', price: 29.99 });
+	// Step 1: API setup (parallel, fast)
+	const user = createUser({ emailVerified: true });
+	const product = createProduct({ name: 'Widget', price: 29.99 });
 
-    cy.task('db:seed', { users: [user], products: [product] });
+	cy.task('db:seed', { users: [user], products: [product] });
 
-    // Step 2: Auth setup via session (instant)
-    cy.setCookie('auth_token', user.token);
+	// Step 2: Auth setup via session (instant)
+	cy.setCookie('auth_token', user.token);
 
-    // Step 3: Network-first interception
-    cy.intercept('POST', '**/api/cart').as('addToCart');
-    cy.intercept('POST', '**/api/orders').as('createOrder');
+	// Step 3: Network-first interception
+	cy.intercept('POST', '**/api/cart').as('addToCart');
+	cy.intercept('POST', '**/api/orders').as('createOrder');
 
-    cy.visit(`/products/${product.id}`);
-    cy.get('[data-cy="add-to-cart"]').click();
-    cy.wait('@addToCart'); // Deterministic wait
+	cy.visit(`/products/${product.id}`);
+	cy.get('[data-cy="add-to-cart"]').click();
+	cy.wait('@addToCart'); // Deterministic wait
 
-    // Step 4: Checkout
-    cy.visit('/checkout');
-    cy.get('[data-cy="credit-card"]').type('4111111111111111');
-    cy.get('[data-cy="cvv"]').type('123');
-    cy.get('[data-cy="expiry"]').type('12/25');
-    cy.get('[data-cy="submit-order"]').click();
-    cy.wait('@createOrder'); // Deterministic wait
+	// Step 4: Checkout
+	cy.visit('/checkout');
+	cy.get('[data-cy="credit-card"]').type('4111111111111111');
+	cy.get('[data-cy="cvv"]').type('123');
+	cy.get('[data-cy="expiry"]').type('12/25');
+	cy.get('[data-cy="submit-order"]').click();
+	cy.wait('@createOrder'); // Deterministic wait
 
-    cy.contains('Order Confirmed').should('be.visible');
-    cy.contains(`Order #${product.id}`).should('be.visible');
+	cy.contains('Order Confirmed').should('be.visible');
+	cy.contains(`Order #${product.id}`).should('be.visible');
   });
 });
 

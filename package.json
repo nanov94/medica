@@ -1,0 +1,28 @@
+{
+  "name": "medica",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Medica monorepo bootstrap",
+  "workspaces": [
+	"apps/*",
+	"packages/*"
+  ],
+  "scripts": {
+	"lint": "npm run lint --workspaces --if-present",
+	"typecheck": "npm run typecheck --workspaces --if-present",
+	"build": "npm run build --workspaces --if-present",
+	"test": "npm run test --workspaces --if-present",
+	"secrets:cf:backend-api": "powershell -ExecutionPolicy Bypass -File ./scripts/set-cloudflare-secrets.ps1 -Service backend-api",
+	"secrets:cf:docs-service": "powershell -ExecutionPolicy Bypass -File ./scripts/set-cloudflare-secrets.ps1 -Service docs-service",
+	"secrets:cf:telegram-bot": "powershell -ExecutionPolicy Bypass -File ./scripts/set-cloudflare-secrets.ps1 -Service telegram-bot",
+	"secrets:cf:all": "npm run secrets:cf:backend-api && npm run secrets:cf:docs-service && npm run secrets:cf:telegram-bot"
+  },
+  "devDependencies": {
+	"@eslint/js": "^9.30.0",
+	"@types/node": "^22.16.0",
+	"eslint": "^9.30.0",
+	"globals": "^16.3.0",
+	"typescript": "^5.8.3",
+	"typescript-eslint": "^8.35.0"
+  }
+}

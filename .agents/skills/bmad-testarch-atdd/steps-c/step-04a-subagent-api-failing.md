@@ -72,36 +72,36 @@ import { test, expect } from '@playwright/test';
 
 test.describe('[Story Name] API Tests (ATDD)', () => {
   test.skip('[P0] should register new user successfully', async ({ request }) => {
-    // THIS TEST WILL FAIL - Endpoint not implemented yet
-    const response = await request.post('/api/users/register', {
-      data: {
-        email: 'newuser@example.com',
-        password: 'SecurePass123!',
-      },
-    });
+	// THIS TEST WILL FAIL - Endpoint not implemented yet
+	const response = await request.post('/api/users/register', {
+	  data: {
+		email: 'newuser@example.com',
+		password: 'SecurePass123!',
+	  },
+	});
 
-    // Expect 201 but will get 404 (endpoint doesn't exist)
-    expect(response.status()).toBe(201);
+	// Expect 201 but will get 404 (endpoint doesn't exist)
+	expect(response.status()).toBe(201);
 
-    const user = await response.json();
-    expect(user).toMatchObject({
-      id: expect.any(Number),
-      email: 'newuser@example.com',
-    });
+	const user = await response.json();
+	expect(user).toMatchObject({
+	  id: expect.any(Number),
+	  email: 'newuser@example.com',
+	});
   });
 
   test.skip('[P1] should return 400 if email exists', async ({ request }) => {
-    // THIS TEST WILL FAIL - Endpoint not implemented yet
-    const response = await request.post('/api/users/register', {
-      data: {
-        email: 'existing@example.com',
-        password: 'SecurePass123!',
-      },
-    });
+	// THIS TEST WILL FAIL - Endpoint not implemented yet
+	const response = await request.post('/api/users/register', {
+	  data: {
+		email: 'existing@example.com',
+		password: 'SecurePass123!',
+	  },
+	});
 
-    expect(response.status()).toBe(400);
-    const error = await response.json();
-    expect(error.message).toContain('Email already exists');
+	expect(response.status()).toBe(400);
+	const error = await response.json();
+	expect(error.message).toContain('Email already exists');
   });
 });
 ```
@@ -158,27 +158,27 @@ When generating Pact consumer contract tests in the ATDD red phase, provider scr
  */
 test.skip('[P0] should generate consumer contract for user registration', async () => {
   await provider
-    .given('no users exist')
-    .uponReceiving('a request to register a new user')
-    .withRequest({
-      method: 'POST',
-      path: '/api/v2/users/register',
-      headers: { 'Content-Type': 'application/json' },
-      body: { email: 'newuser@example.com', password: 'SecurePass123!' },
-    })
-    .willRespondWith({
-      status: 201,
-      headers: { 'Content-Type': 'application/json' },
-      body: like({
-        id: integer(1),
-        email: string('newuser@example.com'),
-        createdAt: string('2025-01-15T10:00:00Z'),
-      }),
-    })
-    .executeTest(async (mockServer) => {
-      const result = await registerUser({ email: 'newuser@example.com', password: 'SecurePass123!' }, { baseUrl: mockServer.url });
-      expect(result.id).toEqual(expect.any(Number));
-    });
+	.given('no users exist')
+	.uponReceiving('a request to register a new user')
+	.withRequest({
+	  method: 'POST',
+	  path: '/api/v2/users/register',
+	  headers: { 'Content-Type': 'application/json' },
+	  body: { email: 'newuser@example.com', password: 'SecurePass123!' },
+	})
+	.willRespondWith({
+	  status: 201,
+	  headers: { 'Content-Type': 'application/json' },
+	  body: like({
+		id: integer(1),
+		email: string('newuser@example.com'),
+		createdAt: string('2025-01-15T10:00:00Z'),
+	  }),
+	})
+	.executeTest(async (mockServer) => {
+	  const result = await registerUser({ email: 'newuser@example.com', password: 'SecurePass123!' }, { baseUrl: mockServer.url });
+	  expect(result.id).toEqual(expect.any(Number));
+	});
 });
 ```
 
@@ -210,31 +210,31 @@ Write JSON to temp file: `/tmp/tea-atdd-api-tests-{{timestamp}}.json`
   "success": true,
   "subagent": "atdd-api-tests",
   "tests": [
-    {
-      "file": "tests/api/user-registration.spec.ts",
-      "content": "[full TypeScript test file content with test.skip()]",
-      "description": "ATDD API test scaffolds for user registration (RED PHASE)",
-      "expected_to_fail": true,
-      "acceptance_criteria_covered": [
-        "User can register with email/password",
-        "System returns 201 on success",
-        "System returns 400 if email exists"
-      ],
-      "priority_coverage": {
-        "P0": 1,
-        "P1": 2,
-        "P2": 0,
-        "P3": 0
-      }
-    }
+	{
+	  "file": "tests/api/user-registration.spec.ts",
+	  "content": "[full TypeScript test file content with test.skip()]",
+	  "description": "ATDD API test scaffolds for user registration (RED PHASE)",
+	  "expected_to_fail": true,
+	  "acceptance_criteria_covered": [
+		"User can register with email/password",
+		"System returns 201 on success",
+		"System returns 400 if email exists"
+	  ],
+	  "priority_coverage": {
+		"P0": 1,
+		"P1": 2,
+		"P2": 0,
+		"P3": 0
+	  }
+	}
   ],
   "fixture_needs": ["userDataFactory"],
   "knowledge_fragments_used": [
-    "api-request",
-    "data-factories",
-    "api-testing-patterns",
-    "pactjs-utils-consumer-helpers",
-    "pact-consumer-di"
+	"api-request",
+	"data-factories",
+	"api-testing-patterns",
+	"pactjs-utils-consumer-helpers",
+	"pact-consumer-di"
   ],
   "test_count": 3,
   "tdd_phase": "RED",
@@ -251,7 +251,7 @@ Write JSON to temp file: `/tmp/tea-atdd-api-tests-{{timestamp}}.json`
   "subagent": "atdd-api-tests",
   "error": "Error message describing what went wrong",
   "partial_output": {
-    /* any tests generated before error */
+	/* any tests generated before error */
   }
 }
 ```

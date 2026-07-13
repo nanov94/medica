@@ -110,40 +110,40 @@ process.env.PW_NET_MODE = 'playback';
 
 test.describe('Movie CRUD - offline with network recorder', () => {
   test.beforeEach(async ({ page, networkRecorder, context }) => {
-    await networkRecorder.setup(context);
-    await page.goto('/');
+	await networkRecorder.setup(context);
+	await page.goto('/');
   });
 
   test('should add, edit, delete movie browser-only', async ({ page, interceptNetworkCall }) => {
-    // Create
-    await page.fill('#movie-name', 'Inception');
-    await page.fill('#year', '2010');
-    await page.click('#add-movie');
+	// Create
+	await page.fill('#movie-name', 'Inception');
+	await page.fill('#year', '2010');
+	await page.click('#add-movie');
 
-    // Verify create (reads from stateful HAR)
-    await expect(page.getByText('Inception')).toBeVisible();
+	// Verify create (reads from stateful HAR)
+	await expect(page.getByText('Inception')).toBeVisible();
 
-    // Update
-    await page.getByText('Inception').click();
-    await page.fill('#movie-name', "Inception Director's Cut");
+	// Update
+	await page.getByText('Inception').click();
+	await page.fill('#movie-name', "Inception Director's Cut");
 
-    const updateCall = interceptNetworkCall({
-      method: 'PUT',
-      url: '/movies/*',
-    });
+	const updateCall = interceptNetworkCall({
+	  method: 'PUT',
+	  url: '/movies/*',
+	});
 
-    await page.click('#save');
-    await updateCall; // Wait for update
+	await page.click('#save');
+	await updateCall; // Wait for update
 
-    // Verify update (HAR reflects state change!)
-    await page.click('#back');
-    await expect(page.getByText("Inception Director's Cut")).toBeVisible();
+	// Verify update (HAR reflects state change!)
+	await page.click('#back');
+	await expect(page.getByText("Inception Director's Cut")).toBeVisible();
 
-    // Delete
-    await page.click(`[data-testid="delete-Inception Director's Cut"]`);
+	// Delete
+	await page.click(`[data-testid="delete-Inception Director's Cut"]`);
 
-    // Verify delete (HAR reflects removal!)
-    await expect(page.getByText("Inception Director's Cut")).not.toBeVisible();
+	// Verify delete (HAR reflects removal!)
+	await expect(page.getByText("Inception Director's Cut")).not.toBeVisible();
   });
 });
 ```
@@ -162,7 +162,7 @@ test.describe('Movie CRUD - offline with network recorder', () => {
 ```typescript
 await networkRecorder.setup(context, {
   recording: {
-    urlFilter: /\/api\//, // Only record API calls, ignore static assets
+	urlFilter: /\/api\//, // Only record API calls, ignore static assets
   },
 });
 ```
@@ -172,7 +172,7 @@ await networkRecorder.setup(context, {
 ```typescript
 await networkRecorder.setup(context, {
   playback: {
-    fallback: true, // Fall back to live requests if HAR entry missing
+	fallback: true, // Fall back to live requests if HAR entry missing
   },
 });
 ```
@@ -182,9 +182,9 @@ await networkRecorder.setup(context, {
 ```typescript
 await networkRecorder.setup(context, {
   harFile: {
-    harDir: 'recordings/api-calls',
-    baseName: 'user-journey',
-    organizeByTestFile: false, // Optional: flatten directory structure
+	harDir: 'recordings/api-calls',
+	baseName: 'user-journey',
+	organizeByTestFile: false, // Optional: flatten directory structure
   },
 });
 ```
@@ -203,7 +203,7 @@ await networkRecorder.setup(context, {
 ```typescript
 await networkRecorder.setup(context, {
   recording: {
-    content: 'embed', // Store content inline (default)
+	content: 'embed', // Store content inline (default)
   },
 });
 ```
@@ -224,7 +224,7 @@ await networkRecorder.setup(context, {
 ```typescript
 await networkRecorder.setup(context, {
   recording: {
-    content: 'attach', // Store content separately
+	content: 'attach', // Store content separately
   },
 });
 ```
@@ -259,13 +259,13 @@ await networkRecorder.setup(context, {
 ```typescript
 await networkRecorder.setup(context, {
   playback: {
-    urlMapping: {
-      hostMapping: {
-        'preview.example.com': 'dev.example.com',
-        'staging.example.com': 'dev.example.com',
-        'localhost:3000': 'dev.example.com',
-      },
-    },
+	urlMapping: {
+	  hostMapping: {
+		'preview.example.com': 'dev.example.com',
+		'staging.example.com': 'dev.example.com',
+		'localhost:3000': 'dev.example.com',
+	  },
+	},
   },
 });
 ```
@@ -275,12 +275,12 @@ await networkRecorder.setup(context, {
 ```typescript
 await networkRecorder.setup(context, {
   playback: {
-    urlMapping: {
-      patterns: [
-        // Map any preview-XXXX subdomain to dev
-        { match: /preview-\d+\.example\.com/, replace: 'dev.example.com' },
-      ],
-    },
+	urlMapping: {
+	  patterns: [
+		// Map any preview-XXXX subdomain to dev
+		{ match: /preview-\d+\.example\.com/, replace: 'dev.example.com' },
+	  ],
+	},
   },
 });
 ```
@@ -290,9 +290,9 @@ await networkRecorder.setup(context, {
 ```typescript
 await networkRecorder.setup(context, {
   playback: {
-    urlMapping: {
-      mapUrl: (url) => url.replace('staging.example.com', 'dev.example.com'),
-    },
+	urlMapping: {
+	  mapUrl: (url) => url.replace('staging.example.com', 'dev.example.com'),
+	},
   },
 });
 ```
@@ -302,17 +302,17 @@ await networkRecorder.setup(context, {
 ```typescript
 await networkRecorder.setup(context, {
   playback: {
-    urlMapping: {
-      hostMapping: {
-        'localhost:3000': 'admin.example.com',
-        'admin-staging.example.com': 'admin.example.com',
-        'admin.example.com': 'admin.example.com',
-      },
-      patterns: [
-        { match: /admin-\d+\.example\.com/, replace: 'admin.example.com' },
-        { match: /admin-staging-pr-\w+-\d\.example\.com/, replace: 'admin.example.com' },
-      ],
-    },
+	urlMapping: {
+	  hostMapping: {
+		'localhost:3000': 'admin.example.com',
+		'admin-staging.example.com': 'admin.example.com',
+		'admin.example.com': 'admin.example.com',
+	  },
+	  patterns: [
+		{ match: /admin-\d+\.example\.com/, replace: 'admin.example.com' },
+		{ match: /admin-staging-pr-\w+-\d\.example\.com/, replace: 'admin.example.com' },
+	  ],
+	},
   },
 });
 ```
@@ -389,21 +389,21 @@ The `cleanup()` method performs memory and resource cleanup - **it does NOT dele
 ```typescript
 type NetworkRecorderConfig = {
   harFile?: {
-    harDir?: string; // Directory for HAR files (default: 'har-files')
-    baseName?: string; // Base name for HAR files (default: 'network-traffic')
-    organizeByTestFile?: boolean; // Organize by test file (default: true)
+	harDir?: string; // Directory for HAR files (default: 'har-files')
+	baseName?: string; // Base name for HAR files (default: 'network-traffic')
+	organizeByTestFile?: boolean; // Organize by test file (default: true)
   };
 
   recording?: {
-    content?: 'embed' | 'attach'; // Response content handling (default: 'embed')
-    urlFilter?: string | RegExp; // URL filter for recording
-    update?: boolean; // Update existing HAR files (default: false)
+	content?: 'embed' | 'attach'; // Response content handling (default: 'embed')
+	urlFilter?: string | RegExp; // URL filter for recording
+	update?: boolean; // Update existing HAR files (default: false)
   };
 
   playback?: {
-    fallback?: boolean; // Fall back to live requests (default: false)
-    urlFilter?: string | RegExp; // URL filter for playback
-    updateMode?: boolean; // Update mode during playback (default: false)
+	fallback?: boolean; // Fall back to live requests (default: false)
+	urlFilter?: string | RegExp; // URL filter for playback
+	updateMode?: boolean; // Update mode during playback (default: false)
   };
 
   forceMode?: 'record' | 'playback' | 'disabled';
@@ -470,8 +470,8 @@ test('use both utilities', async ({ page, context, networkRecorder, interceptNet
   await networkRecorder.setup(context);
 
   const createCall = interceptNetworkCall({
-    method: 'POST',
-    url: '/api/movies',
+	method: 'POST',
+	url: '/api/movies',
   });
 
   await page.click('#add-movie');

@@ -21,10 +21,10 @@ This skill was consolidated into `bmad-architecture`. It is retained as a thin c
 
    - **Intent:** `create` — skip `bmad-architecture`'s usual intent detection step.
    - **Pre-resolved legacy customization** — use these in place of resolving from `bmad-architecture`'s own `customize.toml` for the four legacy fields. For everything else (`spine_template`, `spine_output_path`, `run_folder_pattern`, `doc_standards`, `external_sources`, `external_handoffs`, `finalize_reviewers`), use `bmad-architecture`'s own defaults and overrides as normal:
-     - `activation_steps_prepend` = the resolved value from step 1
-     - `activation_steps_append` = the resolved value from step 1
-     - `persistent_facts` = the resolved value from step 1
-     - `on_complete` = the resolved value from step 1
+	 - `activation_steps_prepend` = the resolved value from step 1
+	 - `activation_steps_append` = the resolved value from step 1
+	 - `persistent_facts` = the resolved value from step 1
+	 - `on_complete` = the resolved value from step 1
    - **Original user input:** forward whatever the user said when invoking this skill verbatim.
 
    `bmad-architecture` takes the workflow from here. Do not execute any further steps in this shim.

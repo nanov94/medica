@@ -20,12 +20,12 @@ commits the migrated ledger after validating it.
 
   ```json
   {
-    "key": "<stable identity — echo it back in your mapping>",
-    "id": "<native id like W2 / D-CAP-001, or empty>",
-    "title": "<cleaned one-line title>",
-    "section": "<enclosing heading text>",
-    "done": true,
-    "severity": "high"
+	"key": "<stable identity — echo it back in your mapping>",
+	"id": "<native id like W2 / D-CAP-001, or empty>",
+	"title": "<cleaned one-line title>",
+	"section": "<enclosing heading text>",
+	"done": true,
+	"severity": "high"
   }
   ```
 
@@ -48,18 +48,18 @@ commits the migrated ledger after validating it.
    from the highest existing `DW-<n>` (start at DW-1 when none exist), in
    the items' original file order. Per item:
    - `### DW-<n>: <title>` — the manifest title, refined from the original
-     bullet when it improves clarity.
+	 bullet when it improves clarity.
    - `origin: migrated from legacy ledger ("<section>"), <today>` — keep the
-     original review/date context from the section text.
+	 original review/date context from the section text.
    - `location:` — extract a file/component from the original text, else `n/a`.
    - `severity:` — the manifest severity; omit the line when null.
    - `reason:` — the substance of the original bullet, condensed but lossless
-     enough that a future dev session can act on it. Long forensic detail may
-     follow as body lines under the fields.
+	 enough that a future dev session can act on it. Long forensic detail may
+	 follow as body lines under the fields.
    - `status: open`, or for done items `status: done <date>` using the
-     original completion date when recoverable (else today), plus a
-     `resolution:` line carrying the original resolution text when one
-     exists (e.g. the text after `→` or a `**Resolution:**` field).
+	 original completion date when recoverable (else today), plus a
+	 `resolution:` line carrying the original resolution text when one
+	 exists (e.g. the text after `→` or a `**Resolution:**` field).
 4. Two manifest items describing the same underlying issue (e.g. a duplicate
    `W1` re-raised in a later review) may merge into ONE DW entry — map both
    keys to the same `dw_id`. Merge only when their `done` flags match.

@@ -32,15 +32,15 @@ import type { StateHandlers } from '@seontechnologies/pactjs-utils';
 
 const stateHandlers: StateHandlers = {
   'movie with id 1 exists': {
-    setup: async (params) => {
-      await db.seed({ movies: [{ id: params?.id ?? 1, name: 'Inception' }] });
-    },
-    teardown: async () => {
-      await db.clean('movies');
-    },
+	setup: async (params) => {
+	  await db.seed({ movies: [{ id: params?.id ?? 1, name: 'Inception' }] });
+	},
+	teardown: async () => {
+	  await db.clean('movies');
+	},
   },
   'no movies exist': async () => {
-    await db.clean('movies');
+	await db.clean('movies');
   },
 };
 
@@ -58,7 +58,7 @@ const opts = buildVerifierOptions({
   includeMainAndDeployed: process.env.PACT_BREAKING_CHANGE !== 'true',
   stateHandlers,
   requestFilter: createRequestFilter({
-    tokenGenerator: () => process.env.TEST_AUTH_TOKEN ?? 'test-token',
+	tokenGenerator: () => process.env.TEST_AUTH_TOKEN ?? 'test-token',
   }),
 });
 
@@ -89,9 +89,9 @@ const opts = buildVerifierOptions({
   // Specify local pact files directly — skips broker entirely
   pactUrls: ['./pacts/movie-web-SampleMoviesAPI.json'],
   stateHandlers: {
-    'movie exists': async (params) => {
-      await db.seed({ movies: [{ id: params?.id }] });
-    },
+	'movie exists': async (params) => {
+	  await db.seed({ movies: [{ id: params?.id }] });
+	},
   },
 });
 
@@ -109,22 +109,22 @@ const opts = buildMessageVerifierOptions({
   includeMainAndDeployed: process.env.PACT_BREAKING_CHANGE !== 'true',
   // Message handlers return the message content that the provider would produce
   messageProviders: {
-    'an order created event': async () => ({
-      orderId: 'order-123',
-      userId: 'user-456',
-      items: [{ productId: 'prod-789', quantity: 2 }],
-      createdAt: new Date().toISOString(),
-    }),
-    'an order cancelled event': async () => ({
-      orderId: 'order-123',
-      reason: 'customer_request',
-      cancelledAt: new Date().toISOString(),
-    }),
+	'an order created event': async () => ({
+	  orderId: 'order-123',
+	  userId: 'user-456',
+	  items: [{ productId: 'prod-789', quantity: 2 }],
+	  createdAt: new Date().toISOString(),
+	}),
+	'an order cancelled event': async () => ({
+	  orderId: 'order-123',
+	  reason: 'customer_request',
+	  cancelledAt: new Date().toISOString(),
+	}),
   },
   stateHandlers: {
-    'order exists': async (params) => {
-      await db.seed({ orders: [{ id: params?.orderId }] });
-    },
+	'order exists': async (params) => {
+	  await db.seed({ orders: [{ id: params?.orderId }] });
+	},
   },
 });
 
@@ -162,7 +162,7 @@ const opts = buildVerifierOptions({
   port: '3001',
   includeMainAndDeployed: !isBreakingChange, // false during breaking changes
   stateHandlers: {
-    /* ... */
+	/* ... */
   },
 });
 // When includeMainAndDeployed is false (breaking change):
@@ -232,20 +232,20 @@ import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
-    environment: 'node',
-    include: ['tests/contract/**/*.spec.ts'],
-    testTimeout: 60000,
-    // MANDATORY for multi-file provider verification.
-    // The Pact Rust FFI backing the Verifier holds process-wide state; parallel workers corrupt it
-    // and produce flaky verification results / "Unable to get the MessageHandle" errors.
-    // This is especially important for message providers (Kafka/async) where verifier construction
-    // allocates native handles per file — singleFork keeps them in one process so state is coherent.
-    pool: 'forks',
-    poolOptions: {
-      forks: {
-        singleFork: true,
-      },
-    },
+	environment: 'node',
+	include: ['tests/contract/**/*.spec.ts'],
+	testTimeout: 60000,
+	// MANDATORY for multi-file provider verification.
+	// The Pact Rust FFI backing the Verifier holds process-wide state; parallel workers corrupt it
+	// and produce flaky verification results / "Unable to get the MessageHandle" errors.
+	// This is especially important for message providers (Kafka/async) where verifier construction
+	// allocates native handles per file — singleFork keeps them in one process so state is coherent.
+	pool: 'forks',
+	poolOptions: {
+	  forks: {
+		singleFork: true,
+	  },
+	},
   },
 });
 ```
@@ -262,9 +262,9 @@ export default defineConfig({
 
   ```json
   {
-    "scripts": {
-      "test:pact:provider": "vitest run --config vitest.config.contract.ts"
-    }
+	"scripts": {
+	  "test:pact:provider": "vitest run --config vitest.config.contract.ts"
+	}
   }
   ```
 
@@ -315,16 +315,16 @@ const opts: VerifierOptions = {
   providerVersion: process.env.GIT_SHA || process.env.GITHUB_SHA || 'dev',
   providerVersionBranch: process.env.GITHUB_HEAD_REF || process.env.GITHUB_REF_NAME,
   consumerVersionSelectors:
-    process.env.PACT_BREAKING_CHANGE === 'true'
-      ? [{ matchingBranch: true }]
-      : [{ matchingBranch: true }, { mainBranch: true }, { deployedOrReleased: true }],
+	process.env.PACT_BREAKING_CHANGE === 'true'
+	  ? [{ matchingBranch: true }]
+	  : [{ matchingBranch: true }, { mainBranch: true }, { deployedOrReleased: true }],
   pactUrls: process.env.PACT_PAYLOAD_URL ? [process.env.PACT_PAYLOAD_URL] : undefined,
   stateHandlers: {
-    /* ... */
+	/* ... */
   },
   requestFilter: (req, res, next) => {
-    req.headers['authorization'] = `Bearer ${process.env.TEST_TOKEN}`;
-    next();
+	req.headers['authorization'] = `Bearer ${process.env.TEST_TOKEN}`;
+	next();
   },
 };
 ```
@@ -338,10 +338,10 @@ const opts = buildVerifierOptions({
   port: '3001',
   includeMainAndDeployed: process.env.PACT_BREAKING_CHANGE !== 'true',
   stateHandlers: {
-    /* ... */
+	/* ... */
   },
   requestFilter: createRequestFilter({
-    tokenGenerator: () => process.env.TEST_TOKEN ?? 'test-token',
+	tokenGenerator: () => process.env.TEST_TOKEN ?? 'test-token',
   }),
 });
 ```
@@ -370,9 +370,9 @@ const opts = buildVerifierOptions({
 import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
-    environment: 'node',
-    include: ['tests/contract/**/*.spec.ts'],
-    // NO pool/singleFork config — defaults to parallel file workers
+	environment: 'node',
+	include: ['tests/contract/**/*.spec.ts'],
+	// NO pool/singleFork config — defaults to parallel file workers
   },
 });
 // Symptoms: "Unable to get the MessageHandle", non-deterministic verification pass/fail,
@@ -386,10 +386,10 @@ export default defineConfig({
 import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
-    environment: 'node',
-    include: ['tests/contract/**/*.spec.ts'],
-    pool: 'forks',
-    poolOptions: { forks: { singleFork: true } },
+	environment: 'node',
+	include: ['tests/contract/**/*.spec.ts'],
+	pool: 'forks',
+	poolOptions: { forks: { singleFork: true } },
   },
 });
 ```

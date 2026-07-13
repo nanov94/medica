@@ -47,7 +47,7 @@ When invoked headless, do not ask. Complete the intent using what is provided, w
   "memlog": "{doc_workspace}/.memlog.md",
   "open_questions": [],
   "external_handoffs": [
-    {"directive": "Confluence upload", "tool": "corp:confluence_upload", "url": "https://confluence.corp/PROD/123", "status": "ok"}
+	{"directive": "Confluence upload", "tool": "corp:confluence_upload", "url": "https://confluence.corp/PROD/123", "status": "ok"}
   ]
 }
 ```

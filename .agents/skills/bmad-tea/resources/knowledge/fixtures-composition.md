@@ -53,14 +53,14 @@ test('all utilities available', async ({
 }) => {
   // All fixtures available in single test signature
   const { body } = await apiRequest({
-    method: 'GET',
-    path: '/api/protected',
-    headers: { Authorization: `Bearer ${authToken}` },
+	method: 'GET',
+	path: '/api/protected',
+	headers: { Authorization: `Bearer ${authToken}` },
   });
 
   await recurse(
-    () => apiRequest({ method: 'GET', path: `/status/${body.id}` }),
-    (res) => res.body.ready === true,
+	() => apiRequest({ method: 'GET', path: `/status/${body.id}` }),
+	(res) => res.body.ready === true,
   );
 });
 ```
@@ -87,18 +87,18 @@ import { seedDatabase } from './helpers/db-seeder';
 export const test = base.extend({
   // Custom fixture 1: Auto-seeded user
   testUser: async ({ request }, use) => {
-    const user = await createUser({ role: 'admin' });
-    await seedDatabase('users', [user]);
-    await use(user);
-    // Cleanup happens automatically
+	const user = await createUser({ role: 'admin' });
+	await seedDatabase('users', [user]);
+	await use(user);
+	// Cleanup happens automatically
   },
 
   // Custom fixture 2: Database helpers
   db: async ({}, use) => {
-    await use({
-      seed: seedDatabase,
-      clear: () => seedDatabase.truncate(),
-    });
+	await use({
+	  seed: seedDatabase,
+	  clear: () => seedDatabase.truncate(),
+	});
   },
 });
 
@@ -129,9 +129,9 @@ test('using mixed fixtures', async ({
 }) => {
   // Use playwright-utils
   const { body } = await apiRequest({
-    method: 'GET',
-    path: `/api/users/${testUser.id}`,
-    headers: { Authorization: `Bearer ${authToken}` },
+	method: 'GET',
+	path: `/api/users/${testUser.id}`,
+	headers: { Authorization: `Bearer ${authToken}` },
   });
 
   // Use custom fixture
@@ -217,8 +217,8 @@ import { test, expect } from '../support/merged-fixtures';
 // Override auth options for entire file
 test.use({
   authOptions: {
-    userIdentifier: 'admin',
-    environment: 'staging',
+	userIdentifier: 'admin',
+	environment: 'staging',
   },
 });
 
@@ -229,14 +229,14 @@ test('uses admin on staging', async ({ authToken }) => {
 // Override for specific describe block
 test.describe('manager tests', () => {
   test.use({
-    authOptions: {
-      userIdentifier: 'manager',
-    },
+	authOptions: {
+	  userIdentifier: 'manager',
+	},
   });
 
   test('manager can access reports', async ({ page }) => {
-    // Uses manager token
-    await page.goto('/reports');
+	// Uses manager token
+	await page.goto('/reports');
   });
 });
 ```
@@ -302,12 +302,12 @@ playwright/
 │   └── utils/
 │       └── factories/
 └── tests/
-    ├── api/
-    │   └── users.spec.ts          # import { test } from '../../support/merged-fixtures'
-    ├── e2e/
-    │   └── login.spec.ts          # import { test } from '../../support/merged-fixtures'
-    └── component/
-        └── button.spec.ts         # import { test } from '../../support/merged-fixtures'
+	├── api/
+	│   └── users.spec.ts          # import { test } from '../../support/merged-fixtures'
+	├── e2e/
+	│   └── login.spec.ts          # import { test } from '../../support/merged-fixtures'
+	└── component/
+		└── button.spec.ts         # import { test } from '../../support/merged-fixtures'
 ```
 
 ## Benefits of Fixture Composition

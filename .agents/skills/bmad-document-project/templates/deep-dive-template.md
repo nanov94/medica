@@ -150,7 +150,7 @@
   - Method: {{method}}
   - Authentication: {{auth_requirement}}
   - Response: {{response_schema}}
-    {{/each}}
+	{{/each}}
 
 ### APIs Exposed
 
@@ -160,7 +160,7 @@
   - Method: {{method}}
   - Request: {{request_schema}}
   - Response: {{response_schema}}
-    {{/each}}
+	{{/each}}
 
 ### Shared State
 
@@ -169,7 +169,7 @@
 - **{{state_name}}**: {{state_description}}
   - Type: {{state_type}}
   - Accessed By: {{accessors}}
-    {{/each}}
+	{{/each}}
 
 ### Events
 
@@ -178,7 +178,7 @@
 - **{{event_name}}**: {{event_description}}
   - Type: {{publish_or_subscribe}}
   - Payload: {{payload_schema}}
-    {{/each}}
+	{{/each}}
 
 ### Database Access
 
@@ -187,7 +187,7 @@
 - **{{table_name}}**: {{operation_type}}
   - Queries: {{query_patterns}}
   - Indexes Used: {{indexes}}
-    {{/each}}
+	{{/each}}
 
 ## Dependency Graph
 
@@ -236,7 +236,7 @@
   - Tests: {{test_count}}
   - Approach: {{test_approach}}
   - Mocking Strategy: {{mocking_strategy}}
-    {{/each}}
+	{{/each}}
 
 ### Test Utilities Available
 
@@ -261,7 +261,7 @@
 - **{{feature_name}}** (`{{feature_path}}`)
   - Similarity: {{similarity_description}}
   - Can Reference For: {{reference_use_case}}
-    {{/each}}
+	{{/each}}
 
 ### Reusable Utilities Available
 
@@ -270,7 +270,7 @@
 - **{{utility_name}}** (`{{utility_path}}`)
   - Purpose: {{utility_purpose}}
   - How to Use: {{usage_example}}
-    {{/each}}
+	{{/each}}
 
 ### Patterns to Follow
 
@@ -335,7 +335,7 @@
 {{#each testing_checklist_items}}
 
 - [ ] {{checklist_item}}
-      {{/each}}
+	  {{/each}}
 
 ---
 

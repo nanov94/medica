@@ -54,13 +54,13 @@ await pact
   .uponReceiving('a request to add a new movie')
   .withRequest('POST', '/movies', setJsonContent({ body: movieWithoutId }))
   .willRespondWith(
-    200,
-    setJsonContent({
-      body: {
-        status: 200,
-        data: { id: integer(), ...propMatcherNoId(movieWithoutId) },
-      },
-    }),
+	200,
+	setJsonContent({
+	  body: {
+		status: 200,
+		data: { id: integer(), ...propMatcherNoId(movieWithoutId) },
+	  },
+	}),
   );
 ```
 
@@ -75,13 +75,13 @@ await pact
   .uponReceiving('a request to add a new movie')
   .withRequest('POST', '/movies', setJsonContent({ body: movieWithoutId }))
   .willRespondWith(
-    200,
-    setJsonContent({
-      body: {
-        status: 200,
-        data: zodToPactMatchers(ConsumerMovieSchema, { id: 1, ...movieWithoutId }),
-      },
-    }),
+	200,
+	setJsonContent({
+	  body: {
+		status: 200,
+		data: zodToPactMatchers(ConsumerMovieSchema, { id: 1, ...movieWithoutId }),
+	  },
+	}),
   );
 ```
 
@@ -102,13 +102,13 @@ await pact
   .uponReceiving('a request for all movies')
   .withRequest('GET', '/movies')
   .willRespondWith(
-    200,
-    setJsonContent({
-      body: {
-        status: 200,
-        data: eachLike(zodToPactMatchers(ConsumerMovieSchema, movie) as Parameters<typeof eachLike>[0]),
-      },
-    }),
+	200,
+	setJsonContent({
+	  body: {
+		status: 200,
+		data: eachLike(zodToPactMatchers(ConsumerMovieSchema, movie) as Parameters<typeof eachLike>[0]),
+	  },
+	}),
   );
 // data expands to: eachLike({ id: integer(1), name: string('My movie'), year: integer(1999), rating: decimal(8.5), director: string('John Doe') })
 ```
@@ -135,10 +135,10 @@ await messagePact
   .addAsynchronousInteraction()
   .given('An existing movie exists')
   .expectsToReceive('a movie-created event', (builder) => {
-    builder.withJSONContent({
-      topic: string('movie-created'),
-      messages: [{ key: string('1'), value: movieValue }],
-    });
+	builder.withJSONContent({
+	  topic: string('movie-created'),
+	  messages: [{ key: string('1'), value: movieValue }],
+	});
   });
 ```
 

@@ -31,11 +31,11 @@ const opts = buildVerifierOptions({
   port: '3001',
   includeMainAndDeployed: true,
   stateHandlers: {
-    /* ... */
+	/* ... */
   },
   requestFilter: createRequestFilter({
-    // tokenGenerator returns raw token — filter adds "Bearer " prefix
-    tokenGenerator: () => 'test-auth-token-123',
+	// tokenGenerator returns raw token — filter adds "Bearer " prefix
+	tokenGenerator: () => 'test-auth-token-123',
   }),
 });
 
@@ -59,12 +59,12 @@ let cachedToken: string;
 
 async function setupRequestFilter() {
   const response = await fetch('http://localhost:8080/auth/token', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      clientId: process.env.TEST_CLIENT_ID,
-      clientSecret: process.env.TEST_CLIENT_SECRET,
-    }),
+	method: 'POST',
+	headers: { 'Content-Type': 'application/json' },
+	body: JSON.stringify({
+	  clientId: process.env.TEST_CLIENT_ID,
+	  clientSecret: process.env.TEST_CLIENT_SECRET,
+	}),
   });
   const { access_token } = await response.json();
   cachedToken = access_token;
@@ -79,7 +79,7 @@ const opts = buildVerifierOptions({
   port: '3001',
   includeMainAndDeployed: true,
   stateHandlers: {
-    /* ... */
+	/* ... */
   },
   requestFilter,
 });
@@ -96,7 +96,7 @@ const opts = buildVerifierOptions({
   port: '3001',
   includeMainAndDeployed: true,
   stateHandlers: {
-    /* ... */
+	/* ... */
   },
   requestFilter: noOpRequestFilter,
 });
@@ -113,15 +113,15 @@ import type { StateHandlers } from '@seontechnologies/pactjs-utils';
 // Complete provider verification setup
 const stateHandlers: StateHandlers = {
   'user is authenticated': async () => {
-    // Auth state is handled by the request filter, not state handler
+	// Auth state is handled by the request filter, not state handler
   },
   'movie exists': {
-    setup: async (params) => {
-      await db.seed({ movies: [{ id: params?.id }] });
-    },
-    teardown: async () => {
-      await db.clean('movies');
-    },
+	setup: async (params) => {
+	  await db.seed({ movies: [{ id: params?.id }] });
+	},
+	teardown: async () => {
+	  await db.clean('movies');
+	},
   },
 };
 
@@ -185,11 +185,11 @@ const opts: VerifierOptions = {
   provider: 'my-api',
   providerBaseUrl: 'http://localhost:3001',
   requestFilter: (req, res, next) => {
-    const clientId = process.env.CLIENT_ID;
-    const clientSecret = process.env.CLIENT_SECRET;
-    // 10 lines of token fetching logic...
-    req.headers['authorization'] = `Bearer ${token}`;
-    next();
+	const clientId = process.env.CLIENT_ID;
+	const clientSecret = process.env.CLIENT_SECRET;
+	// 10 lines of token fetching logic...
+	req.headers['authorization'] = `Bearer ${token}`;
+	next();
   },
   // ... rest of config
 };
@@ -203,17 +203,17 @@ async function setupVerifierOptions() {
   const token = await fetchAuthToken(); // Resolve async token BEFORE creating filter
 
   const requestFilter = createRequestFilter({
-    tokenGenerator: () => token, // Synchronous — returns pre-fetched value
+	tokenGenerator: () => token, // Synchronous — returns pre-fetched value
   });
 
   return buildVerifierOptions({
-    provider: 'my-api',
-    port: '3001',
-    includeMainAndDeployed: true,
-    requestFilter,
-    stateHandlers: {
-      /* ... */
-    },
+	provider: 'my-api',
+	port: '3001',
+	includeMainAndDeployed: true,
+	requestFilter,
+	stateHandlers: {
+	  /* ... */
+	},
   });
 }
 

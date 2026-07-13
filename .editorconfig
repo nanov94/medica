@@ -1,0 +1,28 @@
+root = true
+
+# Configs
+# [{*.yml,*.env,*.env.example,.whateverignore,.whateverrc}]
+[*]
+charset = utf-8
+indent_size = 2
+indent_style = space
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+# Markdown
+[*.md]
+max_line_length = off
+trim_trailing_whitespace = false
+
+# Makefiles, shell scripts
+[{*Dockerfile*,*.sh}]
+indent_size = 4
+
+# Code
+[{*.js,*.ts,*.jsx,*.tsx,*.json,*.css,*.scss,*.html,*.md,*.xml}]
+indent_size = 4
+indent_style = tab
+
+#snapshots
+[*.snap]
+trim_trailing_whitespace = false

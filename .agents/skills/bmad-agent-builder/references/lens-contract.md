@@ -11,14 +11,14 @@ Return exactly this JSON and nothing else:
   "lens": "<your lens name>",
   "verdict": "<one line for this lens>",
   "findings": [
-    {
-      "id": "<lens>-<n>",
-      "severity": "critical | high | medium | low",
-      "title": "<short>",
-      "location": "<file:region or file>",
-      "evidence": "<what was observed>",
-      "recommendation": "<the fix>"
-    }
+	{
+	  "id": "<lens>-<n>",
+	  "severity": "critical | high | medium | low",
+	  "title": "<short>",
+	  "location": "<file:region or file>",
+	  "evidence": "<what was observed>",
+	  "recommendation": "<the fix>"
+	}
   ]
 }
 ```

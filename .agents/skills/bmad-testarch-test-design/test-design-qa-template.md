@@ -89,14 +89,14 @@ import { faker } from '@faker-js/faker';
 
 test('example test @p0', async ({ apiRequest }) => {
   const testData = {
-    id: `test-${faker.string.uuid()}`,
-    email: faker.internet.email(),
+	id: `test-${faker.string.uuid()}`,
+	email: faker.internet.email(),
   };
 
   const { status } = await apiRequest({
-    method: 'POST',
-    path: '/api/resource',
-    body: testData,
+	method: 'POST',
+	path: '/api/resource',
+	body: testData,
   });
 
   expect(status).toBe(201);
@@ -350,10 +350,10 @@ import { expect } from '@playwright/test';
 // P0 critical test
 test('@P0 @API @Security unauthenticated request returns 401', async ({ apiRequest }) => {
   const { status, body } = await apiRequest({
-    method: 'POST',
-    path: '/api/endpoint',
-    body: { data: 'test' },
-    skipAuth: true,
+	method: 'POST',
+	path: '/api/endpoint',
+	body: { data: 'test' },
+	skipAuth: true,
   });
 
   expect(status).toBe(401);
@@ -364,17 +364,17 @@ test('@P0 @API @Security unauthenticated request returns 401', async ({ apiReque
 test('@P1 @Integration data syncs correctly', async ({ apiRequest }) => {
   // Seed data
   await apiRequest({
-    method: 'POST',
-    path: '/api/seed',
-    body: {
-      /* test data */
-    },
+	method: 'POST',
+	path: '/api/seed',
+	body: {
+	  /* test data */
+	},
   });
 
   // Validate
   const { status, body } = await apiRequest({
-    method: 'GET',
-    path: '/api/resource',
+	method: 'GET',
+	path: '/api/resource',
   });
 
   expect(status).toBe(200);

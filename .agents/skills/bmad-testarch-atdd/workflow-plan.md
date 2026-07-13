@@ -1,7 +1,7 @@
-    # Workflow Plan: testarch-atdd
+	# Workflow Plan: testarch-atdd
 
-    ## Create Mode (steps-c)
-    - step-01-preflight-and-context.md
+	## Create Mode (steps-c)
+	- step-01-preflight-and-context.md
 
 - step-02-generation-mode.md
 - step-03-test-strategy.md

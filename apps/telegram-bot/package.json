@@ -1,0 +1,19 @@
+{
+  "name": "@medica/telegram-bot",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+	"dev": "wrangler dev",
+	"lint": "eslint \"src/**/*.ts\"",
+	"typecheck": "tsc -p tsconfig.json --noEmit",
+	"build": "tsc -p tsconfig.json",
+	"test": "node --test"
+  },
+  "dependencies": {
+	"hono": "^4.12.27"
+  },
+  "devDependencies": {
+	"wrangler": "^3.114.0"
+  }
+}

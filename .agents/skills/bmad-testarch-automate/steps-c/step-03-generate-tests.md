@@ -54,9 +54,9 @@ const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
 ```javascript
 const parseBooleanFlag = (value, defaultValue = true) => {
   if (typeof value === 'string') {
-    const normalized = value.trim().toLowerCase();
-    if (['false', '0', 'off', 'no'].includes(normalized)) return false;
-    if (['true', '1', 'on', 'yes'].includes(normalized)) return true;
+	const normalized = value.trim().toLowerCase();
+	if (['false', '0', 'off', 'no'].includes(normalized)) return false;
+	if (['true', '1', 'on', 'yes'].includes(normalized)) return true;
   }
   if (value === undefined || value === null) return defaultValue;
   return Boolean(value);
@@ -66,15 +66,15 @@ const subagentContext = {
   features: /* from Step 2 coverage plan */,
   knowledge_fragments_loaded: /* list of fragments */,
   config: {
-    test_framework: config.test_framework,
-    use_playwright_utils: config.tea_use_playwright_utils,
-    use_pactjs_utils: config.tea_use_pactjs_utils,
-    pact_mcp: config.tea_pact_mcp,  // "mcp" | "none"
-    browser_automation: config.tea_browser_automation,  // "auto" | "cli" | "mcp" | "none"
-    detected_stack: '{detected_stack}',  // "frontend" | "backend" | "fullstack"
-    execution_mode: config.tea_execution_mode || 'auto',  // "auto" | "subagent" | "agent-team" | "sequential"
-    capability_probe: parseBooleanFlag(config.tea_capability_probe, true),  // supports booleans and "false"/"true" strings
-    provider_endpoint_map: /* from Step 2 coverage plan, if use_pactjs_utils enabled */,
+	test_framework: config.test_framework,
+	use_playwright_utils: config.tea_use_playwright_utils,
+	use_pactjs_utils: config.tea_use_pactjs_utils,
+	pact_mcp: config.tea_pact_mcp,  // "mcp" | "none"
+	browser_automation: config.tea_browser_automation,  // "auto" | "cli" | "mcp" | "none"
+	detected_stack: '{detected_stack}',  // "frontend" | "backend" | "fullstack"
+	execution_mode: config.tea_execution_mode || 'auto',  // "auto" | "subagent" | "agent-team" | "sequential"
+	capability_probe: parseBooleanFlag(config.tea_capability_probe, true),  // supports booleans and "false"/"true" strings
+	provider_endpoint_map: /* from Step 2 coverage plan, if use_pactjs_utils enabled */,
   },
   timestamp: timestamp
 };
@@ -92,10 +92,10 @@ const normalizeUserExecutionMode = (mode) => {
   if (normalized === 'auto') return 'auto';
   if (normalized === 'sequential') return 'sequential';
   if (normalized === 'subagent' || normalized === 'sub agent' || normalized === 'subagents' || normalized === 'sub agents') {
-    return 'subagent';
+	return 'subagent';
   }
   if (normalized === 'agent team' || normalized === 'agent teams' || normalized === 'agentteam') {
-    return 'agent-team';
+	return 'agent-team';
   }
 
   return null;
@@ -104,7 +104,7 @@ const normalizeUserExecutionMode = (mode) => {
 const normalizeConfigExecutionMode = (mode) => {
   if (mode === 'subagent') return 'subagent';
   if (mode === 'auto' || mode === 'sequential' || mode === 'subagent' || mode === 'agent-team') {
-    return mode;
+	return mode;
   }
   return null;
 };

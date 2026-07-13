@@ -41,11 +41,11 @@ export type SelectorFailure = {
  */
 export function isSelectorFailure(error: Error): boolean {
   const patterns = [
-    /locator.*resolved to 0 elements/i,
-    /element not found/i,
-    /waiting for locator.*to be visible/i,
-    /selector.*did not match any elements/i,
-    /unable to find element/i,
+	/locator.*resolved to 0 elements/i,
+	/element not found/i,
+	/waiting for locator.*to be visible/i,
+	/selector.*did not match any elements/i,
+	/unable to find element/i,
   ];
 
   return patterns.some((pattern) => pattern.test(error.message));
@@ -72,23 +72,23 @@ export function extractSelector(errorMessage: string): string | null {
 export function suggestBetterSelector(badSelector: string): string {
   // If using CSS class → suggest data-testid
   if (badSelector.startsWith('.') || badSelector.includes('class=')) {
-    const elementName = badSelector.match(/class=["']([^"']+)["']/)?.[1] || badSelector.slice(1);
-    return `page.getByTestId('${elementName}') // Prefer data-testid over CSS class`;
+	const elementName = badSelector.match(/class=["']([^"']+)["']/)?.[1] || badSelector.slice(1);
+	return `page.getByTestId('${elementName}') // Prefer data-testid over CSS class`;
   }
 
   // If using ID → suggest data-testid
   if (badSelector.startsWith('#')) {
-    return `page.getByTestId('${badSelector.slice(1)}') // Prefer data-testid over ID`;
+	return `page.getByTestId('${badSelector.slice(1)}') // Prefer data-testid over ID`;
   }
 
   // If using nth() → suggest filter() or more specific selector
   if (badSelector.includes('.nth(')) {
-    return `page.locator('${badSelector.split('.nth(')[0]}').filter({ hasText: 'specific text' }) // Avoid brittle nth(), use filter()`;
+	return `page.locator('${badSelector.split('.nth(')[0]}').filter({ hasText: 'specific text' }) // Avoid brittle nth(), use filter()`;
   }
 
   // If using complex CSS → suggest ARIA role
   if (badSelector.includes('>') || badSelector.includes('+')) {
-    return `page.getByRole('button', { name: 'Submit' }) // Prefer ARIA roles over complex CSS`;
+	return `page.getByRole('button', { name: 'Submit' }) // Prefer ARIA roles over complex CSS`;
   }
 
   return `page.getByTestId('...') // Add data-testid attribute to element`;
@@ -106,20 +106,20 @@ test('heal stale selector failures automatically', async ({ page }) => {
   await page.goto('/dashboard');
 
   try {
-    // Original test with brittle CSS selector
-    await page.locator('.btn-primary').click();
+	// Original test with brittle CSS selector
+	await page.locator('.btn-primary').click();
   } catch (error: any) {
-    if (isSelectorFailure(error)) {
-      const badSelector = extractSelector(error.message);
-      const suggestion = badSelector ? suggestBetterSelector(badSelector) : null;
+	if (isSelectorFailure(error)) {
+	  const badSelector = extractSelector(error.message);
+	  const suggestion = badSelector ? suggestBetterSelector(badSelector) : null;
 
-      console.log('HEALING SUGGESTION:', suggestion);
+	  console.log('HEALING SUGGESTION:', suggestion);
 
-      // Apply healed selector
-      await page.getByTestId('submit-button').click(); // Fixed!
-    } else {
-      throw error; // Not a selector issue, rethrow
-    }
+	  // Apply healed selector
+	  await page.getByTestId('submit-button').click(); // Fixed!
+	} else {
+	  throw error; // Not a selector issue, rethrow
+	}
   }
 
   await expect(page.getByText('Success')).toBeVisible();
@@ -156,12 +156,12 @@ export type TimingFailure = {
  */
 export function isTimingFailure(error: Error): boolean {
   const patterns = [
-    /timeout.*waiting for/i,
-    /element is not visible/i,
-    /element is not attached to the dom/i,
-    /waiting for element to be visible.*exceeded/i,
-    /timed out retrying/i,
-    /waitForLoadState.*timeout/i,
+	/timeout.*waiting for/i,
+	/element is not visible/i,
+	/element is not attached to the dom/i,
+	/waiting for element to be visible.*exceeded/i,
+	/timed out retrying/i,
+	/waitForLoadState.*timeout/i,
   ];
 
   return patterns.some((pattern) => pattern.test(error.message));
@@ -181,7 +181,7 @@ export function hasHardWait(testCode: string): boolean {
  */
 export function suggestDeterministicWait(testCode: string): string {
   if (testCode.includes('page.waitForTimeout')) {
-    return `
+	return `
 // ❌ Bad: Hard wait (flaky)
 // await page.waitForTimeout(3000)
 
@@ -190,11 +190,11 @@ await page.waitForResponse(resp => resp.url().includes('/api/data') && resp.stat
 
 // OR wait for element state
 await page.getByTestId('loading-spinner').waitFor({ state: 'detached' })
-    `.trim();
+	`.trim();
   }
 
   if (testCode.includes('cy.wait(') && /cy\.wait\(\d+\)/.test(testCode)) {
-    return `
+	return `
 // ❌ Bad: Hard wait (flaky)
 // cy.wait(3000)
 
@@ -202,7 +202,7 @@ await page.getByTestId('loading-spinner').waitFor({ state: 'detached' })
 cy.intercept('GET', '/api/data').as('getData')
 cy.visit('/page')
 cy.wait('@getData')
-    `.trim();
+	`.trim();
   }
 
   return `
@@ -225,10 +225,10 @@ import { isTimingFailure, hasHardWait, suggestDeterministicWait } from '../../sr
 test('heal race condition with network-first pattern', async ({ page, context }) => {
   // Setup interception BEFORE navigation (prevent race)
   await context.route('**/api/products', (route) => {
-    route.fulfill({
-      status: 200,
-      body: JSON.stringify({ products: [{ id: 1, name: 'Product A' }] }),
-    });
+	route.fulfill({
+	  status: 200,
+	  body: JSON.stringify({ products: [{ id: 1, name: 'Product A' }] }),
+	});
   });
 
   const responsePromise = page.waitForResponse('**/api/products');
@@ -284,11 +284,11 @@ export type DataFailure = {
  */
 export function isDynamicDataFailure(error: Error): boolean {
   const patterns = [
-    /expected.*\d+.*received.*\d+/i, // ID mismatches
-    /expected.*\d{4}-\d{2}-\d{2}.*received/i, // Date mismatches
-    /expected.*user.*\d+/i, // Dynamic user IDs
-    /expected.*order.*\d+/i, // Dynamic order IDs
-    /expected.*to.*contain.*\d+/i, // Numeric assertions
+	/expected.*\d+.*received.*\d+/i, // ID mismatches
+	/expected.*\d{4}-\d{2}-\d{2}.*received/i, // Date mismatches
+	/expected.*user.*\d+/i, // Dynamic user IDs
+	/expected.*order.*\d+/i, // Dynamic order IDs
+	/expected.*to.*contain.*\d+/i, // Numeric assertions
   ];
 
   return patterns.some((pattern) => pattern.test(error.message));
@@ -299,7 +299,7 @@ export function isDynamicDataFailure(error: Error): boolean {
  */
 export function suggestFlexibleAssertion(errorMessage: string): string {
   if (/expected.*user.*\d+/i.test(errorMessage)) {
-    return `
+	return `
 // ❌ Bad: Hardcoded ID
 // await expect(page.getByText('User 123')).toBeVisible()
 
@@ -308,11 +308,11 @@ await expect(page.getByText(/User \\d+/)).toBeVisible()
 
 // OR use partial match
 await expect(page.locator('[data-testid="user-name"]')).toContainText('User')
-    `.trim();
+	`.trim();
   }
 
   if (/expected.*\d{4}-\d{2}-\d{2}/i.test(errorMessage)) {
-    return `
+	return `
 // ❌ Bad: Hardcoded date
 // await expect(page.getByText('2024-01-15')).toBeVisible()
 
@@ -322,11 +322,11 @@ await expect(page.getByTestId('created-date')).toHaveText(today)
 
 // OR use date format regex
 await expect(page.getByTestId('created-date')).toHaveText(/\\d{4}-\\d{2}-\\d{2}/)
-    `.trim();
+	`.trim();
   }
 
   if (/expected.*order.*\d+/i.test(errorMessage)) {
-    return `
+	return `
 // ❌ Bad: Hardcoded order ID
 // const orderId = '12345'
 
@@ -337,7 +337,7 @@ expect(orderId).toBeTruthy()
 
 // Use captured ID in later assertions
 await expect(page.getByText(\`Order #\${orderId} confirmed\`)).toBeVisible()
-    `.trim();
+	`.trim();
   }
 
   return `Use regex patterns, partial matching, or capture dynamic values instead of hardcoding`;
@@ -372,7 +372,7 @@ test('heal timestamp assertion with dynamic generation', async ({ page }) => {
 test('heal order ID assertion with capture', async ({ page, request }) => {
   // Create order via API (dynamic ID)
   const response = await request.post('/api/orders', {
-    data: { productId: '123', quantity: 1 },
+	data: { productId: '123', quantity: 1 },
   });
   const { orderId } = await response.json();
 
@@ -412,12 +412,12 @@ export type NetworkFailure = {
  */
 export function isNetworkFailure(error: Error): boolean {
   const patterns = [
-    /api.*call.*failed/i,
-    /request.*failed/i,
-    /network.*error/i,
-    /500.*internal server error/i,
-    /503.*service unavailable/i,
-    /fetch.*failed/i,
+	/api.*call.*failed/i,
+	/request.*failed/i,
+	/network.*error/i,
+	/500.*internal server error/i,
+	/503.*service unavailable/i,
+	/fetch.*failed/i,
   ];
 
   return patterns.some((pattern) => pattern.test(error.message));
@@ -433,14 +433,14 @@ export function suggestRouteInterception(url: string, method: string): string {
 // ✅ Good: Mock API response with route interception
 await page.route('${url}', route => {
   route.fulfill({
-    status: 200,
-    contentType: 'application/json',
-    body: JSON.stringify({
-      // Mock response data
-      id: 1,
-      name: 'Test User',
-      email: 'test@example.com'
-    })
+	status: 200,
+	contentType: 'application/json',
+	body: JSON.stringify({
+	  // Mock response data
+	  id: 1,
+	  name: 'Test User',
+	  email: 'test@example.com'
+	})
   })
 })
 
@@ -459,16 +459,16 @@ import { test, expect } from '@playwright/test';
 test('heal network failure with route mocking', async ({ page, context }) => {
   // ✅ Healed: Mock API to prevent real network calls
   await context.route('**/api/products', (route) => {
-    route.fulfill({
-      status: 200,
-      contentType: 'application/json',
-      body: JSON.stringify({
-        products: [
-          { id: 1, name: 'Product A', price: 29.99 },
-          { id: 2, name: 'Product B', price: 49.99 },
-        ],
-      }),
-    });
+	route.fulfill({
+	  status: 200,
+	  contentType: 'application/json',
+	  body: JSON.stringify({
+		products: [
+		  { id: 1, name: 'Product A', price: 29.99 },
+		  { id: 2, name: 'Product B', price: 49.99 },
+		],
+	  }),
+	});
   });
 
   await page.goto('/products');
@@ -481,7 +481,7 @@ test('heal network failure with route mocking', async ({ page, context }) => {
 test('heal 500 error with error state mocking', async ({ page, context }) => {
   // Mock API failure scenario
   await context.route('**/api/products', (route) => {
-    route.fulfill({ status: 500, body: JSON.stringify({ error: 'Internal Server Error' }) });
+	route.fulfill({ status: 500, body: JSON.stringify({ error: 'Internal Server Error' }) });
   });
 
   await page.goto('/products');
@@ -518,9 +518,9 @@ export function detectHardWaits(testCode: string): Array<{ line: number; code: s
   const violations: Array<{ line: number; code: string }> = [];
 
   lines.forEach((line, index) => {
-    if (line.includes('page.waitForTimeout(') || /cy\.wait\(\d+\)/.test(line) || line.includes('sleep(') || line.includes('setTimeout(')) {
-      violations.push({ line: index + 1, code: line.trim() });
-    }
+	if (line.includes('page.waitForTimeout(') || /cy\.wait\(\d+\)/.test(line) || line.includes('sleep(') || line.includes('setTimeout(')) {
+	  violations.push({ line: index + 1, code: line.trim() });
+	}
   });
 
   return violations;
@@ -531,7 +531,7 @@ export function detectHardWaits(testCode: string): Array<{ line: number; code: s
  */
 export function suggestEventBasedWait(hardWaitLine: string): string {
   if (hardWaitLine.includes('page.waitForTimeout')) {
-    return `
+	return `
 // ❌ Bad: Hard wait (flaky)
 ${hardWaitLine}
 
@@ -541,11 +541,11 @@ await page.waitForResponse(resp => resp.url().includes('/api/') && resp.ok())
 // OR wait for element state change
 await page.getByTestId('loading-spinner').waitFor({ state: 'detached' })
 await page.getByTestId('content').waitFor({ state: 'visible' })
-    `.trim();
+	`.trim();
   }
 
   if (/cy\.wait\(\d+\)/.test(hardWaitLine)) {
-    return `
+	return `
 // ❌ Bad: Hard wait (flaky)
 ${hardWaitLine}
 
@@ -553,7 +553,7 @@ ${hardWaitLine}
 cy.intercept('GET', '/api/data').as('getData')
 cy.visit('/page')
 cy.wait('@getData') // Deterministic
-    `.trim();
+	`.trim();
   }
 
   return 'Replace hard waits with event-based waits (waitForResponse, waitFor state changes)';
