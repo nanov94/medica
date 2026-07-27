@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --color-primary: oklch(0.62 0.055 165);
+    --color-primary-strong: oklch(0.52 0.055 165);
+    --color-primary-ink: oklch(0.42 0.055 165);
+    --color-secondary: oklch(0.80 0.04 165);
+    --color-accent: oklch(0.74 0.07 300);
+    --color-background: #F3F2ED;
+    --color-surface: #FFFFFF;
+    --color-surface-2: #F6F5F0;
+    --color-surface-3: #FBFBF8;
+    --color-border: #E4E3DB;
+    --color-border-subtle: #EDECE5;
+    --color-text-primary: #23251F;
+    --color-text-secondary: #6E7168;
+    --color-text-subtle: #8A8D84;
+    --color-divider: #EDECE5;
+    --color-disabled: #C4C5BC;
+    --color-overlay: rgba(35,37,31,0.45);
+    --color-success: oklch(0.48 0.08 150);
+    --color-warning: oklch(0.75 0.13 75);
+    --color-error: oklch(0.55 0.16 25);
+    --color-info: oklch(0.58 0.08 240);
+    --color-cat-blood: oklch(0.94 0.035 25);
+    --color-cat-blood-ink: oklch(0.52 0.13 25);
+    --color-cat-cycle: oklch(0.94 0.035 350);
+    --color-cat-cycle-ink: oklch(0.52 0.1 350);
+    --color-cat-meds: oklch(0.94 0.035 150);
+    --color-cat-meds-ink: oklch(0.45 0.08 150);
+    --medical-visit: #4C7DBE; --medical-visit-tint: #E6EEF7;
+    --medical-lab: #7B5CC4; --medical-lab-tint: #ECE6F7;
+    --medical-medication: #4E8A63; --medical-medication-tint: #E2F0E6;
+    --medical-measurement: #C24A3E; --medical-measurement-tint: #F7E5E2;
+    --medical-symptom: #D9822B; --medical-symptom-tint: #FBEEDD;
+    --medical-hospitalization: #4B4F9E; --medical-hospitalization-tint: #E7E7F5;
+    --medical-document: #7C7F76; --medical-document-tint: #ECEBE5;
+    --medical-ai: #2CA6B5; --medical-ai-tint: #DEF1F3;
+    --medical-emergency: #9E2B25; --medical-emergency-tint: #F6E0DE;
+    --medical-warning: #D9A036; --medical-warning-tint: #FBEFD6;
+    --medical-completed: #4E8A63; --medical-completed-tint: #E2F0E6;
+    --medical-scheduled: #6FA8DC; --medical-scheduled-tint: #E7F0FA;
+  }
+  body { margin: 0; }
+  a { color: var(--color-primary-strong); }
+  a:hover { color: var(--color-primary-ink); }
+</style>
+</helmet>
+<div style="background:var(--color-background); font-family:'Public Sans',system-ui,sans-serif; color:var(--color-text-primary); padding:80px 72px 120px; box-sizing:border-box; min-width:1200px;">
+
+  <!-- Header -->
+  <div style="display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:14px;">
+    <div style="display:flex; flex-direction:column; gap:14px;">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <div style="width:34px;height:34px;border-radius:10px;background:var(--color-primary);display:flex;align-items:center;justify-content:center;color:var(--color-background);font-size:18px;line-height:1;">♥</div>
+        <span style="font-size:15px; font-weight:700; letter-spacing:0.02em;">Medica</span>
+        <span style="font-size:12px; font-weight:500; color:var(--color-text-subtle); padding:3px 10px; border:1px solid var(--color-border); border-radius:999px; background:var(--color-surface-3);">Design System · Governance</span>
+      </div>
+      <h1 style="margin:0; font-size:42px; font-weight:700; letter-spacing:-0.02em;">Design System</h1>
+      <p style="margin:0; font-size:16px; color:var(--color-text-secondary); max-width:660px; line-height:1.5;">Single source of truth for Medica. Screens consume colors, tokens, typography, icons and components only from here. This page is kept in sync with every design change.</p>
+    </div>
+    <div style="font-family:'Space Mono',monospace; font-size:12px; color:var(--color-text-subtle); text-align:right; line-height:1.9;">
+      <div>1&nbsp;theme&nbsp;·&nbsp;Sage</div>
+      <div>synced&nbsp;·&nbsp;Flow&nbsp;1</div>
+      <div>updated&nbsp;2026-07-21</div>
+    </div>
+  </div>
+
+  <!-- Contents -->
+  <div style="display:flex; flex-wrap:wrap; gap:10px; margin:34px 0 64px;">
+    <a href="#palette" style="text-decoration:none;"><span style="display:inline-block;font-size:13px;font-weight:600;color:var(--color-text-secondary);padding:8px 15px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-surface-3);">1 · Theme Palette</span></a>
+    <a href="#semantic" style="text-decoration:none;"><span style="display:inline-block;font-size:13px;font-weight:600;color:var(--color-text-secondary);padding:8px 15px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-surface-3);">1b · Medical Colors</span></a>
+    <a href="#tokens" style="text-decoration:none;"><span style="display:inline-block;font-size:13px;font-weight:600;color:var(--color-text-secondary);padding:8px 15px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-surface-3);">2 · Design Tokens</span></a>
+    <a href="#type" style="text-decoration:none;"><span style="display:inline-block;font-size:13px;font-weight:600;color:var(--color-text-secondary);padding:8px 15px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-surface-3);">3 · Typography</span></a>
+    <a href="#icons" style="text-decoration:none;"><span style="display:inline-block;font-size:13px;font-weight:600;color:var(--color-text-secondary);padding:8px 15px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-surface-3);">4 · Icon Library</span></a>
+    <a href="#components" style="text-decoration:none;"><span style="display:inline-block;font-size:13px;font-weight:600;color:var(--color-text-secondary);padding:8px 15px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-surface-3);">5 · Components</span></a>
+    <a href="#illustrations" style="text-decoration:none;"><span style="display:inline-block;font-size:13px;font-weight:600;color:var(--color-text-secondary);padding:8px 15px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-surface-3);">6 · Illustrations</span></a>
+    <a href="#motion" style="text-decoration:none;"><span style="display:inline-block;font-size:13px;font-weight:600;color:var(--color-text-secondary);padding:8px 15px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-surface-3);">7 · Motion</span></a>
+    <a href="#a11y" style="text-decoration:none;"><span style="display:inline-block;font-size:13px;font-weight:600;color:var(--color-text-secondary);padding:8px 15px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-surface-3);">8 · Accessibility</span></a>
+  </div>
+
+  <!-- ============ 1 · THEME PALETTE ============ -->
+  <div id="palette" style="margin-bottom:32px;">
+    <div style="display:flex;align-items:baseline;gap:16px;"><span style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;color:var(--color-primary);">01</span><h2 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-0.015em;">Theme Palette</h2></div>
+    <p style="margin:8px 0 0 38px;font-size:15px;color:var(--color-text-secondary);">Swatch · HEX · token for every role. New themes append a palette; edited colors update in place.</p>
+  </div>
+  <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:24px;padding:36px 40px 40px;box-shadow:0 1px 2px rgba(35,37,31,0.03);margin-bottom:72px;">
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:30px;">
+      <div style="display:flex;gap:6px;"><div style="width:26px;height:26px;border-radius:8px;background:var(--color-primary);"></div><div style="width:26px;height:26px;border-radius:8px;background:var(--color-secondary);"></div><div style="width:26px;height:26px;border-radius:8px;background:var(--color-accent);"></div><div style="width:26px;height:26px;border-radius:8px;background:var(--color-surface-2);border:1px solid var(--color-border);"></div></div>
+      <div style="display:flex;flex-direction:column;"><span style="font-size:19px;font-weight:700;">Theme — Sage</span><span style="font-size:13px;color:var(--color-text-subtle);">Warm neutral base · restrained sage accent · lavender highlight · active</span></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;">
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:60px;background:#6E9384;"></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Primary</div><div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--color-text-subtle);">#6E9384</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">color.primary</div></div></div>
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:60px;background:#AEC4B8;"></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Secondary</div><div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--color-text-subtle);">#AEC4B8</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">color.secondary</div></div></div>
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:60px;background:#B7A8D6;"></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Accent</div><div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--color-text-subtle);">#B7A8D6</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">color.accent</div></div></div>
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:60px;background:#F3F2ED;"></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Background</div><div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--color-text-subtle);">#F3F2ED</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">color.background</div></div></div>
+
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:60px;background:#FFFFFF;border-bottom:1px solid var(--color-border-subtle);"></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Surface</div><div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--color-text-subtle);">#FFFFFF</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">color.surface</div></div></div>
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:60px;background:#F6F5F0;"></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Surface Secondary</div><div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--color-text-subtle);">#F6F5F0</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">color.surface.secondary</div></div></div>
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:60px;background:#E4E3DB;"></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Border</div><div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--color-text-subtle);">#E4E3DB</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">color.border</div></div></div>
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:60px;background:#EDECE5;"></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Divider</div><div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--color-text-subtle);">#EDECE5</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">color.divider</div></div></div>
+
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:60px;background:#23251F;"></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Text Primary</div><div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--color-text-subtle);">#23251F</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">color.text.primary</div></div></div>
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:60px;background:#6E7168;"></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Text Secondary</div><div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--color-text-subtle);">#6E7168</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">color.text.secondary</div></div></div>
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:60px;background:#C4C5BC;"></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Disabled</div><div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--color-text-subtle);">#C4C5BC</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">color.disabled</div></div></div>
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:60px;background:var(--color-overlay);"></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Overlay</div><div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--color-text-subtle);">#23251F 45%</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">color.overlay</div></div></div>
+
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:60px;background:#4E7E5C;"></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Success</div><div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--color-text-subtle);">#4E7E5C</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">color.success</div></div></div>
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:60px;background:#D9A036;"></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Warning</div><div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--color-text-subtle);">#D9A036</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">color.warning</div></div></div>
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:60px;background:#C0483C;"></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Error</div><div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--color-text-subtle);">#C0483C</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">color.error</div></div></div>
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:60px;background:#5A7FA6;"></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Info</div><div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--color-text-subtle);">#5A7FA6</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">color.info</div></div></div>
+    </div>
+
+    <div style="margin-top:30px;padding-top:26px;border-top:1px solid var(--color-divider);">
+      <div style="font-size:13px;font-weight:700;color:var(--color-text-secondary);margin-bottom:14px;letter-spacing:0.02em;">CHART / CATEGORY COLORS</div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;">
+        <div style="display:flex;align-items:center;gap:12px;"><div style="width:40px;height:40px;border-radius:11px;background:var(--color-cat-blood);border:1px solid var(--color-border-subtle);"></div><div><div style="font-size:13px;font-weight:600;">Blood</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">chart.blood · #F7E5DF</div></div></div>
+        <div style="display:flex;align-items:center;gap:12px;"><div style="width:40px;height:40px;border-radius:11px;background:var(--color-cat-cycle);border:1px solid var(--color-border-subtle);"></div><div><div style="font-size:13px;font-weight:600;">Cycle</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">chart.cycle · #F6E3EA</div></div></div>
+        <div style="display:flex;align-items:center;gap:12px;"><div style="width:40px;height:40px;border-radius:11px;background:var(--color-cat-meds);border:1px solid var(--color-border-subtle);"></div><div><div style="font-size:13px;font-weight:600;">Medications</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">chart.meds · #E0EEE1</div></div></div>
+        <div style="display:flex;align-items:center;gap:12px;"><div style="width:40px;height:40px;border-radius:11px;background:var(--color-primary-strong);border:1px solid var(--color-border-subtle);"></div><div><div style="font-size:13px;font-weight:600;">Trend line</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">chart.line · #5E8375</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ 1b · MEDICAL SEMANTIC COLORS ============ -->
+  <div id="semantic" style="margin-bottom:32px;">
+    <div style="display:flex;align-items:baseline;gap:16px;"><span style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;color:var(--color-primary);">01b</span><h2 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-0.015em;">Medical Semantic Colors</h2></div>
+    <p style="margin:8px 0 0 38px;font-size:15px;color:var(--color-text-secondary);max-width:680px;">Every medical object type carries a fixed semantic color — never chosen ad-hoc. Used for event categories, chips, timeline dots and icons across flows. Tints are for backgrounds; solid for icons/accents.</p>
+  </div>
+  <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:24px;padding:36px 40px 40px;box-shadow:0 1px 2px rgba(35,37,31,0.03);margin-bottom:72px;">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;">
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:52px;background:var(--medical-visit-tint);display:flex;align-items:center;padding:0 14px;"><div style="width:22px;height:22px;border-radius:7px;background:var(--medical-visit);"></div></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Doctor Visit</div><div style="font-size:11px;color:var(--color-text-subtle);">Blue</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);margin-top:3px;">#4C7DBE</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">medical.visit</div></div></div>
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:52px;background:var(--medical-lab-tint);display:flex;align-items:center;padding:0 14px;"><div style="width:22px;height:22px;border-radius:7px;background:var(--medical-lab);"></div></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Laboratory</div><div style="font-size:11px;color:var(--color-text-subtle);">Violet</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);margin-top:3px;">#7B5CC4</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">medical.lab</div></div></div>
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:52px;background:var(--medical-medication-tint);display:flex;align-items:center;padding:0 14px;"><div style="width:22px;height:22px;border-radius:7px;background:var(--medical-medication);"></div></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Medication</div><div style="font-size:11px;color:var(--color-text-subtle);">Green</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);margin-top:3px;">#4E8A63</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">medical.medication</div></div></div>
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:52px;background:var(--medical-measurement-tint);display:flex;align-items:center;padding:0 14px;"><div style="width:22px;height:22px;border-radius:7px;background:var(--medical-measurement);"></div></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Measurements</div><div style="font-size:11px;color:var(--color-text-subtle);">Red</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);margin-top:3px;">#C24A3E</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">medical.measurement</div></div></div>
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:52px;background:var(--medical-symptom-tint);display:flex;align-items:center;padding:0 14px;"><div style="width:22px;height:22px;border-radius:7px;background:var(--medical-symptom);"></div></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Symptoms</div><div style="font-size:11px;color:var(--color-text-subtle);">Orange</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);margin-top:3px;">#D9822B</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">medical.symptom</div></div></div>
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:52px;background:var(--medical-hospitalization-tint);display:flex;align-items:center;padding:0 14px;"><div style="width:22px;height:22px;border-radius:7px;background:var(--medical-hospitalization);"></div></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Hospitalization</div><div style="font-size:11px;color:var(--color-text-subtle);">Indigo</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);margin-top:3px;">#4B4F9E</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">medical.hospitalization</div></div></div>
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:52px;background:var(--medical-document-tint);display:flex;align-items:center;padding:0 14px;"><div style="width:22px;height:22px;border-radius:7px;background:var(--medical-document);"></div></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Documents</div><div style="font-size:11px;color:var(--color-text-subtle);">Gray</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);margin-top:3px;">#7C7F76</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">medical.document</div></div></div>
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:52px;background:var(--medical-ai-tint);display:flex;align-items:center;padding:0 14px;"><div style="width:22px;height:22px;border-radius:7px;background:var(--medical-ai);"></div></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">AI</div><div style="font-size:11px;color:var(--color-text-subtle);">Cyan</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);margin-top:3px;">#2CA6B5</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">medical.ai</div></div></div>
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:52px;background:var(--medical-emergency-tint);display:flex;align-items:center;padding:0 14px;"><div style="width:22px;height:22px;border-radius:7px;background:var(--medical-emergency);"></div></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Emergency</div><div style="font-size:11px;color:var(--color-text-subtle);">Deep Red</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);margin-top:3px;">#9E2B25</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">medical.emergency</div></div></div>
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:52px;background:var(--medical-warning-tint);display:flex;align-items:center;padding:0 14px;"><div style="width:22px;height:22px;border-radius:7px;background:var(--medical-warning);"></div></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Warning</div><div style="font-size:11px;color:var(--color-text-subtle);">Amber</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);margin-top:3px;">#D9A036</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">medical.warning</div></div></div>
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:52px;background:var(--medical-completed-tint);display:flex;align-items:center;padding:0 14px;"><div style="width:22px;height:22px;border-radius:7px;background:var(--medical-completed);"></div></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Completed</div><div style="font-size:11px;color:var(--color-text-subtle);">Green</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);margin-top:3px;">#4E8A63</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">medical.completed</div></div></div>
+      <div style="border:1px solid var(--color-border-subtle);border-radius:14px;overflow:hidden;background:var(--color-surface);"><div style="height:52px;background:var(--medical-scheduled-tint);display:flex;align-items:center;padding:0 14px;"><div style="width:22px;height:22px;border-radius:7px;background:var(--medical-scheduled);"></div></div><div style="padding:11px 13px;"><div style="font-size:13px;font-weight:600;">Scheduled</div><div style="font-size:11px;color:var(--color-text-subtle);">Sky Blue</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);margin-top:3px;">#6FA8DC</div><div style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-primary-strong);">medical.scheduled</div></div></div>
+    </div>
+    <p style="margin:26px 0 0;font-size:12.5px;color:var(--color-text-subtle);">AI may use a cyan→primary gradient for its accent only; all UI surfaces stay flat per the no-gradient rule.</p>
+  </div>
+
+  <!-- ============ 2 · DESIGN TOKENS ============ -->
+  <div id="tokens" style="margin-bottom:32px;">
+    <div style="display:flex;align-items:baseline;gap:16px;"><span style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;color:var(--color-primary);">02</span><h2 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-0.015em;">Design Tokens</h2></div>
+    <p style="margin:8px 0 0 38px;font-size:15px;color:var(--color-text-secondary);">Every component references these — no hardcoded values on screens.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px;">
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:20px;padding:26px;">
+      <div style="font-size:13px;font-weight:700;color:var(--color-text-secondary);letter-spacing:0.02em;margin-bottom:16px;">TYPOGRAPHY</div>
+      <div style="font-family:'Space Mono',monospace;font-size:12.5px;line-height:2;color:var(--color-text-secondary);">
+        <div>font.display &nbsp;· Public Sans 700 · 42/1.1</div>
+        <div>font.title &nbsp;&nbsp;&nbsp;· Public Sans 700 · 28</div>
+        <div>font.heading &nbsp;· Public Sans 700 · 24</div>
+        <div>font.body &nbsp;&nbsp;&nbsp;&nbsp;· Public Sans 400 · 15/1.5</div>
+        <div>font.caption · Public Sans 500 · 12.5</div>
+        <div>font.label &nbsp;&nbsp;· Public Sans 500 · 13</div>
+      </div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:20px;padding:26px;">
+      <div style="font-size:13px;font-weight:700;color:var(--color-text-secondary);letter-spacing:0.02em;margin-bottom:16px;">RADIUS · SPACING · ELEVATION</div>
+      <div style="font-family:'Space Mono',monospace;font-size:12.5px;line-height:2;color:var(--color-text-secondary);">
+        <div>radius.sm 8 · md 12 · lg 14 · xl 20 · full 999</div>
+        <div>spacing 4 · 8 · 12 · 16 · 24 · 32 · 40</div>
+        <div>shadow.sm 0 1px 2px /.03</div>
+        <div>shadow.md 0 14px 40px /.07</div>
+        <div>shadow.lg 0 16px 36px /.14</div>
+      </div>
+    </div>
+  </div>
+  <div style="background:var(--color-text-primary);border-radius:20px;padding:28px 32px;margin-bottom:72px;font-family:'Space Mono',monospace;font-size:12.5px;line-height:1.95;color:#C9CBC0;">
+    <div><span style="color:#8FBBA6;">color.primary</span> #6E9384 &nbsp; <span style="color:#8FBBA6;">color.secondary</span> #AEC4B8 &nbsp; <span style="color:#8FBBA6;">color.accent</span> #B7A8D6</div>
+    <div><span style="color:#8FBBA6;">color.background</span> #F3F2ED &nbsp; <span style="color:#8FBBA6;">color.surface</span> #FFFFFF &nbsp; <span style="color:#8FBBA6;">color.surface.secondary</span> #F6F5F0</div>
+    <div><span style="color:#8FBBA6;">color.border</span> #E4E3DB &nbsp; <span style="color:#8FBBA6;">color.divider</span> #EDECE5 &nbsp; <span style="color:#8FBBA6;">color.disabled</span> #C4C5BC</div>
+    <div><span style="color:#8FBBA6;">color.text.primary</span> #23251F &nbsp; <span style="color:#8FBBA6;">color.text.secondary</span> #6E7168</div>
+    <div><span style="color:#8FBBA6;">color.success</span> #4E7E5C &nbsp; <span style="color:#8FBBA6;">color.warning</span> #D9A036 &nbsp; <span style="color:#8FBBA6;">color.error</span> #C0483C &nbsp; <span style="color:#8FBBA6;">color.info</span> #5A7FA6</div>
+  </div>
+
+  <!-- ============ 3 · TYPOGRAPHY ============ -->
+  <div id="type" style="margin-bottom:32px;">
+    <div style="display:flex;align-items:baseline;gap:16px;"><span style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;color:var(--color-primary);">03</span><h2 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-0.015em;">Typography</h2></div>
+    <p style="margin:8px 0 0 38px;font-size:15px;color:var(--color-text-secondary);">Public Sans across the UI; Space Mono for labels and numeric meta.</p>
+  </div>
+  <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:24px;padding:38px 40px;box-shadow:0 1px 2px rgba(35,37,31,0.03);margin-bottom:72px;display:flex;flex-direction:column;gap:24px;">
+    <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--color-divider);padding-bottom:22px;">
+      <span style="font-size:42px;font-weight:700;letter-spacing:-0.02em;line-height:1.1;">Display</span>
+      <div style="text-align:right;font-family:'Space Mono',monospace;font-size:11.5px;color:var(--color-text-subtle);line-height:1.8;"><div>Public Sans · 700 · 42 / 1.1 / -0.02em</div><div style="color:var(--color-text-secondary);">Board title · hero</div></div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--color-divider);padding-bottom:22px;">
+      <span style="font-size:28px;font-weight:700;letter-spacing:-0.015em;">Title</span>
+      <div style="text-align:right;font-family:'Space Mono',monospace;font-size:11.5px;color:var(--color-text-subtle);line-height:1.8;"><div>Public Sans · 700 · 28 / 1.2</div><div style="color:var(--color-text-secondary);">Section headers</div></div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--color-divider);padding-bottom:22px;">
+      <span style="font-size:24px;font-weight:700;letter-spacing:-0.01em;">Heading</span>
+      <div style="text-align:right;font-family:'Space Mono',monospace;font-size:11.5px;color:var(--color-text-subtle);line-height:1.8;"><div>Public Sans · 700 · 24 / 1.25</div><div style="color:var(--color-text-secondary);">Onboarding & step titles, success, empty state</div></div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--color-divider);padding-bottom:22px;">
+      <span style="font-size:16px;font-weight:600;">Button / Strong</span>
+      <div style="text-align:right;font-family:'Space Mono',monospace;font-size:11.5px;color:var(--color-text-subtle);line-height:1.8;"><div>Public Sans · 600 · 16</div><div style="color:var(--color-text-secondary);">Primary/secondary buttons</div></div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--color-divider);padding-bottom:22px;">
+      <span style="font-size:15px;font-weight:400;color:var(--color-text-secondary);">Body — supporting copy</span>
+      <div style="text-align:right;font-family:'Space Mono',monospace;font-size:11.5px;color:var(--color-text-subtle);line-height:1.8;"><div>Public Sans · 400 · 15 / 1.5</div><div style="color:var(--color-text-secondary);">Descriptions, notices</div></div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--color-divider);padding-bottom:22px;">
+      <span style="font-size:13px;font-weight:500;color:var(--color-text-secondary);">Label</span>
+      <div style="text-align:right;font-family:'Space Mono',monospace;font-size:11.5px;color:var(--color-text-subtle);line-height:1.8;"><div>Public Sans · 500 · 13</div><div style="color:var(--color-text-secondary);">Field labels</div></div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <span style="font-family:'Space Mono',monospace;font-size:13px;color:var(--color-text-secondary);">Mono / caption</span>
+      <div style="text-align:right;font-family:'Space Mono',monospace;font-size:11.5px;color:var(--color-text-subtle);line-height:1.8;"><div>Space Mono · 400/700 · 12–13</div><div style="color:var(--color-text-secondary);">Screen numbers, meta, progress caption</div></div>
+    </div>
+  </div>
+
+  <!-- ============ 4 · ICON LIBRARY ============ -->
+  <div id="icons" style="margin-bottom:32px;">
+    <div style="display:flex;align-items:baseline;gap:16px;"><span style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;color:var(--color-primary);">04</span><h2 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-0.015em;">Icon Library</h2></div>
+    <p style="margin:8px 0 0 38px;font-size:15px;color:var(--color-text-secondary);">The full MedCard icon set — 42 line icons on a 24px grid, one shared <code style="font-family:'Space Mono',monospace;font-size:13px;">Icon</code> component. New icons are added when a flow ships; unused ones are marked Deprecated.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:20px;">
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="heart" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Heart</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">heart</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Health</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="drop" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Blood Drop</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">drop</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Vitals</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="flower" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Cycle</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">flower</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Medical</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="pill" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Pill</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">pill</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Treatment</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="beaker" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Lab Beaker</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">beaker</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Lab</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="syringe" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Syringe</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">syringe</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Treatment</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="thermo" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Thermometer</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">thermo</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Vitals</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="activity" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Activity</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">activity</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Vitals</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="run" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Run</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">run</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Activity</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="brain" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Brain</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">brain</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Vitals</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="scan" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Scan</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">scan</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Capture</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="cam" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Camera</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">cam</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Capture</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="chart" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Chart</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">chart</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Analytics</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="doc" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Document</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">doc</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Files</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="download" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Download</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">download</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Files</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="edit" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Edit</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">edit</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Action</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="filter" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Filter</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">filter</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">UI</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="sliders" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Sliders</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">sliders</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">UI</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="home" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Home</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">home</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Navigation</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="user" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">User</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">user</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Account</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="search" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Search</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">search</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">UI</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="chevL" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Chevron Left</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">chevL</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Navigation</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="chevR" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Chevron Right</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">chevR</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Navigation</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="chevD" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Chevron Down</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">chevD</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Navigation</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="arrow" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Arrow</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">arrow</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Navigation</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="plus" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Plus</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">plus</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Action</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="check" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Check</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">check</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Status</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="x" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Close</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">x</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">UI</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="share" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Share</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">share</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Action</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="link" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Link</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">link</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Action</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="bell" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Bell</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">bell</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Status</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="clock" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Clock</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">clock</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Time</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="cal" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Calendar</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">cal</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Time</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="lock" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Lock</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">lock</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Security</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="shield" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Shield</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">shield</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Security</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="trash" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Trash</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">trash</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Action</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="dots" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">More</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">dots</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">UI</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="building" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Hospital</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">building</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Medical</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="eye" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Eye</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">eye</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">UI</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="star" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Star</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">star</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Action</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="moon" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Moon</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">moon</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">UI</div></div>
+    </div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:18px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:11px;">
+      <span style="width:52px;height:52px;border-radius:15px;background:color-mix(in oklch, var(--color-primary) 10%, var(--color-surface));display:flex;align-items:center;justify-content:center;color:var(--color-primary-strong);"><dc-import name="Icon" glyph="logout" size="26" hint-size="26px,26px"></dc-import></span>
+      <div style="text-align:center;display:flex;flex-direction:column;gap:2px;"><div style="font-size:13px;font-weight:700;color:var(--color-text-primary);">Logout</div><code style="font-family:'Space Mono',monospace;font-size:10.5px;color:var(--color-text-subtle);">logout</code><div style="font-size:10.5px;color:var(--color-primary-strong);font-weight:600;letter-spacing:0.02em;">Account</div></div>
+    </div>
+  </div>
+  <div style="background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:16px;padding:16px 22px;font-size:13px;color:var(--color-text-secondary);line-height:1.6;">42 icons · line style · 24px grid · 1.8 stroke · themeable via <code style="font-family:'Space Mono',monospace;font-size:12px;">color.primary</code>. Rendered from the shared <code style="font-family:'Space Mono',monospace;font-size:12px;">Icon</code> component — screens use <code style="font-family:'Space Mono',monospace;font-size:12px;">&lt;dc-import name="Icon" glyph="…"&gt;</code>. Status tints (Success/Error/etc.) come from tokens at usage.
+
+  <!-- ============ 5 · COMPONENTS ============ -->
+  <div id="components" style="margin-bottom:32px;">
+    <div style="display:flex;align-items:baseline;gap:16px;"><span style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;color:var(--color-primary);">05</span><h2 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-0.015em;">Components</h2></div>
+    <p style="margin:8px 0 0 38px;font-size:15px;color:var(--color-text-secondary);">In-product components with their states. Edit here; screens inherit centrally.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px;">
+    <!-- Buttons with states -->
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px;">
+      <div style="font-size:13px;font-weight:700;color:var(--color-text-secondary);letter-spacing:0.02em;">BUTTON · PRIMARY</div>
+      <div style="display:flex;gap:10px;align-items:center;"><button style="flex:1;padding:14px;border:none;border-radius:14px;background:var(--color-primary);color:var(--color-surface);font-family:inherit;font-size:15px;font-weight:600;">Default</button><button style="flex:1;padding:14px;border:none;border-radius:14px;background:var(--color-primary-strong);color:var(--color-surface);font-family:inherit;font-size:15px;font-weight:600;">Hover</button></div>
+      <div style="display:flex;gap:10px;align-items:center;"><button style="flex:1;padding:14px;border:none;border-radius:14px;background:var(--color-primary-ink);color:var(--color-surface);font-family:inherit;font-size:15px;font-weight:600;">Pressed</button><button style="flex:1;padding:14px;border:none;border-radius:14px;background:var(--color-disabled);color:var(--color-surface);font-family:inherit;font-size:15px;font-weight:600;">Disabled</button></div>
+      <div style="display:flex;gap:10px;align-items:center;"><button style="flex:1;padding:14px;border:none;border-radius:14px;background:var(--color-primary);color:var(--color-surface);font-family:inherit;font-size:15px;font-weight:600;">● Loading</button></div>
+    </div>
+    <!-- Button secondary + text -->
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:12px;">
+      <div style="font-size:13px;font-weight:700;color:var(--color-text-secondary);letter-spacing:0.02em;">BUTTON · SECONDARY / TEXT</div>
+      <button style="width:100%;padding:14px;border:1px solid var(--color-border);border-radius:14px;background:var(--color-surface);color:var(--color-text-primary);font-family:inherit;font-size:15px;font-weight:600;">Secondary · Default</button>
+      <button style="width:100%;padding:14px;border:1px solid var(--color-primary);border-radius:14px;background:color-mix(in oklch, var(--color-primary) 6%, transparent);color:var(--color-primary-ink);font-family:inherit;font-size:15px;font-weight:600;">Secondary · Hover</button>
+      <button style="width:100%;padding:12px;border:none;background:none;color:var(--color-primary-strong);font-family:inherit;font-size:14px;font-weight:600;">Text / tertiary</button>
+    </div>
+    <!-- Inputs states -->
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px;">
+      <div style="font-size:13px;font-weight:700;color:var(--color-text-secondary);letter-spacing:0.02em;">INPUT</div>
+      <div style="border:1px solid var(--color-border);border-radius:13px;padding:14px 16px;background:var(--color-surface);font-size:15px;color:var(--color-text-subtle);">Default placeholder</div>
+      <div style="border:1px solid var(--color-border);border-radius:13px;padding:14px 16px;background:var(--color-surface);font-size:15px;">Filled · Alex Morgan</div>
+      <div style="border:1.5px solid var(--color-error);border-radius:13px;padding:14px 16px;background:color-mix(in oklch, var(--color-error) 6%, transparent);font-size:15px;color:var(--color-text-subtle);">Error</div>
+      <div style="border:1px solid var(--color-border);border-radius:13px;padding:14px 16px;background:var(--color-surface-2);font-size:15px;color:var(--color-disabled);">Disabled</div>
+    </div>
+    <!-- Chips / badges -->
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:16px;">
+      <div style="font-size:13px;font-weight:700;color:var(--color-text-secondary);letter-spacing:0.02em;">SELECTORS · CHIPS · BADGES</div>
+      <div style="display:flex;gap:8px;"><div style="flex:1;text-align:center;padding:12px;border-radius:11px;border:1.5px solid var(--color-primary);background:color-mix(in oklch, var(--color-primary) 8%, transparent);color:var(--color-primary-ink);font-weight:600;font-size:14px;">Selected</div><div style="flex:1;text-align:center;padding:12px;border-radius:11px;border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text-secondary);font-size:14px;">Default</div></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><span style="font-size:11.5px;font-weight:600;color:var(--color-success);background:var(--color-cat-meds);padding:5px 11px;border-radius:999px;">Success</span><span style="font-size:11.5px;font-weight:600;color:var(--color-cat-blood-ink);background:var(--color-cat-blood);padding:5px 11px;border-radius:999px;">Error</span><span style="font-size:12px;font-weight:500;color:var(--color-text-subtle);padding:5px 11px;border:1px solid var(--color-border);border-radius:999px;background:var(--color-surface);">Neutral</span></div>
+    </div>
+    <!-- Progress + pagination -->
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:18px;">
+      <div style="font-size:13px;font-weight:700;color:var(--color-text-secondary);letter-spacing:0.02em;">PROGRESS · PAGINATION</div>
+      <div style="display:flex;flex-direction:column;gap:8px;"><span style="font-size:12.5px;color:var(--color-text-secondary);">Step 2 of 3</span><div style="display:flex;gap:6px;"><div style="height:5px;flex:1;border-radius:3px;background:var(--color-primary);"></div><div style="height:5px;flex:1;border-radius:3px;background:var(--color-primary);"></div><div style="height:5px;flex:1;border-radius:3px;background:var(--color-border);"></div></div></div>
+      <div style="display:flex;gap:7px;align-items:center;"><div style="width:22px;height:7px;border-radius:4px;background:var(--color-primary);"></div><div style="width:7px;height:7px;border-radius:50%;background:var(--color-border);"></div><div style="width:7px;height:7px;border-radius:50%;background:var(--color-border);"></div></div>
+    </div>
+    <!-- Avatar -->
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px;">
+      <div style="font-size:13px;font-weight:700;color:var(--color-text-secondary);letter-spacing:0.02em;">AVATAR</div>
+      <div style="display:flex;gap:12px;align-items:center;"><div style="width:40px;height:40px;border-radius:50%;background:color-mix(in oklch, var(--color-primary) 14%, transparent);display:flex;align-items:center;justify-content:center;color:var(--color-primary-ink);font-weight:700;font-size:15px;">AM</div><div style="width:56px;height:56px;border-radius:50%;background:color-mix(in oklch, var(--color-primary) 14%, transparent);display:flex;align-items:center;justify-content:center;color:var(--color-primary-ink);font-weight:700;font-size:20px;">AM</div></div>
+    </div>
+    <!-- Medical / category card -->
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px;">
+      <div style="font-size:13px;font-weight:700;color:var(--color-text-secondary);letter-spacing:0.02em;">MEDICAL CARD</div>
+      <div style="width:150px;background:var(--color-surface);border-radius:20px;padding:15px;box-shadow:0 16px 36px rgba(35,37,31,0.14);display:flex;flex-direction:column;gap:12px;"><div style="width:40px;height:40px;border-radius:12px;background:var(--color-cat-blood);display:flex;align-items:center;justify-content:center;"><div style="width:15px;height:15px;border:2px solid var(--color-cat-blood-ink);border-radius:50% 50% 50% 0;transform:rotate(45deg);"></div></div><div style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:15px;font-weight:700;">Blood</span><span style="font-size:12px;color:var(--color-text-subtle);">Hemoglobin</span></div></div>
+    </div>
+    <!-- Bottom nav -->
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px;">
+      <div style="font-size:13px;font-weight:700;color:var(--color-text-secondary);letter-spacing:0.02em;">BOTTOM NAVIGATION</div>
+      <div style="display:flex;background:var(--color-surface);border:1px solid var(--color-border-subtle);border-radius:16px;padding:12px 16px;">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;"><div style="width:22px;height:22px;border-radius:7px;border:2px solid var(--color-text-subtle);"></div><span style="font-size:11px;color:var(--color-text-subtle);font-weight:500;">Requests</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;"><div style="width:22px;height:22px;border-radius:50%;border:2px solid var(--color-primary-strong);"></div><span style="font-size:11px;color:var(--color-primary-ink);font-weight:700;">History</span></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;"><div style="width:22px;height:22px;border-radius:50%;border:2px solid var(--color-text-subtle);"></div><span style="font-size:11px;color:var(--color-text-subtle);font-weight:500;">Profile</span></div>
+      </div>
+    </div>
+    <!-- Empty state -->
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px;">
+      <div style="font-size:13px;font-weight:700;color:var(--color-text-secondary);letter-spacing:0.02em;">EMPTY STATE</div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:10px;"><div style="width:56px;height:56px;border-radius:18px;background:var(--color-surface);border:1px solid var(--color-border);display:flex;align-items:center;justify-content:center;"><div style="width:26px;height:20px;border:2px dashed var(--color-border);border-radius:5px;"></div></div><div style="font-size:14px;font-weight:700;">No items yet</div></div>
+    </div>
+  </div>
+  <div style="background:var(--color-surface-2);border:1px dashed var(--color-border);border-radius:16px;padding:18px 22px;margin-bottom:72px;font-size:13px;color:var(--color-text-secondary);line-height:1.6;">Planned components (added with their flows): <span style="font-weight:600;color:var(--color-text-primary);">Search · Tabs · Lists · Timeline Cards · Event Cards · Floating Action Button · Dialogs · Sheets · AI Chat components</span>.</div>
+
+  <!-- ============ 6 · ILLUSTRATIONS ============ -->
+  <div id="illustrations" style="margin-bottom:32px;">
+    <div style="display:flex;align-items:baseline;gap:16px;"><span style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;color:var(--color-primary);">06</span><h2 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-0.015em;">Illustrations</h2></div>
+  </div>
+  <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:20px;padding:26px 30px;margin-bottom:72px;font-size:14.5px;color:var(--color-text-secondary);line-height:1.6;">No decorative illustrations are used. Onboarding value is shown with real UI compositions (floating category cards, a metric card, a document + share card) over a subtle lavender ambient glow — not spot illustrations. This library activates if illustration assets are introduced.</div>
+
+  <!-- ============ 7 · MOTION ============ -->
+  <div id="motion" style="margin-bottom:32px;">
+    <div style="display:flex;align-items:baseline;gap:16px;"><span style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;color:var(--color-primary);">07</span><h2 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-0.015em;">Motion</h2></div>
+    <p style="margin:8px 0 0 38px;font-size:15px;color:var(--color-text-secondary);">Baseline transitions. Kept minimal and reassuring — no bounce or overshoot.</p>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:72px;">
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px;"><div style="font-size:15px;font-weight:700;">Screen slide</div><div style="font-family:'Space Mono',monospace;font-size:12px;color:var(--color-text-subtle);">280ms · cubic-bezier(.2,.8,.2,1)</div><div style="font-size:12.5px;color:var(--color-text-secondary);">Onboarding swipe · step navigation</div></div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px;"><div style="font-size:15px;font-weight:700;">Tap feedback</div><div style="font-family:'Space Mono',monospace;font-size:12px;color:var(--color-text-subtle);">120ms · ease-out · scale .98</div><div style="font-size:12.5px;color:var(--color-text-secondary);">Buttons · selectable chips</div></div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:6px;"><div style="font-size:15px;font-weight:700;">Fade / reveal</div><div style="font-family:'Space Mono',monospace;font-size:12px;color:var(--color-text-subtle);">200ms · ease</div><div style="font-size:12.5px;color:var(--color-text-secondary);">Success state · content load</div></div>
+  </div>
+
+  <!-- ============ 8 · ACCESSIBILITY ============ -->
+  <div id="a11y" style="margin-bottom:32px;">
+    <div style="display:flex;align-items:baseline;gap:16px;"><span style="font-family:'Space Mono',monospace;font-size:14px;font-weight:700;color:var(--color-primary);">08</span><h2 style="margin:0;font-size:28px;font-weight:700;letter-spacing:-0.015em;">Accessibility</h2></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:48px;">
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px;"><div style="font-size:15px;font-weight:700;">Contrast</div><div style="font-size:13.5px;color:var(--color-text-secondary);line-height:1.55;">Text Primary on Surface ≈ 13:1 (AAA). Text Secondary ≈ 5.4:1 (AA). Primary button text (white on sage) ≥ 4.5:1. Status colors paired with text/icon, never color alone.</div></div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px;"><div style="font-size:15px;font-weight:700;">Touch area</div><div style="font-size:13.5px;color:var(--color-text-secondary);line-height:1.55;">Minimum 44×44 px hit target. Buttons 52 px tall; nav items 48 px; selectors ≥ 44 px.</div></div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px;"><div style="font-size:15px;font-weight:700;">Font scaling & color-blind</div><div style="font-size:13.5px;color:var(--color-text-secondary);line-height:1.55;">Body ≥ 14 px; layouts reflow with system text scaling. Sage + lavender remain distinguishable across deuteranopia/protanopia; meaning is carried by label + shape, not hue.</div></div>
+    <div style="background:var(--color-surface-3);border:1px solid var(--color-border);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px;"><div style="font-size:15px;font-weight:700;">Focus states</div><div style="font-size:13.5px;color:var(--color-text-secondary);line-height:1.55;">Interactive elements show a 2 px Primary focus ring with 2 px offset. Error fields pair the red border with a text message.</div></div>
+  </div>
+
+  <!-- Governance footer -->
+  <div style="background:var(--color-text-primary);border-radius:24px;padding:34px 40px;color:#C9CBC0;">
+    <div style="font-size:19px;font-weight:700;color:var(--color-surface);margin-bottom:14px;">Single source of truth</div>
+    <p style="margin:0 0 16px;font-size:14.5px;line-height:1.6;max-width:760px;">Screens must use colors only from the Theme Palette, tokens only from Design Tokens, icons only from the Icon Library, components only from Components, and type only from Typography. No new color, component, icon or text style may be created locally on a screen without first adding it here.</p>
+    <div style="font-family:'Space Mono',monospace;font-size:12.5px;line-height:1.9;color:#8FBBA6;">
+      <div>Auto-sync on every design change:</div>
+      <div style="color:#C9CBC0;">✓ new icon → add · unused icon → deprecate/remove</div>
+      <div style="color:#C9CBC0;">✓ new/changed component → update Components</div>
+      <div style="color:#C9CBC0;">✓ theme changed → update Theme Palette · new theme → new palette</div>
+      <div style="color:#C9CBC0;">✓ tokens or type styles changed → update Design Tokens / Typography</div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>
