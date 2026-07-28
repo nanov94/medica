@@ -1,48 +1,49 @@
 installation:
   version: 6.10.0
   installDate: 2026-07-04T13:42:54.097Z
-  lastUpdated: 2026-07-04T13:42:54.097Z
+  lastUpdated: 2026-07-28T09:40:27.077Z
 modules:
   - name: core
     version: 6.10.0
     installDate: 2026-07-04T13:42:51.010Z
-    lastUpdated: 2026-07-04T13:42:54.063Z
+    lastUpdated: 2026-07-28T09:40:27.073Z
     source: built-in
     npmPackage: null
     repoUrl: null
   - name: bmm
     version: 6.10.0
     installDate: 2026-07-04T13:42:51.489Z
-    lastUpdated: 2026-07-04T13:42:54.070Z
+    lastUpdated: 2026-07-28T09:40:27.073Z
     source: built-in
     npmPackage: null
     repoUrl: null
   - name: bmad-loop
-    version: v0.8.0
+    version: v0.9.0
     installDate: 2026-07-04T13:42:51.557Z
-    lastUpdated: 2026-07-04T13:42:54.082Z
+    lastUpdated: 2026-07-28T09:40:27.075Z
     source: external
     npmPackage: null
     repoUrl: https://github.com/bmad-code-org/bmad-loop
     channel: stable
-    sha: 648b407ebffdf374bc0ede1a0247980c1b6add9e
+    sha: 72551742617b4e1c9cb72d2038dc67ce973f7eea
+  - name: tea
+    version: v1.19.1
+    installDate: 2026-07-04T13:42:53.179Z
+    lastUpdated: 2026-07-28T09:40:27.076Z
+    source: external
+    npmPackage: bmad-method-test-architecture-enterprise
+    repoUrl: https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise
+    channel: stable
+    sha: 74cf6e6adf5a6f46614788f184f340ea58336157
   - name: bmb
     version: v2.1.0
     installDate: 2026-07-04T13:42:51.833Z
-    lastUpdated: 2026-07-04T13:42:54.090Z
+    lastUpdated: 2026-07-28T09:40:27.077Z
     source: external
     npmPackage: bmad-builder
     repoUrl: https://github.com/bmad-code-org/bmad-builder
     channel: stable
     sha: d54981a8ba3b990148256455ccf4e6c1cb4918f0
-  - name: tea
-    version: v1.19.0
-    installDate: 2026-07-04T13:42:53.179Z
-    lastUpdated: 2026-07-04T13:42:54.097Z
-    source: external
-    npmPackage: bmad-method-test-architecture-enterprise
-    repoUrl: https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise
-    channel: stable
-    sha: 8734d51f24071ddbcb3617390b5fcddb4128ef77
 ides:
   - cursor
+  - claude-code

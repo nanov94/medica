@@ -7,3 +7,10 @@ dist/
 .dev.vars.*
 !.dev.vars.example
 .DS_Store
+
+# BMad tooling & IDE (regenerable / local — not product code)
+.agents/
+.claude/
+.idea/
+_bmad/
+*.bak
