@@ -12,9 +12,14 @@
 	"typecheck": "npm run typecheck --workspaces --if-present",
 	"build": "npm run build --workspaces --if-present",
 	"test": "npm run test --workspaces --if-present",
-	"secrets:cf:backend-api": "powershell -ExecutionPolicy Bypass -File ./scripts/set-cloudflare-secrets.ps1 -Service backend-api",
-	"secrets:cf:docs-service": "powershell -ExecutionPolicy Bypass -File ./scripts/set-cloudflare-secrets.ps1 -Service docs-service",
-	"secrets:cf:telegram-bot": "powershell -ExecutionPolicy Bypass -File ./scripts/set-cloudflare-secrets.ps1 -Service telegram-bot",
+	"deploy:backend-api": "npm run deploy -w apps/backend-api",
+	"deploy:docs-service": "npm run deploy -w apps/docs-service",
+	"deploy:telegram-bot": "npm run deploy -w apps/telegram-bot",
+	"deploy:web": "npm run deploy -w apps/web",
+	"deploy:all": "npm run deploy:backend-api && npm run deploy:docs-service && npm run deploy:telegram-bot && npm run deploy:web",
+	"secrets:cf:backend-api": "bash scripts/set-cloudflare-secrets.sh backend-api",
+	"secrets:cf:docs-service": "bash scripts/set-cloudflare-secrets.sh docs-service",
+	"secrets:cf:telegram-bot": "bash scripts/set-cloudflare-secrets.sh telegram-bot",
 	"secrets:cf:all": "npm run secrets:cf:backend-api && npm run secrets:cf:docs-service && npm run secrets:cf:telegram-bot"
   },
   "devDependencies": {
