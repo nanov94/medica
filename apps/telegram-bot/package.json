@@ -8,9 +8,10 @@
 	"lint": "eslint \"src/**/*.ts\"",
 	"typecheck": "tsc -p tsconfig.json --noEmit",
 	"build": "tsc -p tsconfig.json",
-	"test": "node --test"
+	"test": "npm run build -w @medica/contracts && npm run build && node --test \"dist/**/*.test.js\""
   },
   "dependencies": {
+	"@medica/contracts": "0.1.0",
 	"hono": "^4.12.27"
   },
   "devDependencies": {

@@ -13,4 +13,29 @@ export type IntegrationEvent<TPayload = unknown> = {
   payload: TPayload;
 };
 
-export const contractsVersion = "0.1.0";
+export const contractsVersion = '0.1.0';
+
+export {
+  catalogs,
+  createTranslator,
+  DEFAULT_LOCALE,
+  formatDate,
+  formatNumber,
+  formatPlural,
+  formatPluralMessage,
+  formatTime,
+  formatUnit,
+  normalizeLocale,
+  resolveLocale,
+  SAFE_GENERIC_MESSAGE_RU,
+  SUPPORTED_LOCALES,
+  toIntlLocale,
+  translateMessage
+} from './localization.js';
+export type {
+  Locale,
+  MessageCatalog,
+  MessageKey,
+  PluralForms,
+  TranslatorOptions
+} from './localization.js';

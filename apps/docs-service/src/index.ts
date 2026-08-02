@@ -1,5 +1,5 @@
-import { Hono } from "hono";
-import type { IntegrationEvent } from "@medica/contracts";
+import { Hono } from 'hono';
+import type { IntegrationEvent } from '@medica/contracts';
 
 type QueueBinding = {
   send(message: unknown): Promise<void>;
@@ -15,14 +15,14 @@ type Env = {
 
 const app = new Hono<Env>();
 
-app.post("/internal/docs/ingest", async (c) => {
+app.post('/internal/docs/ingest', async (c) => {
   const body = await c.req.json().catch(() => ({}));
   const event: IntegrationEvent<unknown> = {
 	event_id: crypto.randomUUID(),
-	event_type: "docs.document_upload_received",
+	event_type: 'docs.document_upload_received',
 	occurred_at: new Date().toISOString(),
-	producer: "docs-service",
-	payload_version: "v1",
+	producer: 'docs-service',
+	payload_version: 'v1',
 	payload: body
   };
   try {
@@ -31,25 +31,25 @@ app.post("/internal/docs/ingest", async (c) => {
 	return c.json(
 	  {
 		data: null,
-		error: { code: "QUEUE_SEND_FAILED", message: "Failed to queue ingest event" },
-		meta: { version: "0.1.0" }
+		error: { code: 'QUEUE_SEND_FAILED', message: 'Failed to queue ingest event' },
+		meta: { version: '0.1.0' }
 	  },
 	  502
 	);
   }
 
   return c.json({
-	data: { accepted: true, status: "queued" },
+	data: { accepted: true, status: 'queued' },
 	error: null,
-	meta: { version: "0.1.0" }
+	meta: { version: '0.1.0' }
   });
 });
 
-app.get("/health", (c) =>
+app.get('/health', (c) =>
   c.json({
-	data: { status: "ok", service: "docs-service" },
+	data: { status: 'ok', service: 'docs-service' },
 	error: null,
-	meta: { version: "0.1.0" }
+	meta: { version: '0.1.0' }
   })
 );
 
