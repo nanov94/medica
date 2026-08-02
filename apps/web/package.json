@@ -8,11 +8,15 @@
 	"lint": "eslint \"src/**/*.{ts,tsx}\"",
 	"typecheck": "tsc -p tsconfig.json --noEmit",
 	"build": "vite build",
-	"test": "node --test"
+	"build:test": "tsc -p tsconfig.test.json",
+	"test": "npm run build -w @medica/contracts && npm run build:test && node --test \"dist/tests/**/*.test.js\""
   },
   "dependencies": {
+	"@medica/contracts": "0.1.0",
+	"i18next": "^26.3.6",
 	"react": "^19.2.7",
-	"react-dom": "^19.2.7"
+	"react-dom": "^19.2.7",
+	"react-i18next": "^17.0.11"
   },
   "devDependencies": {
 	"@types/react": "^19.2.2",

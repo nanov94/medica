@@ -9,6 +9,6 @@
 	"lint": "eslint \"src/**/*.ts\"",
 	"typecheck": "tsc -p tsconfig.json --noEmit",
 	"build": "tsc -p tsconfig.json",
-	"test": "node --test"
+	"test": "npm run build && node --test \"dist/**/*.test.js\""
   }
 }

@@ -229,7 +229,7 @@
     if (expr === "null") return null;
     if (expr === "undefined") return void 0;
     if (NUMBER_RE.test(expr)) return Number(expr);
-    if (expr.length >= 2 && (expr[0] === '"' || expr[0] === "'") && expr[expr.length - 1] === expr[0]) {
+    if (expr.length >= 2 && (expr[0] === "\"" || expr[0] === "'") && expr[expr.length - 1] === expr[0]) {
       return expr.slice(1, -1);
     }
     return resolvePath(vals, expr);
@@ -357,7 +357,7 @@
     onanimationiteration: "onAnimationIteration",
     ontransitionend: "onTransitionEnd"
   };
-  var ATTRS = `(?:[^>"']|"[^"]*"|'[^']*')*`;
+  var ATTRS = "(?:[^>\"']|\"[^\"]*\"|'[^']*')*";
   var IMPORT_SELF_CLOSE_RE = new RegExp(
     "<(x-import|dc-import)(" + ATTRS + ")/>",
     "gi"
@@ -557,7 +557,7 @@
           if (list !== void 0 && list !== null) {
             warnUnresolved(
               ctx,
-              'sc-for list="' + listSrc + '" is not an array (' + typeof list + ")"
+              "sc-for list=\"" + listSrc + "\" is not an array (" + typeof list + ")"
             );
           }
           list = [];
@@ -775,7 +775,7 @@
       "DCLogic",
       "StreamableLogic",
       "React",
-      src + '\n;return (typeof Component!=="undefined"&&Component)||undefined;'
+      src + "\n;return (typeof Component!==\"undefined\"&&Component)||undefined;"
     );
     return fn(StreamableLogic, StreamableLogic, getReact());
   }
@@ -1194,7 +1194,7 @@
       if (!reportedMissing.has(key)) {
         reportedMissing.set(
           key,
-          entry.error || 'no export named "' + name + '" (has: ' + Object.keys(mod).join(", ") + ")"
+          entry.error || "no export named \"" + name + "\" (has: " + Object.keys(mod).join(", ") + ")"
         );
         console.error(
           "[dc-runtime] x-import: module",
@@ -1431,7 +1431,7 @@
     }
     let j = i + 4;
     while (j < css.length && /\s/.test(css[j])) j++;
-    if (css[j] === '"' || css[j] === "'") return -1;
+    if (css[j] === "\"" || css[j] === "'") return -1;
     while (j < css.length && css[j] !== ")") {
       if (css[j] === "\\") j++;
       j++;
@@ -1451,7 +1451,7 @@
         }
         if (c === quote) quote = "";
         out += c;
-      } else if (c === "'" || c === '"') {
+      } else if (c === "'" || c === "\"") {
         quote = c;
         out += c;
       } else if (c === "/" && css[i + 1] === "*") {
@@ -1480,7 +1480,7 @@
       if (quote) {
         if (c === "\\") i++;
         else if (c === quote) quote = "";
-      } else if (c === "'" || c === '"') quote = c;
+      } else if (c === "'" || c === "\"") quote = c;
       else if (c === "(") depth++;
       else if (c === ")") depth = Math.max(0, depth - 1);
       else if (c === ";" && depth === 0) {
@@ -1581,7 +1581,7 @@
       (blob ? blob.text() : fetch(target).then((res2) => {
         if (!res2.ok) {
           console.error(
-            '[dc-runtime] sibling fetch for "' + name + '" failed:',
+            "[dc-runtime] sibling fetch for \"" + name + "\" failed:",
             url,
             "returned",
             res2.status,
@@ -1595,7 +1595,7 @@
         const parsed = parseDcText(t);
         if (!parsed) {
           console.error(
-            '[dc-runtime] sibling fetch for "' + name + '":',
+            "[dc-runtime] sibling fetch for \"" + name + "\":",
             url,
             "has no <x-dc> block \u2014 not a Design Component."
           );
@@ -1607,7 +1607,7 @@
         if (parsed.js && !r.Logic) updateJs(name, parsed.js);
       }).catch(
         (e) => console.error(
-          '[dc-runtime] sibling fetch for "' + name + '" threw:',
+          "[dc-runtime] sibling fetch for \"" + name + "\" threw:",
           url,
           e
         )
