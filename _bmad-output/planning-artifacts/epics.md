@@ -75,6 +75,10 @@ NFR6: Internationalization consistency for EN and RU flows/content (`NFR-006`).
 ### UX Design Requirements
 
 UX contract will be generated in Claude Design and stored in `design/` (project-level design source of truth).
+- User preferences include a shared EN/RU locale for the Telegram Mini App and Telegram bot.
+- The Mini App supports Light, Dark, System, and a standalone light Sage brand theme across authenticated and public surfaces.
+- Theme implementation is blocked until approved Light and Dark semantic palettes are added to `design/Design System.dc.html`; the existing Sage palette remains the source of truth for the brand theme.
+- Theme colors and interaction states must meet WCAG 2.1 AA contrast requirements and provide visible keyboard focus.
 
 ### FR Coverage Map
 
@@ -106,8 +110,8 @@ Team has a runnable greenfield baseline with monorepo structure, service scaffol
 **FRs covered:** Architecture and implementation foundation requirements (non-FR bootstrap)
 
 ### Epic 1: Account, Profile, and App Entry
-Users can authenticate in Telegram Mini App, set up their personal profile, and operate in EN/RU as a stable foundation for the rest of the product.
-**FRs covered:** FR1, FR2, FR3
+Users can authenticate in Telegram Mini App, set up their personal profile, operate in EN/RU, and choose an accessible color scheme as a stable foundation for the rest of the product.
+**FRs covered:** FR1, FR2, FR3 plus UX theme requirements
 
 ### Epic 2: Core Health Logging and Longitudinal History
 Users can record ongoing medical history (events, diagnoses, medications, symptoms, measurements) and review it through timeline, charts, and search.
@@ -151,7 +155,7 @@ So that implementation can start consistently across epics without setup ambigui
 
 ## Epic 1: Account, Profile, and App Entry
 
-Users can authenticate in Telegram Mini App, set up their personal profile, and operate in EN/RU as a stable foundation for the rest of the product.
+Users can authenticate in Telegram Mini App, set up their personal profile, operate in EN/RU, and choose an accessible color scheme as a stable foundation for the rest of the product.
 
 ### Story 1.1: Telegram Authentication Session Bootstrap
 
@@ -196,22 +200,89 @@ So that my records and future recommendations are grounded in my own context.
 ### Story 1.3: EN/RU Localization and Language Switching
 
 As a user,
-I want to use the app in EN or RU and switch language,
-So that the interface matches my preferred language.
+I want the Mini App and Telegram bot to use my preferred language,
+So that all user-facing text and locale-sensitive information are consistent in every supported interaction.
 
 **FR refs:** FR3
 
 **Acceptance Criteria:**
 
-**Given** a logged-in user on default language
-**When** user switches language in settings/control
-**Then** primary UI texts in current scope switch to selected language
-**And** language preference persists for next sessions.
+**Given** a user opens the Mini App before profile preferences are available
+**When** the application determines the initial locale
+**Then** it uses the supported Telegram locale when available and otherwise falls back to Russian
+**And** a saved profile preference replaces that provisional locale after the profile loads.
+
+**Given** a user selects Russian or English in profile settings
+**When** the selection changes
+**Then** all existing user-facing Mini App text switches without requiring an application restart
+**And** dates, times, numbers, units, and plural forms are formatted for the selected locale.
+
+**Given** a locale change is applied
+**When** the profile update is pending or temporarily fails
+**Then** the selected locale remains active and is stored locally
+**And** synchronization with the profile is retried without blocking the user.
+
+**Given** the user interacts with the Telegram bot
+**When** the bot creates a user-facing message
+**Then** it uses the same locale preference stored in the user's profile
+**And** Russian is used as the deterministic fallback when no supported preference is available.
 
 **Given** a translation key is missing in selected language
 **When** that UI node renders
-**Then** fallback language behavior is deterministic and non-breaking
-**And** missing-key event is logged for localization backlog.
+**Then** the Russian fallback is rendered without exposing a raw key or breaking the flow
+**And** the missing-key event is logged without PHI for the localization backlog.
+
+**Given** localization infrastructure is established
+**When** existing or new Mini App and bot user-facing text is added
+**Then** text is sourced from the shared localization contract/catalog rather than embedded directly in presentation or handler code
+**And** automated checks cover locale resolution, fallback behavior, formatting, and preference persistence.
+
+### Story 1.4: Accessible Theme Selection and Persistence
+
+As a user,
+I want to choose how the Mini App looks,
+So that its color scheme matches my environment and visual preference.
+
+**FR refs:** UX theme requirements (non-FR)
+
+**Dependency:** Approved Light and Dark semantic palettes must be added to `design/Design System.dc.html` before implementation starts. The existing Sage palette defines the standalone light brand theme.
+
+**Acceptance Criteria:**
+
+**Given** the approved theme palettes are available
+**When** theme infrastructure is implemented
+**Then** the complete Mini App, including public and authenticated surfaces, uses semantic design tokens
+**And** no component depends directly on palette-specific color values.
+
+**Given** a user opens theme settings
+**When** available choices are displayed
+**Then** the user can choose Light, Dark, System, or Sage
+**And** Sage is rendered as the standalone light brand theme defined by the Design System.
+
+**Given** System theme is selected
+**When** the Telegram host theme is read or changes while the Mini App is running
+**Then** the effective theme follows Telegram's current Light or Dark appearance without restart
+**And** the explicit Light, Dark, and Sage choices are not overridden by host changes.
+
+**Given** a user changes the theme in profile settings
+**When** the new theme is selected
+**Then** it is applied immediately and persisted locally while the profile update runs in the background
+**And** a temporary profile failure does not revert the visible theme and synchronization is retried.
+
+**Given** a returning user has a saved theme preference
+**When** the Mini App starts
+**Then** the locally available preference is applied before profile loading to avoid a visible incorrect-theme flash
+**And** the profile preference becomes authoritative after successful loading.
+
+**Given** any supported theme is active
+**When** common controls, text, status colors, overlays, and focus states are rendered
+**Then** text and interactive-state contrast meet WCAG 2.1 AA
+**And** keyboard focus remains clearly visible without relying on color alone.
+
+**Given** theme infrastructure and the four choices are complete
+**When** automated checks run
+**Then** they cover theme resolution, Telegram host changes, local/profile persistence, and fallback behavior
+**And** visual regression coverage includes representative public and authenticated screens in every effective palette.
 
 ## Epic 2: Core Health Logging and Longitudinal History
 
