@@ -12,6 +12,7 @@
 	"typecheck": "npm run typecheck --workspaces --if-present",
 	"build": "npm run build --workspaces --if-present",
 	"test": "npm run test --workspaces --if-present",
+	"start": "npm install && npm run dev -w @medica/web",
 	"secrets:cf:backend-api": "powershell -ExecutionPolicy Bypass -File ./scripts/set-cloudflare-secrets.ps1 -Service backend-api",
 	"secrets:cf:docs-service": "powershell -ExecutionPolicy Bypass -File ./scripts/set-cloudflare-secrets.ps1 -Service docs-service",
 	"secrets:cf:telegram-bot": "powershell -ExecutionPolicy Bypass -File ./scripts/set-cloudflare-secrets.ps1 -Service telegram-bot",
